@@ -31,7 +31,7 @@
 <title>Evaluación metodológica CIS 3574 · OEIP</title>
 <style>:root{
   --petrol:#123c46; --petrol-deep:#0b2b33; --paper:#f7f2e8; --paper-2:#efe8da;
-  --graphite:#1e292d; --muted:#69777a; --line:#d9d1c2; --line-dark:#31525a;
+  --graphite:#1e292d; --muted:#556568; --line:#d9d1c2; --line-dark:#31525a;
   --amber:#d99532; --amber-2:#f0b65b; --amber-soft:#f4e3c5;
   --white:#fffdf8; --ok:#2f7d62; --max:1240px;
 }
@@ -72,6 +72,7 @@ h1 em{font-style:normal;color:var(--amber-2)}
 .hero .meta b{color:#fff;font-weight:750}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 16px;border:1px solid transparent;border-radius:2px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;text-decoration:none;cursor:pointer}
+a:focus-visible,.btn:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 .btn.primary{background:var(--amber);color:#20150a;border-color:var(--amber)}
 .btn.primary:hover{background:var(--amber-2)}
 .btn.ghost{border-color:rgba(247,242,232,.38);color:#f7f2e8}
@@ -246,7 +247,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 .link-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:var(--line)}
 .link-card{background:var(--white);padding:18px;text-decoration:none;color:var(--graphite);min-height:122px}
 .link-card:hover{background:#fbf7ef}
-.link-card .lc-kicker{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);font-weight:850}
+.link-card .lc-kicker{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#8a5a1c;font-weight:850}
 .link-card strong{display:block;font-size:14px;margin:7px 0 5px}
 .link-card span{display:block;color:var(--muted);font-size:11.5px;line-height:1.5}
 .changelog{display:grid;gap:0;border-top:1px solid var(--line)}
@@ -291,7 +292,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 .footer-support:hover{background:var(--amber-2)}
 .footer-note{max-width:23ch;margin:0;color:#aebbb8;font-size:10px;line-height:1.5}
 .footer-links{display:flex;flex-wrap:wrap;gap:7px 12px;margin-top:7px}
-.footer-links a{font-size:10px;color:#dbe6e2;text-decoration:none;border-bottom:1px solid #53605f}
+.footer-links a{display:inline-flex;align-items:center;min-height:24px;padding:0 2px;font-size:10px;color:#dbe6e2;text-decoration:none;border-bottom:1px solid #53605f}
 .footer-links a:hover{color:var(--amber-2);border-color:var(--amber)}
 .footer-license{padding:16px 18px 0;margin-top:18px;border-top:1px solid #3a4749;color:#aebbb8;font-size:10px;line-height:1.7}
 .footer-license a{color:#dbe6e2;text-decoration:none;border-bottom:1px solid #53605f}
@@ -348,7 +349,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 <header class="site-header">
   <div class="wrap">
     <nav class="nav" aria-label="Principal">
-      <a class="brand" href="/" aria-label="OEIP, inicio">
+      <a class="brand" href="/">
         <span class="mark" aria-hidden="true"></span>
         <span><span class="brandname">OEIP</span><span class="brandsub">Observatorio de encuestas, indicadores y estadísticas públicas</span></span>
       </a>
@@ -362,7 +363,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
     </nav>
     <div class="header-meta">
       <span class="mockbadge">Investigación abierta · v0.4.0</span>
-      <time class="headerstamp" datetime="2026-12-09T15:05:03Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-09 · 15:05 UTC</span><span class="stampshort">09/12 · 15:05 UTC</span></time>
+      <time class="headerstamp" datetime="2026-12-09T15:08:47Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-09 · 15:08 UTC</span><span class="stampshort">09/12 · 15:08 UTC</span></time>
     </div>
   </div>
 </header>

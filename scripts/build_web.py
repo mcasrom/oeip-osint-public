@@ -68,7 +68,7 @@ def nav(active: str) -> str:
 <header class="site-header">
   <div class="wrap">
     <nav class="nav" aria-label="Principal">
-      <a class="brand" href="/" aria-label="OEIP, inicio">
+      <a class="brand" href="/">
         <span class="mark" aria-hidden="true"></span>
         <span><span class="brandname">OEIP</span><span class="brandsub">Observatorio de encuestas, indicadores y estadísticas públicas</span></span>
       </a>
