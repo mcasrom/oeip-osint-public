@@ -235,17 +235,17 @@ def index_page() -> str:
         <p class="kicker">Investigación independiente · análisis público</p>
         <h1>Vivienda, encuestas e indicadores públicos, <em>leídos con método.</em></h1>
         <p>Analizo vivienda, encuestas, indicadores y estadísticas públicas sin convertirlos en pronósticos. Separo lo que una fuente declara, lo que un organismo estima y lo que finalmente ocurre. Primero el expediente documental; después, si procede, la evaluación.</p>
-        <div class="meta"><span><b>5</b> análisis publicados</span><span><b>2</b> en preparación</span><span><b>1</b> evaluación metodológica</span><span><b>0</b> electorales</span></div>
+        <div class="meta"><span><b>5</b> análisis publicados</span><span><b>2</b> en preparación</span><span><b>1</b> evaluación electoral</span><span><b>1</b> metodológica</span></div>
         <div class="hero-actions"><a class="btn primary" href="/estudios/vivienda-2026.html">Abrir vivienda 2026</a><a class="btn ghost" href="/estudios/cis-3574.html">Ver análisis 3574</a><a class="btn ghost" href="/glosario.html">Glosario</a></div>
       </div>
       <aside class="signal" aria-label="Datos publicados">
         <div class="row"><span class="label"><a href="/estudios/epa-3t-2026.html">EPA · tasa de paro</a></span><span class="value">10,18 %</span></div>
         <div class="row"><span class="label"><a href="/estudios/tic-ia-2026.html">TIC · uso de IA</a></span><span class="value">54,8 %</span></div>
         <div class="row"><span class="label"><a href="/estudios/cis-3586.html">CIS 3586 · interés político</a></span><span class="value">63,3 %</span></div>
+        <div class="row"><span class="label"><a href="/evaluaciones/electoral-cis-3411-2023.html">Evaluación electoral</a></span><span class="value">1</span></div>
         <div class="row"><span class="label"><a href="/evaluaciones/metodologica-cis-3574.html">Evaluación metodológica</a></span><span class="value">1</span></div>
-        <div class="row"><span class="label">Evaluaciones electorales</span><span class="value amber">0</span></div>
         <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="note"><a href="/evaluaciones.html">1 metodológica · 0 electorales</a> · <a href="/estudios.html">5 análisis</a>.</p>
+        <p class="note"><a href="/evaluaciones.html">1 electoral · 1 metodológica</a> · <a href="/estudios.html">5 análisis</a>.</p>
       </aside>
     </div>
   </div>
@@ -360,7 +360,7 @@ def estudios_page(rows: list[dict]) -> str:
 </a>'''
     body = pagehero("01 · Estudios", "Expedientes documentales.", "Cada ficha conserva la fuente original, el campo, la muestra, los documentos y sus hashes. Un expediente verificado como contexto no es un estudio evaluable.", 'Inicio <span>/</span> Estudios') + f'''
 <section class="page-section">
-  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Estado de la colección</strong><span>5 expedientes documentales · 1 evaluación metodológica · 0 evaluaciones electorales.</span></div></div>
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Estado de la colección</strong><span>5 expedientes documentales · 1 evaluación electoral · 1 evaluación metodológica.</span></div></div>
   <p class="source-line" style="margin-bottom:12px"><a href="/fichas.html">Ver la ficha técnica comparada</a> · universo, muestra, campo, modo, error, ponderación y no respuesta.</p>
   {doc}
   <div class="note-box"><strong>Lectura correcta:</strong> «Documental verified» significa que el documento y sus hashes están comprobados. No significa que el estudio sea una estimación electoral válida ni que pueda evaluarse.</div>
@@ -515,6 +515,56 @@ def dossier_page(row: dict, manifest: dict) -> str:
     return layout("CIS 3586 · expediente documental y análisis", "Análisis independiente del CIS 3586: contexto preelectoral, resultados sociales, tablas y límites. No es estimación electoral.", body, "/estudios.html", canonical="/estudios/cis-3586.html", og_image="/assets/og/cis-3586.png")
 
 
+def evaluacion_electoral_3411_page() -> str:
+    rows = [
+        ("PP", "31,4", "33,1", "−1,7", "122–140", "137", "Sí"),
+        ("PSOE", "31,2", "31,7", "−0,5", "115–135", "121", "Sí"),
+        ("Sumar", "16,4", "12,3", "+4,1", "43–50", "31", "No"),
+        ("VOX", "10,6", "12,4", "−1,8", "21–29", "33", "No"),
+        ("ERC", "1,6", "1,9", "−0,3", "5–7", "7", "Sí"),
+        ("Junts", "1,1", "1,6", "−0,5", "3–6", "7", "No"),
+        ("EH Bildu", "1,2", "1,4", "−0,2", "4–7", "6", "Sí"),
+        ("EAJ-PNV", "1,0", "1,1", "−0,1", "3–5", "5", "Sí"),
+        ("BNG", "1,0", "0,6", "+0,4", "2–3", "1", "No"),
+        ("CCa", "0,3", "0,5", "−0,2", "0–1", "1", "Sí"),
+        ("CUP", "0,6", "0,4", "+0,2", "0–1", "0", "Sí"),
+    ]
+    body = pagehero(
+        "Evaluación electoral · CIS 3411",
+        "Acertó el ganador; falló el tamaño de Sumar y VOX.",
+        "El CIS estimó una victoria del PP por delante del PSOE. Acertó el orden y los rangos de escaños de los dos grandes, pero sobreestimó a Sumar y subestimó a VOX. Una encuesta preelectoral no es una predicción exacta.",
+        'Inicio <span>/</span> <a href="/evaluaciones.html">Evaluaciones</a> <span>/</span> CIS 3411',
+    ) + f'''
+<section class="page-section">
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>1 evaluación electoral · CIS 3411 · 23J</strong><span>Comparación entre la estimación de voto del CIS y los resultados oficiales del Ministerio del Interior. Datos de campo: 8–27 de junio de 2023.</span></div></div>
+  <div class="kpi-grid">
+    <div class="kpi"><span class="kpi-label">Error medio · 11 fuerzas</span><strong>0,9 pp</strong><span class="kpi-note">media de diferencias absolutas</span></div>
+    <div class="kpi"><span class="kpi-label">Error medio · 4 grandes</span><strong>2,0 pp</strong><span class="kpi-note">PP · PSOE · Sumar · VOX</span></div>
+    <div class="kpi"><span class="kpi-label">Rangos de escaños</span><strong>7/11</strong><span class="kpi-note">incluyen el resultado oficial</span></div>
+    <div class="kpi"><span class="kpi-label">Ganador</span><strong>PP</strong><span class="kpi-note">acertado · 137 escaños</span></div>
+  </div>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">01 · Resultado</p><h2>El orden acertó; el bloque de Sumar y VOX, no.</h2></div><p class="lede">El CIS estimó PP 31,4 % y PSOE 31,2 %, con rangos de 122–140 y 115–135 escaños. El resultado oficial fue PP 137 y PSOE 121. El error grande está en Sumar (+4,1 pp) y VOX (−1,8 pp).</p></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Partido</th><th>CIS %</th><th>Oficial %</th><th>Diferencia</th><th>Escaños CIS</th><th>Escaños oficiales</th><th>Rango</th></tr></thead>
+    <tbody>{''.join(f'<tr><td>{esc(a)}</td><td class="num">{esc(b)}</td><td class="num">{esc(c)}</td><td class="num">{esc(d)}</td><td>{esc(e)}</td><td class="num">{esc(f)}</td><td>{esc(g)}</td></tr>' for a,b,c,d,e,f,g in rows)}</tbody>
+  </table></div>
+  <p class="source-line">CIS 3411: estimación de voto, n=29.201, campo 8–27 jun 2023, CATI, ±0,6 %. Oficial: Ministerio del Interior, Congreso 23J, 24.688.087 votos válidos. Porcentajes sobre voto válido.</p>
+</section>
+<section class="page-section">
+  <div class="two-col">
+    <div class="panel dark"><h3>Qué se puede concluir</h3><p class="small">La estimación del CIS acertó el ganador y el rango de escaños de PP y PSOE. El error relevante está en el reparto entre Sumar y VOX: Sumar quedó 4,1 pp por encima y VOX 1,8 pp por debajo. Junts y BNG quedaron fuera de su rango por un escaño.</p></div>
+    <div class="panel"><h3>Qué no se puede concluir</h3><p class="small">No hay indicio de manipulación: es una encuesta preelectoral, con voto oculto, indecisos, transferencias y participación. Un error en un partido no demuestra fraude ni invalida la encuesta entera. Tampoco es una evaluación de todas las casas ni de las encuestas privadas.</p></div>
+  </div>
+</section>
+<section class="page-section">
+  <div class="panel"><p class="eyebrow">Método</p><h3>Estimación de voto frente a escrutinio.</h3><p class="small">Se compara la estimación de voto del CIS con el porcentaje oficial sobre votos válidos y su horquilla de escaños con el resultado del Congreso. No se recalcula la estimación ni se mezcla con intención directa. Los escaños del CIS son un rango; el resultado oficial es un número cerrado.</p><p class="source-line">Fuentes: <a href="https://www.cis.es/es/estudios/preelectoral-elecciones-generales-2023" target="_blank" rel="noopener">CIS 3411</a> · <a href="https://www.cis.es/documents/d/guest/3411_estimacion" target="_blank" rel="noopener">estimación de voto</a> · <a href="https://www.infoelectoral.mir.es/" target="_blank" rel="noopener">Ministerio del Interior</a>. El CSV de la comparación está en <a href="/datos.html">Datos</a>.</p></div>
+</section>
+</main>'''
+    return layout("Evaluación electoral CIS 3411", "Evaluación electoral del CIS 3411 para las generales de 2023: estimación de voto frente a resultados oficiales, errores y rangos de escaños.", body, "/evaluaciones/electoral-cis-3411-2023.html")
+
+
 def evaluacion_metodologica_page() -> str:
     rows = [
         ("Especialista: valoración positiva", "78,5 %", "79,3 %", "1.138 (nota) / 1.180 (microdato)", "Base distinta; no cambia la lectura."),
@@ -566,12 +616,18 @@ def evaluacion_metodologica_page() -> str:
 def evaluaciones_page() -> str:
     body = pagehero(
         "03 · Evaluaciones",
-        "Una evaluación metodológica. Cero electorales.",
-        "La evaluación metodológica comprueba si una tabla publicada se reproduce con los microdatos. La evaluación electoral exige resultado oficial normalizado y candidaturas.",
+        "Una evaluación electoral. Una metodológica.",
+        "La electoral compara la estimación del CIS 3411 con el escrutinio de 2023. La metodológica comprueba si una tabla del CIS 3574 se reproduce con sus microdatos. No se mezclan.",
         'Inicio <span>/</span> Evaluaciones',
     ) + '''
 <section class="page-section">
-  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>1 evaluación metodológica · 0 evaluaciones electorales</strong><span>El contador de evaluaciones sube a 1. No se presenta como acierto electoral.</span></div></div>
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>1 evaluación electoral · 1 evaluación metodológica</strong><span>La evaluación electoral compara una estimación del CIS con el escrutinio de 2023. La metodológica comprueba reproducibilidad. Son cosas distintas.</span></div></div>
+  <a class="doc-row" href="/evaluaciones/electoral-cis-3411-2023.html" style="border:1px solid var(--line)">
+    <span><span class="doc-title">CIS 3411 · preelectoral 23J frente al resultado oficial</span><span class="doc-sub">PP y PSOE dentro de rango · Sumar +4,1 pp · VOX −1,8 pp · 7/11 rangos de escaños</span></span>
+    <span class="doc-meta"><span class="badge ok">Electoral</span></span>
+    <span class="doc-meta">CIS / Interior · 2023</span>
+    <span class="doc-type">Ver evaluación →</span>
+  </a>
   <a class="doc-row" href="/evaluaciones/metodologica-cis-3574.html" style="border:1px solid var(--line)">
     <span><span class="doc-title">CIS 3574 · reproducibilidad PDF ↔ microdatos</span><span class="doc-sub">9 diferencias documentadas · ninguna invierte la lectura · no es evaluación electoral</span></span>
     <span class="doc-meta"><span class="badge ok">Metodológica</span></span>
@@ -595,7 +651,7 @@ def evaluaciones_page() -> str:
   </div>
 </section>
 </main>'''
-    return layout("Evaluaciones", "Evaluaciones OEIP: 1 evaluación metodológica de CIS 3574 y 0 evaluaciones electorales. La evaluación electoral sigue pendiente de resultados oficiales.", body, "/evaluaciones.html")
+    return layout("Evaluaciones", "Evaluaciones OEIP: 1 evaluación electoral del CIS 3411 en 2023 y 1 evaluación metodológica del CIS 3574.", body, "/evaluaciones.html")
 
 
 def metodologia_page() -> str:
@@ -712,6 +768,7 @@ def cambios_page() -> str:
 </section>
 <section class="page-section">
   <div class="changelog">
+    <div class="change"><time>2026-12-09</time><div><b>Primera evaluación electoral · CIS 3411 / 23J</b><p>Comparación entre la estimación de voto del CIS y el resultado oficial de 2023. PP y PSOE dentro de rango; Sumar +4,1 pp; VOX −1,8 pp. Es una evaluación electoral real, no una estimación propia.</p></div></div>
     <div class="change"><time>2026-12-09</time><div><b>Evaluación metodológica CIS 3574</b><p>Nueva evaluación de consistencia entre la tabla publicada y el recálculo con microdatos. Nueve diferencias documentadas, ninguna invierte la lectura. Es una evaluación metodológica, no electoral: el contador electoral sigue en 0.</p></div></div>
     <div class="change"><time>2026-12-08</time><div><b>v0.4.0 · Vivienda 2026</b><p>Nuevo análisis con el IPV del 3T 2026, vivienda nueva y usada, diferencias territoriales y comparación con la renta de los hogares y el coste salarial. No se mezcla con el alquiler ni se inventa una tasa de esfuerzo. Se añade aviso legal y política de privacidad.</p></div></div>
     <div class="change"><time>2026-12-08</time><div><b>Ajustes de interpretación</b><p>Se sustituyen lecturas que excedían los datos: seguro privado como posible estrategia sin motivación medida; experiencia declarada frente a capacidad objetiva; identidad aritmética de EPA sin trayectorias individuales; y uso de IA frente a brechas de habilidades, no confianza.</p></div></div>
@@ -1069,9 +1126,10 @@ def main() -> int:
     (WEB / "fichas.html").write_text(fichas_page(), encoding="utf-8")
     (WEB / "evaluaciones").mkdir(exist_ok=True)
     (WEB / "evaluaciones" / "metodologica-cis-3574.html").write_text(evaluacion_metodologica_page(), encoding="utf-8")
+    (WEB / "evaluaciones" / "electoral-cis-3411-2023.html").write_text(evaluacion_electoral_3411_page(), encoding="utf-8")
     (WEB / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     (WEB / "rss.xml").write_text(rss_page(), encoding="utf-8")
-    print(f"web OEIP v{VERSION}: {len(rows)} filas · 13 páginas + 5 expedientes")
+    print(f"web OEIP v{VERSION}: {len(rows)} filas · 14 páginas + 5 expedientes")
     return 0
 
 

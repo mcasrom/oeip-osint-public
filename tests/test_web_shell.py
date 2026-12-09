@@ -18,6 +18,7 @@ PAGES = [
     "fichas.html",
     "evaluaciones.html",
     "evaluaciones/metodologica-cis-3574.html",
+    "evaluaciones/electoral-cis-3411-2023.html",
     "metodologia.html",
     "datos.html",
     "cambios.html",
@@ -51,8 +52,8 @@ class WebShellTest(unittest.TestCase):
         text = (WEB / "index.html").read_text(encoding="utf-8")
         self.assertIn("5</b> análisis publicados", text)
         self.assertIn("No hay evaluación electoral del 29N", text)
-        self.assertIn("1</b> evaluación metodológica", text)
-        self.assertIn("0</b> electorales", text)
+        self.assertIn("1</b> evaluación electoral", text)
+        self.assertIn("1</b> metodológica", text)
 
     def test_dossier_is_context_not_evaluation(self) -> None:
         text = (WEB / "estudios/cis-3586.html").read_text(encoding="utf-8")
@@ -242,11 +243,17 @@ class WebShellTest(unittest.TestCase):
 
     def test_evaluation_page_is_explicitly_blocked(self) -> None:
         text = (WEB / "evaluaciones.html").read_text(encoding="utf-8")
+        self.assertIn("1 evaluación electoral", text)
         self.assertIn("1 evaluación metodológica", text)
-        self.assertIn("0 evaluaciones electorales", text)
+        self.assertIn("/evaluaciones/electoral-cis-3411-2023.html", text)
         self.assertIn("/evaluaciones/metodologica-cis-3574.html", text)
         self.assertIn("not_applicable", text)
         self.assertNotIn("<svg", text.lower())
+
+    def test_electoral_evaluation_3411(self) -> None:
+        text = (WEB / "evaluaciones/electoral-cis-3411-2023.html").read_text(encoding="utf-8")
+        for needle in ("Evaluación electoral", "CIS 3411", "PP", "PSOE", "Sumar", "VOX", "+4,1", "−1,8", "137", "121", "33", "31", "No hay indicio de manipulación", "evaluación de todas las casas"):
+            self.assertIn(needle, text)
 
     def test_methodological_evaluation_is_not_electoral(self) -> None:
         text = (WEB / "evaluaciones/metodologica-cis-3574.html").read_text(encoding="utf-8")
