@@ -88,6 +88,11 @@ class WebShellTest(unittest.TestCase):
         for needle in ("Perfiles sociales", "35–49", "36,1", "19,3", "37,2", "gradiente socioeconómico", "P5A", "2.153"):
             self.assertIn(needle, text)
 
+    def test_cis_3574_has_exploratory_model(self) -> None:
+        text = (WEB / "estudios/cis-3574.html").read_text(encoding="utf-8")
+        for needle in ("Modelo exploratorio", "OR ajustada", "1,20", "0,80–1,72", "1,30", "0,47–1,05", "No es causal", "cis3574_model.py"):
+            self.assertIn(needle, text)
+
     def test_epa_is_survey_not_administrative_record(self) -> None:
         text = (WEB / "estudios/epa-3t-2026.html").read_text(encoding="utf-8")
         for needle in ("22.852.600", "2.591.200", "10,18", "786.100", "No es un registro administrativo", "SHA-256", "desestacionalizados", "empleo privado", "89.900", "Precisión", "±0,36 pp", "1,77 %", "0,24 %"):

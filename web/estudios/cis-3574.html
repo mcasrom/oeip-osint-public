@@ -363,7 +363,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
     </nav>
     <div class="header-meta">
       <span class="mockbadge">Investigación abierta · v0.4.0</span>
-      <time class="headerstamp" datetime="2026-12-09T15:15:26Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-09 · 15:15 UTC</span><span class="stampshort">09/12 · 15:15 UTC</span></time>
+      <time class="headerstamp" datetime="2026-12-09T15:20:57Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-09 · 15:20 UTC</span><span class="stampshort">09/12 · 15:20 UTC</span></time>
     </div>
   </div>
 </header>
@@ -424,7 +424,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       <p class="section-note">Campo: 21–24 de julio de 2026. Muestra no proporcional; `PESO` para el conjunto y `PESOCCAA` para comunidades autónomas.</p>
     </aside>
   </div>
-  <nav class="toc" aria-label="Secciones del análisis"><a href="#ficha">Ficha</a><a href="#valoracion">Valoración</a><a href="#espera">Listas de espera</a><a href="#primaria">Primaria</a><a href="#especializada">Especializada</a><a href="#publico">Público/privado</a><a href="#ia">IA</a><a href="#territorio">Territorio</a><a href="#perfiles">Perfiles sociales</a><a href="#limites">Límites</a><a href="#fuentes">Fuentes</a></nav>
+  <nav class="toc" aria-label="Secciones del análisis"><a href="#ficha">Ficha</a><a href="#valoracion">Valoración</a><a href="#espera">Listas de espera</a><a href="#primaria">Primaria</a><a href="#especializada">Especializada</a><a href="#publico">Público/privado</a><a href="#ia">IA</a><a href="#territorio">Territorio</a><a href="#perfiles">Perfiles sociales</a><a href="#modelo">Modelo</a><a href="#limites">Límites</a><a href="#fuentes">Fuentes</a></nav>
 </section>
 
 <section class="page-section" id="ficha">
@@ -575,8 +575,30 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
   <p class="source-line"><b>Pregunta:</b> P5A · <b>Base:</b> 2.153 personas que necesitaron consultar (excluye “no ha necesitado”, mutualidad, N.S./N.C.) · <b>Ponderación:</b> PESO · <b>Procedencia:</b> CIS 3574, microdatos MD3574.</p>
 </section>
 
+<section class="page-section" id="modelo">
+  <div class="sectionhead"><div><p class="eyebrow">09 · Modelo exploratorio</p><h2>La diferencia bruta de edad no se sostiene al controlar otras variables.</h2></div><p class="lede">Regresión logística ponderada con PESO: barrera P5A sobre edad, sexo, estudios, ingresos, situación laboral y enfermedad crónica. n=2.045 con predictores completos; 596 casos de barrera. Intervalos por bootstrap agrupado por provincia (400 réplicas).</p></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Factor</th><th class="num">OR ajustada</th><th class="num">IC 95 %</th><th>Lectura</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Edad 35–49</strong> (ref. 18–34)</td><td class="num">1,20</td><td class="num">0,80–1,72</td><td>La brecha bruta se atenúa y no es concluyente.</td></tr>
+      <tr><td><strong>Edad 65+</strong> (ref. 18–34)</td><td class="num">0,60</td><td class="num">0,24–1,37</td><td>Intervalo amplio; no permite afirmar una diferencia.</td></tr>
+      <tr><td><strong>Mujer</strong> (ref. hombre)</td><td class="num">1,30</td><td class="num">1,02–1,69</td><td>Señal débil; no se ajusta por comparaciones múltiples.</td></tr>
+      <tr><td><strong>FP</strong> (ref. superiores)</td><td class="num">1,26</td><td class="num">0,95–1,62</td><td>Compatible con el azar; no concluyente.</td></tr>
+      <tr><td><strong>Ingresos &gt; 5.000 €</strong> (ref. 1.100–1.800 €)</td><td class="num">0,69</td><td class="num">0,47–1,05</td><td>Frontera; no permite hablar de gradiente.</td></tr>
+      <tr><td><strong>Enfermedad crónica</strong> (ref. no)</td><td class="num">1,21</td><td class="num">0,94–1,61</td><td>No concluyente.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="two-col" style="margin-top:20px">
+    <div class="panel"><h3>Hallazgo</h3><p class="small">La diferencia descriptiva de <strong>35–49</strong> frente a <strong>65+</strong> (36,1 % vs 19,3 %) no se reproduce como efecto ajustado: OR 1,20 con IC que cruza 1. La edad sigue siendo una pista, pero el modelo no sostiene que sea un factor independiente con esta base.</p></div>
+    <div class="panel"><h3>Interpretación</h3><p class="small">Parte de la diferencia bruta podría deberse a composición por estudios, ingresos, situación laboral o salud crónica. La señal de <strong>mujer</strong> es débil y única; no debe convertirse en una conclusión fuerte sin corregir comparaciones múltiples.</p></div>
+    <div class="panel"><h3>Límite</h3><p class="small">Modelo logístico ponderado, no diseño complejo completo: no incorpora estratos, PSU ni efectos de diseño; el bootstrap por provincia es una aproximación. La muestra se reduce a 2.045 por predictores incompletos. No es causal.</p></div>
+    <div class="panel"><h3>Pregunta pendiente</h3><p class="small">¿Se mantiene la señal de sexo y desaparece la de edad con un modelo que incluya interacciones edad×situación laboral, hijos a cargo, territorio y uso previo de urgencias? Requiere un diseño y una base más fina, no otro modelo decorativo.</p></div>
+  </div>
+  <p class="source-line"><b>Modelo:</b> logístico ponderado; referencia de edad 18–34; errores bootstrap agrupados por provincia; 400 réplicas; PESO. <b>Código:</b> <a href="https://github.com/mcasrom/oeip-osint-public/blob/main/scripts/cis3574_model.py" target="_blank" rel="noopener">scripts/cis3574_model.py</a>.</p>
+</section>
+
 <section class="page-section" id="limites">
-  <div class="sectionhead"><div><p class="eyebrow">09 · Conclusiones y límites</p><h2>Lo que el dato sostiene y lo que no.</h2></div><p class="lede">La conclusión útil no es “la sanidad está bien” ni “la sanidad está mal”. Es que la relación clínica se valora mejor que la capacidad de acceder a ella.</p></div>
+  <div class="sectionhead"><div><p class="eyebrow">10 · Conclusiones y límites</p><h2>Lo que el dato sostiene y lo que no.</h2></div><p class="lede">La conclusión útil no es “la sanidad está bien” ni “la sanidad está mal”. Es que la relación clínica se valora mejor que la capacidad de acceder a ella.</p></div>
   <div class="analysis-grid">
     <div class="panel"><h3>Tensiones</h3><ul class="small"><li>Valoración positiva del trato y percepción negativa de la lista de espera.</li><li>Preferencia por lo público y uso de lo privado, sin una motivación medida.</li><li>Digitalización y IA con baja comodidad, especialmente cuando sustituyen la relación clínica.</li><li>Acceso desigual: la barrera de primaria se convierte en urgencias o en renuncia.</li></ul></div>
     <div class="panel"><h3>Límites</h3><ul class="small"><li>Submuestra de 2.644; campo de cuatro días (21–24 julio 2026) y afijación no proporcional.</li><li>No es un panel: no permite seguir a las mismas personas entre oleadas.</li><li>Submuestras autonómicas pequeñas; no hay prueba de significación ni ranking.</li><li>No se estiman provincias, municipios, escaños ni resultados electorales.</li><li>Las preguntas de IA y digitalización no forman un índice general de aceptación tecnológica.</li></ul></div>
@@ -586,7 +608,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 </section>
 
 <section class="page-section" id="fuentes">
-  <div class="sectionhead"><div><p class="eyebrow">10 · Método y trazabilidad</p><h2>Cada cifra tiene pregunta, base y ponderación.</h2></div><p class="lede">Las tablas y los SVG se calculan desde los microdatos MD3574. Los originales se conservan fuera de la web pública; esta página solo publica resultados y visualizaciones.</p></div>
+  <div class="sectionhead"><div><p class="eyebrow">11 · Método y trazabilidad</p><h2>Cada cifra tiene pregunta, base y ponderación.</h2></div><p class="lede">Las tablas y los SVG se calculan desde los microdatos MD3574. Los originales se conservan fuera de la web pública; esta página solo publica resultados y visualizaciones.</p></div>
   <div class="table-wrap"><table class="data-table">
     <thead><tr><th>Resultado</th><th>Pregunta</th><th>Base</th><th>Ponderación</th><th>Procedencia</th></tr></thead>
     <tbody>

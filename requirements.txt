@@ -1,2 +1,5 @@
 # Generación de tarjetas OG y utilidades de imagen.
 Pillow>=10.0
+# Modelo exploratorio (uso offline)
+pandas>=2.0
+scikit-learn>=1.3
