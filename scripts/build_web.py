@@ -773,6 +773,27 @@ def datos_page() -> str:
   <div class="note-box"><strong>Regla:</strong> los documentos originales se conservan fuera del directorio público. La web solo sirve resultados agregados y recursos de visualización; los microdatos no se redistribuyen.</div>
 </section>
 </main>'''
+    dataset = {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "OEIP · datos agregados",
+        "description": "Agregados publicados por el Observatorio de Encuestas, Indicadores y Estadísticas Públicas: vivienda, CIS 3574, TIC 2026 y EPA 3T 2026.",
+        "url": "https://oeip.pruebapublica.com/datos.html",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": {"@type": "Person", "name": "Miguel Castillo"},
+        "isPartOf": {"@type": "WebSite", "name": "OEIP", "url": "https://oeip.pruebapublica.com"},
+        "distribution": [
+            {"@type": "DataDownload", "name": name, "contentUrl": "https://oeip.pruebapublica.com" + path, "encodingFormat": "text/csv"}
+            for name, path in [
+                ("Vivienda 2026", "/data/v1/vivienda-2026-agregados.csv"),
+                ("CIS 3574", "/data/v1/cis-3574-agregados.csv"),
+                ("TIC 2026 + CIS 3586", "/data/v1/ine-tic-2026-agregados.csv"),
+                ("EPA 3T 2026", "/data/v1/ine-epa-3t-2026-agregados.csv"),
+            ]
+        ],
+    }
+    schema = '<script type="application/ld+json">' + json.dumps(dataset, ensure_ascii=False, separators=(",", ":")) + '</script>'
+    body = body.replace("</main>", schema + "</main>")
     return layout("Datos y descargas", "Datos agregados de OEIP: vivienda, CIS 3574 y bases; sin microdatos ni documentos originales servidos.", body, "/datos.html")
 
 

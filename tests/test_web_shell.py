@@ -285,6 +285,11 @@ class WebShellTest(unittest.TestCase):
         csv = [p for p in WEB.rglob("*.csv") if p.is_file()]
         self.assertTrue(all(p.parent.name in {"data", "v1", "0.3.0", "0.4.0"} for p in csv), csv)
 
+    def test_data_page_has_dataset_schema(self) -> None:
+        text = (WEB / "datos.html").read_text(encoding="utf-8")
+        self.assertIn('"@type":"Dataset"', text)
+        self.assertIn("vivienda-2026-agregados.csv", text)
+
     def test_data_v1_index_is_present(self) -> None:
         import json
         payload = json.loads((WEB / "data/v1/estudios.json").read_text(encoding="utf-8"))
