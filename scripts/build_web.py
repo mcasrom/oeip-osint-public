@@ -237,7 +237,7 @@ def index_page() -> str:
         <h1>Vivienda, encuestas e indicadores públicos, <em>leídos con método.</em></h1>
         <p>Analizo vivienda, encuestas, indicadores y estadísticas públicas sin convertirlos en pronósticos. Separo lo que una fuente declara, lo que un organismo estima y lo que finalmente ocurre. Primero el expediente documental; después, si procede, la evaluación.</p>
         <div class="meta"><span><b>5</b> análisis publicados</span><span><b>2</b> en preparación</span><span><b>1</b> evaluación electoral</span><span><b>1</b> metodológica</span></div>
-        <div class="hero-actions"><a class="btn primary" href="/estudios/vivienda-2026.html">Abrir vivienda 2026</a><a class="btn ghost" href="/estudios/cis-3574.html">Ver análisis 3574</a><a class="btn ghost" href="/glosario.html">Glosario</a></div>
+        <div class="hero-actions"><a class="btn primary" href="/estudios/vivienda-2026.html">Abrir vivienda 2026</a><a class="btn ghost" href="/estudios/cis-3574.html">Ver análisis 3574</a><a class="btn ghost" href="/casos/29n.html">Caso 29N</a><a class="btn ghost" href="/glosario.html">Glosario</a></div>
       </div>
       <aside class="signal" aria-label="Datos publicados">
         <div class="row"><span class="label"><a href="/estudios/epa-3t-2026.html">EPA · tasa de paro</a></span><span class="value">10,18 %</span></div>
@@ -961,6 +961,20 @@ def caso_29n_page() -> str:
     <thead><tr><th>Partido</th><th class="num">Voto directo</th><th class="num">Estimación CIS</th><th>Escaños CIS</th></tr></thead>
     <tbody>{''.join(f'<tr><td>{esc(a)}</td><td class="num">{b} %</td><td class="num">{c} %</td><td>{d}</td></tr>' for a,b,c,d in rows)}</tbody>
   </table></div>
+  <div class="viz"><svg viewBox="0 0 760 250" role="img" aria-labelledby="c29-chart-title c29-chart-desc">
+    <title id="c29-chart-title">Estimación de voto y escaños del CIS 3584 para el 29N</title>
+    <desc id="c29-chart-desc">Barras con la estimación de voto de PSOE, PP, VOX y Frente Amplio. A la derecha, la horquilla de escaños publicada por el CIS.</desc>
+    <rect width="100%" height="100%" fill="#fffdf8"/>
+    <text x="18" y="20" font-size="10" fill="#556568">Estimación CIS 3584 · barra: voto · derecha: escaños</text>
+    <line x1="150" y1="38" x2="630" y2="38" stroke="#d9d1c2"/>
+    <g font-size="9" fill="#556568">{''.join(f'<line x1="{150 + i * 160}" y1="38" x2="{150 + i * 160}" y2="208" stroke="#e9e3d7"/><text x="{150 + i * 160}" y="222" text-anchor="middle">{i * 10} %</text>' for i in range(4))}</g>
+    <g font-size="11">
+      <text x="18" y="63" font-weight="700" fill="#1e292d">PSOE</text><rect x="150" y="50" width="456" height="20" fill="#123c46"/><text x="614" y="64" font-weight="700" fill="#123c46">33,3 %</text><text x="735" y="64" text-anchor="end" fill="#1e292d">134–143 esc.</text>
+      <text x="18" y="105" font-weight="700" fill="#1e292d">PP</text><rect x="150" y="92" width="350" height="20" fill="#2f7d62"/><text x="508" y="106" font-weight="700" fill="#2f7d62">25,5 %</text><text x="735" y="106" text-anchor="end" fill="#1e292d">98–106 esc.</text>
+      <text x="18" y="147" font-weight="700" fill="#1e292d">VOX</text><rect x="150" y="134" width="252" height="20" fill="#a55b32"/><text x="410" y="148" font-weight="700" fill="#a55b32">18,4 %</text><text x="735" y="148" text-anchor="end" fill="#1e292d">57–65 esc.</text>
+      <text x="18" y="189" font-weight="700" fill="#1e292d">Frente Amplio</text><rect x="150" y="176" width="64" height="20" fill="#d99532"/><text x="222" y="190" font-weight="700" fill="#8a5a1c">4,7 %</text><text x="735" y="190" text-anchor="end" fill="#1e292d">7–11 esc.</text>
+    </g>
+  </svg><div class="viz-caption">La barra es la estimación de voto publicada por el CIS; la cifra derecha es su horquilla de escaños. No es una proyección propia ni un pronóstico.</div></div>
   <p class="source-line">CIS 3584 · Preelectoral elecciones generales 2026 · 45.074 entrevistas · campo 7–30 oct 2026 · CATI · error ±0,5 %. Fuente: <a href="https://www.cis.es/documents/d/guest/3584_estimacion-pdf" target="_blank" rel="noopener">estimación de voto</a>.</p>
 </section>
 <section class="page-section">

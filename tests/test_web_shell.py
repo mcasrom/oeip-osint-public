@@ -187,6 +187,7 @@ class WebShellTest(unittest.TestCase):
         for needle in ("Caso provisional", "CIS 3584", "45.074", "33,3", "25,5", "18,4", "CIS 3587", "8.034", "28,4", "59,5", "sin evaluación"):
             self.assertIn(needle, text)
         self.assertIn("no una estimación de escaños", text)
+        self.assertIn("c29-chart-title", text)
 
     def test_reproducibility_page_is_explicit(self) -> None:
         text = (WEB / "reproducibilidad.html").read_text(encoding="utf-8")
