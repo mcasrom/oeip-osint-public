@@ -17,6 +17,7 @@ PAGES = [
     "investigaciones.html",
     "fichas.html",
     "reproducibilidad.html",
+    "casos/29n.html",
     "evaluaciones.html",
     "evaluaciones/metodologica-cis-3574.html",
     "evaluaciones/electoral-cis-3411-2023.html",
@@ -180,6 +181,12 @@ class WebShellTest(unittest.TestCase):
             self.assertIn(needle, text)
         self.assertNotIn("La dirección editorial y el análisis son de Miguel Castillo", text)
         self.assertNotIn("no se sustituye por una nota de prensa", text)
+
+    def test_29n_case_is_provisional_and_sourced(self) -> None:
+        text = (WEB / "casos/29n.html").read_text(encoding="utf-8")
+        for needle in ("Caso provisional", "CIS 3584", "45.074", "33,3", "25,5", "18,4", "CIS 3587", "8.034", "28,4", "59,5", "sin evaluación"):
+            self.assertIn(needle, text)
+        self.assertIn("no una estimación de escaños", text)
 
     def test_reproducibility_page_is_explicit(self) -> None:
         text = (WEB / "reproducibilidad.html").read_text(encoding="utf-8")

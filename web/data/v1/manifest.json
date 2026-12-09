@@ -10,6 +10,14 @@
       "bytes": 27231,
       "sha256": "29037a229ad3811f91404d61f1faaac037222f7c0f5509f7bc8b9cb501b69987"
     },
+    "cis-3584-preelectoral-2026.csv": {
+      "bytes": 331,
+      "sha256": "aec9b6a301d45ebdf3b65309ec443fab6e35a603ca680a517d8b1a96353c783e"
+    },
+    "cis-3587-voto-directo-2026.csv": {
+      "bytes": 70,
+      "sha256": "f93f3f8f57ca79ecfe55aebfff17ad98e185590e360665339faec0d3e3e413ae"
+    },
     "diccionario.json": {
       "bytes": 645,
       "sha256": "155c2be9b657fb91668a99a13ef961fdfb751b5fa66863e1cf70ef6535f6bfc4"

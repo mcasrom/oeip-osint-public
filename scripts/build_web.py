@@ -364,6 +364,12 @@ def estudios_page(rows: list[dict]) -> str:
   <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Estado de la colección</strong><span>5 expedientes documentales · 1 evaluación electoral · 1 evaluación metodológica.</span></div></div>
   <p class="source-line" style="margin-bottom:12px"><a href="/fichas.html">Ver la ficha técnica comparada</a> · universo, muestra, campo, modo, error, ponderación y no respuesta. <a href="/reproducibilidad.html">Cómo se obtuvo cada cálculo</a>.</p>
   {doc}
+  <a class="doc-row" href="/casos/29n.html" style="border:1px solid var(--line)">
+    <span><span class="doc-title">Caso 29N · preelectoral CIS 3584 y último barómetro</span><span class="doc-sub">Estimación, voto directo y agenda · caso provisional, sin evaluación</span></span>
+    <span class="doc-meta"><span class="badge context">Provisional</span></span>
+    <span class="doc-meta">CIS · 2026</span>
+    <span class="doc-type">Ver caso →</span>
+  </a>
   <div class="note-box"><strong>Lectura correcta:</strong> «Documental verified» significa que el documento y sus hashes están comprobados. No significa que el estudio sea una estimación electoral válida ni que pueda evaluarse.</div>
 </section>
 <section class="page-section">
@@ -925,6 +931,72 @@ def fichas_page() -> str:
     return layout("Fichas técnicas", "Ficha técnica comparada de los cinco análisis OEIP: universo, muestra, campo, modo, error, ponderación y límites.", body, "/fichas.html")
 
 
+def caso_29n_page() -> str:
+    rows = [
+        ("PSOE", "28,7", "33,3", "134–143"), ("PP", "17,2", "25,5", "98–106"),
+        ("VOX", "15,0", "18,4", "57–65"), ("Frente Amplio", "3,3", "4,7", "7–11"),
+        ("ERC-Podemos", "2,4", "3,1", "10–14"), ("EH Bildu", "1,3", "1,8", "7–10"),
+        ("Compromís", "1,2", "1,6", "4–6"), ("Adelante Andalucía", "1,1", "1,5", "3–4"),
+        ("Junts", "0,7", "1,2", "2–4"), ("Podemos", "0,8", "1,1", "0–1"),
+        ("BNG", "0,7", "1,0", "2–3"), ("EAJ-PNV", "0,4", "0,7", "2–4"),
+    ]
+    body = pagehero(
+        "Caso 29N · provisional",
+        "El preelectoral del CIS y el último barómetro.",
+        "Trabajo con los datos publicados antes del 29N. Todavía no hay evaluación: faltan el escrutinio oficial normalizado y las candidaturas. El preelectoral es el CIS 3584; el 3587 es un barómetro, no una estimación de escaños.",
+        'Inicio <span>/</span> <a href="/estudios.html">Análisis</a> <span>/</span> Caso 29N',
+    ) + f'''
+<section class="page-section">
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Caso provisional · sin evaluación</strong><span>No se calcula error electoral ni acierto. La estimación del CIS 3584 y el voto directo del CIS 3587 son operaciones distintas y no se comparan como si fueran la misma.</span></div></div>
+  <div class="kpi-grid">
+    <div class="kpi"><span class="kpi-label">CIS 3584 · muestra</span><strong>45.074</strong><span class="kpi-note">campo 7–30 oct 2026 · CATI · ±0,5 %</span></div>
+    <div class="kpi"><span class="kpi-label">CIS 3587 · muestra</span><strong>8.034</strong><span class="kpi-note">campo 10–17 nov 2026</span></div>
+    <div class="kpi"><span class="kpi-label">Evaluación 29N</span><strong>0</strong><span class="kpi-note">pendiente de escrutinio oficial</span></div>
+    <div class="kpi"><span class="kpi-label">Último dato</span><strong>Barómetro</strong><span class="kpi-note">no es estimación de escaños</span></div>
+  </div>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">01 · Preelectoral CIS 3584</p><h2>La estimación publicada antes de la campaña final.</h2></div><p class="lede">CIS 3584 estima PSOE 33,3 %, PP 25,5 %, VOX 18,4 % y Frente Amplio 4,7 %. La horquilla de escaños es la que publica el CIS; no se recalcula ni se convierte en pronóstico.</p></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Partido</th><th class="num">Voto directo</th><th class="num">Estimación CIS</th><th>Escaños CIS</th></tr></thead>
+    <tbody>{''.join(f'<tr><td>{esc(a)}</td><td class="num">{b} %</td><td class="num">{c} %</td><td>{d}</td></tr>' for a,b,c,d in rows)}</tbody>
+  </table></div>
+  <p class="source-line">CIS 3584 · Preelectoral elecciones generales 2026 · 45.074 entrevistas · campo 7–30 oct 2026 · CATI · error ±0,5 %. Fuente: <a href="https://www.cis.es/documents/d/guest/3584_estimacion-pdf" target="_blank" rel="noopener">estimación de voto</a>.</p>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">02 · Último barómetro CIS 3587</p><h2>Qué decía el voto directo dos semanas después.</h2></div><p class="lede">El CIS 3587 es un barómetro de noviembre, no una estimación de escaños. Su P10R mide voto directo; se compara solo con el voto directo de 3584. Las diferencias son descriptivas: cambian campo, muestra y contexto.</p></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Partido</th><th class="num">3584 · voto directo</th><th class="num">3587 · voto directo</th><th class="num">Diferencia</th></tr></thead>
+    <tbody>
+      <tr><td>PSOE</td><td class="num">28,7 %</td><td class="num">28,4 %</td><td class="num">−0,3 pp</td></tr>
+      <tr><td>PP</td><td class="num">17,2 %</td><td class="num">18,0 %</td><td class="num">+0,8 pp</td></tr>
+      <tr><td>VOX</td><td class="num">15,0 %</td><td class="num">11,6 %</td><td class="num">−3,4 pp</td></tr>
+      <tr><td>Frente Amplio</td><td class="num">3,3 %</td><td class="num">4,1 %</td><td class="num">+0,8 pp</td></tr>
+    </tbody>
+  </table></div>
+  <p class="source-line">CIS 3587 · Barómetro de noviembre 2026 · 8.034 entrevistas · campo 10–17 nov 2026 · P10R. Fuente: <a href="https://www.cis.es/documents/d/guest/es3587mar_A-pdf" target="_blank" rel="noopener">resultados</a>.</p>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">03 · Qué pesa en el debate</p><h2>La agenda del último barómetro.</h2></div><p class="lede">Problemas mencionados en primer, segundo o tercer lugar en el CIS 3587. Es saliencia declarada, no una estimación de voto ni una explicación causal.</p></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Problema</th><th class="num">Top 3</th></tr></thead>
+    <tbody><tr><td>La vivienda</td><td class="num">59,5 %</td></tr><tr><td>La crisis económica</td><td class="num">24,7 %</td></tr><tr><td>Calidad del empleo</td><td class="num">23,9 %</td></tr><tr><td>La inmigración</td><td class="num">23,1 %</td></tr></tbody>
+  </table></div>
+</section>
+<section class="page-section">
+  <div class="two-col">
+    <div class="panel dark"><h3>Qué se puede concluir</h3><p class="small">El CIS 3584 publicó una estimación con PSOE primero, PP segundo y VOX tercero; el barómetro 3587 mantiene el orden del voto directo, con PP algo arriba y VOX abajo. La vivienda es el problema más mencionado.</p></div>
+    <div class="panel"><h3>Qué no se puede concluir</h3><p class="small">No se puede llamar «error» a la diferencia 3584/3587 ni comparar la estimación de 3584 con el voto directo de 3587. Tampoco hay evaluación del 29N: falta el escrutinio oficial normalizado y las candidaturas.</p></div>
+  </div>
+</section>
+<section class="page-section">
+  <div class="note-box"><strong>Siguiente paso.</strong> Cuando estén los datos oficiales, se normalizan candidaturas y resultados, se cruzan con la estimación de 3584 y se calcula el error por partido. Hasta entonces, este caso es documentación provisional, no una evaluación.</div>
+  <p class="source-line">Datos procesados: <a href="/data/v1/cis-3584-preelectoral-2026.csv" download>CSV 3584</a> · <a href="/data/v1/cis-3587-voto-directo-2026.csv" download>CSV 3587</a>. Originales no redistribuidos.</p>
+</section>
+</main>'''
+    return layout("Caso 29N · preelectoral CIS", "Caso provisional del 29N con CIS 3584 y el barómetro CIS 3587: estimación, voto directo, agenda y límites. Sin evaluación hasta el escrutinio oficial.", body, "/casos/29n.html")
+
+
 def reproducibilidad_page() -> str:
     items = [
         ("Vivienda 2026", "vivienda", "INE · IPV 79563 / 79540, ECV 49146 y ETCL 6038", "Variación anual del índice; renta neta media por hogar; coste salarial total.", "Total nacional y CCAA cuando la tabla lo permite.", "No aplica: no es una encuesta de personas.", "Cifras oficiales del INE; no se recalcula el índice.", "No aplica.", "Variación anual: (índice actual / índice anterior − 1) × 100. Rentas y costes: variación anual publicada.", "1 decimal en porcentajes; 0 decimales en euros.", "scripts/build_vivienda.py", "/estudios/vivienda-2026.html"),
@@ -1215,12 +1287,14 @@ def main() -> int:
     (WEB / "investigaciones.html").write_text(investigaciones_page(), encoding="utf-8")
     (WEB / "fichas.html").write_text(fichas_page(), encoding="utf-8")
     (WEB / "reproducibilidad.html").write_text(reproducibilidad_page(), encoding="utf-8")
+    (WEB / "casos").mkdir(exist_ok=True)
+    (WEB / "casos" / "29n.html").write_text(caso_29n_page(), encoding="utf-8")
     (WEB / "evaluaciones").mkdir(exist_ok=True)
     (WEB / "evaluaciones" / "metodologica-cis-3574.html").write_text(evaluacion_metodologica_page(), encoding="utf-8")
     (WEB / "evaluaciones" / "electoral-cis-3411-2023.html").write_text(evaluacion_electoral_3411_page(), encoding="utf-8")
     (WEB / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     (WEB / "rss.xml").write_text(rss_page(), encoding="utf-8")
-    print(f"web OEIP v{VERSION}: {len(rows)} filas · 15 páginas + 5 expedientes")
+    print(f"web OEIP v{VERSION}: {len(rows)} filas · 16 páginas + 5 expedientes")
     return 0
 
 
