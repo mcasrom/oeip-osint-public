@@ -4,6 +4,7 @@ Código y páginas generadas del Observatorio de Encuestas, Indicadores y Estad�
 
 - Web: https://oeip.pruebapublica.com
 - Autor: Miguel Castillo
+- DOI: 10.5281/zenodo.25003070
 - Código: AGPL-3.0
 - Análisis y visualizaciones propias: CC BY 4.0
 - Datos de terceros: condiciones de su fuente

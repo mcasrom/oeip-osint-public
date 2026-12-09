@@ -118,7 +118,7 @@ def footer() -> str:
       </nav>
     </div>
   </div>
-  <div class="wrap footer-license">Código: <a href="https://github.com/mcasrom/oeip-osint-public" target="_blank" rel="noopener">AGPL-3.0</a> · Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Datos de terceros: licencia y atribución de su fuente · <span class="mono">v{VERSION} · actualizado {UPDATED}</span></div>
+  <div class="wrap footer-license">Código: <a href="https://github.com/mcasrom/oeip-osint-public" target="_blank" rel="noopener">AGPL-3.0</a> · Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Datos de terceros: licencia y atribución de su fuente · DOI: <a href="https://doi.org/10.5281/zenodo.25003070" target="_blank" rel="noopener">10.5281/zenodo.25003070</a> · <span class="mono">v{VERSION} · actualizado {UPDATED}</span></div>
 </footer>
 <div class="note-mock"><div class="wrap"><span>OEIP · Investigación y análisis público</span><span>Datos verificables · Metodología abierta · v{VERSION}</span></div></div>'''
 
