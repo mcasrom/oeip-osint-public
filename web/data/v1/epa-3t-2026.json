@@ -1,0 +1,441 @@
+{
+  "version": "v0.4.0",
+  "id": "epa-3t-2026",
+  "title": "EPA · tercer trimestre de 2026",
+  "source": "INE",
+  "updated": "2026-12-08",
+  "rows": [
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Ocupados",
+      "categoria": "Nivel",
+      "valor": "22852.6",
+      "unidad": "miles",
+      "base": "viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Parados",
+      "categoria": "Nivel",
+      "valor": "2591.2",
+      "unidad": "miles",
+      "base": "viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Activos",
+      "categoria": "Nivel",
+      "valor": "25443.8",
+      "unidad": "miles",
+      "base": "viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro",
+      "categoria": "Nivel",
+      "valor": "10.18",
+      "unidad": "%",
+      "base": "viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Ocupados",
+      "categoria": "Variación trimestral",
+      "valor": "73.6",
+      "unidad": "miles",
+      "base": "viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Parados",
+      "categoria": "Variación trimestral",
+      "valor": "95.9",
+      "unidad": "miles",
+      "base": "viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Activos",
+      "categoria": "Variación trimestral",
+      "valor": "169.5",
+      "unidad": "miles",
+      "base": "viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Ocupados",
+      "categoria": "Variación anual",
+      "valor": "465.5",
+      "unidad": "miles",
+      "base": "viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Parados",
+      "categoria": "Variación anual",
+      "valor": "-21.9",
+      "unidad": "miles",
+      "base": "viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Activos",
+      "categoria": "Variación anual",
+      "valor": "443.5",
+      "unidad": "miles",
+      "base": "viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro",
+      "categoria": "Variación trimestral",
+      "valor": "0.31",
+      "unidad": "pp",
+      "base": "viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Asalariados indefinidos",
+      "categoria": "Variación trimestral",
+      "valor": "22.1",
+      "unidad": "miles",
+      "base": "asalariados",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Asalariados temporales",
+      "categoria": "Variación trimestral",
+      "valor": "68.0",
+      "unidad": "miles",
+      "base": "asalariados",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Asalariados indefinidos",
+      "categoria": "Variación anual",
+      "valor": "519.2",
+      "unidad": "miles",
+      "base": "asalariados",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Asalariados temporales",
+      "categoria": "Variación anual",
+      "valor": "48.4",
+      "unidad": "miles",
+      "base": "asalariados",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Ocupados a tiempo completo",
+      "categoria": "Variación trimestral",
+      "valor": "244.4",
+      "unidad": "miles",
+      "base": "ocupados",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Ocupados a tiempo parcial",
+      "categoria": "Variación trimestral",
+      "valor": "-170.8",
+      "unidad": "miles",
+      "base": "ocupados",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Empleo privado",
+      "categoria": "Variación trimestral",
+      "valor": "-16.3",
+      "unidad": "miles",
+      "base": "ocupados",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Empleo público",
+      "categoria": "Variación trimestral",
+      "valor": "89.9",
+      "unidad": "miles",
+      "base": "ocupados",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Hogares todos activos en paro",
+      "categoria": "Nivel",
+      "valor": "786.1",
+      "unidad": "miles",
+      "base": "hogares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Hogares todos activos ocupados",
+      "categoria": "Nivel",
+      "valor": "12226.1",
+      "unidad": "miles",
+      "base": "hogares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Hogares todos activos en paro",
+      "categoria": "Variación trimestral",
+      "valor": "21.8",
+      "unidad": "miles",
+      "base": "hogares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Hogares todos activos en paro",
+      "categoria": "Variación anual",
+      "valor": "-4.8",
+      "unidad": "miles",
+      "base": "hogares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Hogares todos activos ocupados",
+      "categoria": "Variación trimestral",
+      "valor": "-47.6",
+      "unidad": "miles",
+      "base": "hogares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Hogares todos activos ocupados",
+      "categoria": "Variación anual",
+      "valor": "188.5",
+      "unidad": "miles",
+      "base": "hogares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Ocupados por sector",
+      "categoria": "Servicios",
+      "valor": "479.4",
+      "unidad": "miles; variación anual",
+      "base": "viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Ocupados por sector",
+      "categoria": "Construcción",
+      "valor": "30.5",
+      "unidad": "miles; variación anual",
+      "base": "viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Ocupados por sector",
+      "categoria": "Industria",
+      "valor": "-25.9",
+      "unidad": "miles; variación anual",
+      "base": "viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Ocupados por sector",
+      "categoria": "Agricultura",
+      "valor": "-18.6",
+      "unidad": "miles; variación anual",
+      "base": "viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "Andalucía",
+      "valor": "14.91",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "Aragón",
+      "valor": "9.23",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "Asturias",
+      "valor": "10.04",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "Balears",
+      "valor": "4.63",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "Canarias",
+      "valor": "10.92",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "Cantabria",
+      "valor": "7.56",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "Castilla y León",
+      "valor": "7.75",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "Castilla-La Mancha",
+      "valor": "11.36",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "Cataluña",
+      "valor": "8.3",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "Comunitat Valenciana",
+      "valor": "11.82",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "Extremadura",
+      "valor": "13.01",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "Galicia",
+      "valor": "9.17",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "Madrid",
+      "valor": "8.18",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "Murcia",
+      "valor": "10.8",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "Navarra",
+      "valor": "9.16",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "País Vasco",
+      "valor": "7.17",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "Rioja",
+      "valor": "8.63",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "Ceuta",
+      "valor": "18.5",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    },
+    {
+      "estudio": "EPA 3T 2026",
+      "indicador": "Tasa de paro por CCAA",
+      "categoria": "Melilla",
+      "valor": "18.87",
+      "unidad": "%",
+      "base": "16+ en viviendas familiares",
+      "fuente": "INE EPA 3T 2026"
+    }
+  ]
+}

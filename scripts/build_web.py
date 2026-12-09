@@ -1,0 +1,1015 @@
+#!/usr/bin/env python3
+"""Construye la shell editorial OEIP v0.2.0.
+
+No copia datos a web/: solo HTML, CSS inline y robots. Los datos electorales
+no se sirven. Las páginas se generan con estados vacíos y trazabilidad.
+"""
+from __future__ import annotations
+
+import base64
+import csv
+import html
+import json
+from datetime import datetime, timezone
+from email.utils import format_datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+WEB = ROOT / "web"
+DATA = ROOT / "data"
+CSS = (WEB / "assets" / "css" / "oeip.css").read_text(encoding="utf-8")
+VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip() if (ROOT / "VERSION").exists() else "0.2.0"
+UPDATED = "2026-12-08"
+BUILD_DT = datetime.now(timezone.utc)
+BUILD_ISO = BUILD_DT.strftime("%Y-%m-%dT%H:%M:%SZ")
+BUILD_STAMP = BUILD_DT.strftime("%Y-%m-%d · %H:%M UTC")
+BUILD_SHORT = BUILD_DT.strftime("%d/%m · %H:%M UTC")
+BUILD_RFC = format_datetime(BUILD_DT)
+
+
+def esc(value) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def fmt_bytes(n: int) -> str:
+    n = int(n)
+    if n >= 1024 * 1024:
+        return f"{n / (1024 * 1024):.1f} MB"
+    return f"{n / 1024:.0f} KB"
+
+
+def load_inventory() -> list[dict]:
+    with (DATA / "estudios_cis.csv").open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def load_manifest() -> dict:
+    return json.loads((DATA / "raw" / "cis" / "3586" / "manifest.json").read_text(encoding="utf-8"))
+
+
+def data_uri(path: Path) -> str:
+    return "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+
+
+def nav(active: str) -> str:
+    items = [
+        ("/", "Inicio"),
+        ("/estudios.html", "Análisis"),
+        ("/investigaciones.html", "Investigaciones"),
+        ("/metodologia.html", "Método"),
+        ("/datos.html", "Datos"),
+        ("/sobre.html", "Sobre"),
+    ]
+    desktop = "".join(
+        f'<a class="{"active" if active == href else ""}" href="{href}">{label}</a>' for href, label in items
+    )
+    mobile = "".join(f'<a href="{href}">{label}</a>' for href, label in items)
+    return f'''
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Principal">
+      <a class="brand" href="/" aria-label="OEIP, inicio">
+        <span class="mark" aria-hidden="true"></span>
+        <span><span class="brandname">OEIP</span><span class="brandsub">Observatorio de encuestas, indicadores y estadísticas públicas</span></span>
+      </a>
+      <details class="mobilemenu">
+        <summary>Menú</summary>
+        <div class="menupanel">{mobile}</div>
+      </details>
+      <div class="navlinks" aria-label="Principal">
+        {desktop}
+      </div>
+    </nav>
+    <div class="header-meta">
+      <span class="mockbadge">Investigación abierta · v{VERSION}</span>
+      <time class="headerstamp" datetime="{BUILD_ISO}" title="Hora de generación del sitio"><span class="stampfull">Actualizado {BUILD_STAMP}</span><span class="stampshort">{BUILD_SHORT}</span></time>
+    </div>
+  </div>
+</header>'''
+
+
+def footer() -> str:
+    return f'''
+<footer>
+  <div class="wrap footer-in">
+    <div class="footer-main">
+      <div class="footer-brand">OEIP<span>Investigación independiente · Datos verificables · Análisis reproducible</span></div>
+      <p class="footer-lead">Proyecto independiente de Prueba Pública.</p>
+      <p class="footer-author"><strong>M. Castillo</strong> es desarrollador indie. En <a href="https://www.pruebapublica.com" target="_blank" rel="noopener">pruebapublica.com</a> crea proyectos sobre datos, política y geopolítica con una regla común: primero la fuente, después la lectura.</p>
+      <p>Analizo encuestas, estadísticas e indicadores públicos. Publico resultados propios, documentación de fuentes, metodología y limitaciones.</p>
+      <p>Sin publicidad. Sin afiliación partidista. Sin conclusiones que excedan los datos.</p>
+    </div>
+    <div class="footer-side">
+      <a class="btn primary footer-support" href="https://ko-fi.com/m_castillo" target="_blank" rel="noopener">Apoyar el proyecto ↗</a>
+      <p class="footer-note">Ko-fi es opcional. No condiciona la publicación ni el método.</p>
+      <nav class="footer-links" aria-label="Enlaces del proyecto">
+        <a href="/metodologia.html">Metodología</a>
+        <a href="/datos.html">Datos y descargas</a>
+        <a href="/fichas.html">Fichas técnicas</a>
+        <a href="/evaluaciones.html">Evaluaciones</a>
+        <a href="/cambios.html">Cambios</a>
+        <a href="/sobre.html">Sobre OEIP</a>
+        <a href="/investigaciones.html">Próximas investigaciones</a>
+        <a href="/suscribirse.html">Aviso de nuevos estudios</a>
+        <a href="/privacidad.html">Privacidad y aviso legal</a>
+        <a href="/glosario.html">Glosario</a>
+        <!--email_off--><a href="mailto:info@pruebapublica.com?subject=Contacto%20OEIP">Contacto</a><!--/email_off-->
+        <a href="/estudios.html">Análisis publicados</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap footer-license">Código: <a href="https://github.com/mcasrom/oeip-osint-public" target="_blank" rel="noopener">AGPL-3.0</a> · Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Datos de terceros: licencia y atribución de su fuente · <span class="mono">v{VERSION} · actualizado {UPDATED}</span></div>
+</footer>
+<div class="note-mock"><div class="wrap"><span>OEIP · Investigación y análisis público</span><span>Datos verificables · Metodología abierta · v{VERSION}</span></div></div>'''
+
+
+def layout(title: str, description: str, body: str, active: str = "/", *, canonical: str = "", og_image: str = "/assets/og/oeip.png", og_title: str = "") -> str:
+    site = "https://oeip.pruebapublica.com"
+    canonical_url = canonical or active
+    if not canonical_url.startswith("http"):
+        canonical_url = site + canonical_url
+    image_url = og_image if og_image.startswith("http") else site + og_image
+    social_title = og_title or f"{title} · OEIP"
+    is_article = "/estudios/" in canonical_url and not canonical_url.endswith("/estudios.html")
+    og_type = "article" if is_article else "website"
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "Article" if is_article else ("WebSite" if active == "/" else "WebPage"),
+        "name": social_title,
+        "headline": social_title,
+        "description": description,
+        "url": canonical_url,
+        "image": image_url,
+        "inLanguage": "es-ES",
+        "isPartOf": {"@type": "WebSite", "name": "OEIP", "url": site},
+        "author": {"@type": "Person", "name": "Miguel Castillo"},
+        "publisher": {
+            "@type": "Organization",
+            "name": "OEIP",
+            "url": site,
+            "logo": {"@type": "ImageObject", "url": site + "/assets/og/oeip.png"},
+        },
+    }
+    if is_article:
+        schema["license"] = "https://creativecommons.org/licenses/by/4.0/"
+        schema["datePublished"] = "2026-12-08"
+        schema["dateModified"] = "2026-12-08"
+    schema_tag = '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False, separators=(",", ":")) + '</script>'
+    return f'''<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{esc(canonical_url)}">
+<link rel="alternate" type="application/rss+xml" title="OEIP · análisis" href="https://oeip.pruebapublica.com/rss.xml">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="OEIP">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="{esc(social_title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:url" content="{esc(canonical_url)}">
+<meta property="og:image" content="{esc(image_url)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OEIP · Observatorio de Encuestas e Indicadores Públicos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(social_title)}">
+<meta name="twitter:description" content="{esc(description)}">
+<meta name="twitter:image" content="{esc(image_url)}">
+<meta name="theme-color" content="#123c46">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OEIP">
+{schema_tag}
+<title>{esc(title)} · OEIP</title>
+<style>{CSS}</style>
+</head>
+<body>
+<div class="topline"></div>
+{nav(active)}
+{body}
+{footer()}
+<script src="/pwa.js" defer></script>
+</body>
+</html>
+'''
+
+
+def pagehero(kicker: str, title: str, lead: str, crumbs: str = "") -> str:
+    crumb_html = f'<div class="crumbs">{crumbs}</div>' if crumbs else ""
+    return f'''<main class="container">
+<div class="pagehero">{crumb_html}<p class="kickerline">{esc(kicker)}</p><h1>{title}</h1><p class="lede">{lead}</p></div>
+'''
+
+
+def subscribe_cta(compact: bool = False) -> str:
+    return f'''<section class="page-section" id="aviso">
+  <div class="cta">
+    <div>
+      <p class="eyebrow">Aviso de nuevos estudios</p>
+      <h2>Un correo cuando haya un análisis nuevo.</h2>
+      <p>Sin newsletter de noticias ni envíos diarios. Te aviso cuando publique un estudio o una corrección relevante. Confirmación por email y baja en un clic.</p>
+    </div>
+    <form class="subscribe-form" method="post" action="/api/subscribe">
+      <input type="hidden" name="source" value="oeip">
+      <input type="hidden" name="tags" value="oeip">
+      <input type="hidden" name="page" value="{'/suscribirse.html' if compact else '/'}">
+      <label for="aviso-email" class="sr-only">Tu correo electrónico</label>
+      <input id="aviso-email" type="email" name="email" autocomplete="email" placeholder="tu@correo.com" required>
+      <button class="btn primary" type="submit">Recibir aviso</button>
+    </form>
+  </div>
+</section>'''
+
+
+def index_page() -> str:
+    body = f'''
+<div class="hero-band">
+<div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">Investigación independiente · análisis público</p>
+        <h1>Vivienda, encuestas e indicadores públicos, <em>leídos con método.</em></h1>
+        <p>Analizo vivienda, encuestas, indicadores y estadísticas públicas sin convertirlos en pronósticos. Separo lo que una fuente declara, lo que un organismo estima y lo que finalmente ocurre. Primero el expediente documental; después, si procede, la evaluación.</p>
+        <div class="meta"><span><b>5</b> análisis publicados</span><span><b>2</b> en preparación</span><span><b>0</b> evaluaciones</span></div>
+        <div class="hero-actions"><a class="btn primary" href="/estudios/vivienda-2026.html">Abrir vivienda 2026</a><a class="btn ghost" href="/estudios/cis-3574.html">Ver análisis 3574</a><a class="btn ghost" href="/glosario.html">Glosario</a></div>
+      </div>
+      <aside class="signal" aria-label="Datos publicados">
+        <div class="row"><span class="label"><a href="/estudios/epa-3t-2026.html">EPA · tasa de paro</a></span><span class="value">10,18 %</span></div>
+        <div class="row"><span class="label"><a href="/estudios/tic-ia-2026.html">TIC · uso de IA</a></span><span class="value">54,8 %</span></div>
+        <div class="row"><span class="label"><a href="/estudios/cis-3586.html">CIS 3586 · interés político</a></span><span class="value">63,3 %</span></div>
+        <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="note"><a href="/estudios.html">Ver los 5 análisis</a> · Evaluación electoral pendiente.</p>
+      </aside>
+    </div>
+  </div>
+
+</div>
+
+<main>
+  <section class="page-section">
+    <div class="wrap">
+      <div class="sectionhead"><div><p class="eyebrow">01 · Expedientes</p><h2>Cinco documentos reales, cinco lecturas.</h2></div><p class="lede">La vivienda analiza precios, renta y territorio; el 3586 es contexto documental; el 3574, salud pública con microdatos; el TIC 2026 se cruza con el 3586; y la EPA 3T 2026 analiza empleo.</p></div>
+      <a class="doc-row" href="/estudios/vivienda-2026.html" style="border:1px solid var(--line)">
+        <span><span class="doc-title">Vivienda 2026 · precios, renta y territorio</span><span class="doc-sub">IPV 3T 2026 · renta de los hogares · coste salarial</span></span>
+        <span class="doc-meta"><span class="badge ok">Fuente verificada</span></span>
+        <span class="doc-meta">INE · 4-dic-2026</span>
+        <span class="doc-type">Ver vivienda →</span>
+      </a>
+      <a class="doc-row" href="/estudios/cis-3586.html" style="border:1px solid var(--line)">
+        <span><span class="doc-title">CIS 3586 · Encuesta sobre tendencias sociales (VI)</span><span class="doc-sub">PDF y Excel originales · SHA-256 verificado</span></span>
+        <span class="doc-meta"><span class="badge ok">Documental verificado</span></span>
+        <span class="doc-meta">Campo 30-oct → 11-nov-2026</span>
+        <span class="doc-type">Ver contexto 3586 →</span>
+      </a>
+      <a class="doc-row" href="/estudios/cis-3574.html" style="border:1px solid var(--line)">
+        <span><span class="doc-title">CIS 3574 · Barómetro Sanitario 2026 (2.ª oleada)</span><span class="doc-sub">Análisis con microdatos · tablas y gráficos propios</span></span>
+        <span class="doc-meta"><span class="badge ok">Documental verificado</span></span>
+        <span class="doc-meta">Campo 21 → 24-jul-2026</span>
+        <span class="doc-type">Ver análisis 3574 →</span>
+      </a>
+      <a class="doc-row" href="/estudios/tic-ia-2026.html" style="border:1px solid var(--line)">
+        <span><span class="doc-title">TIC 2026 + CIS 3586 · IA, uso y expectativas</span><span class="doc-sub">Uso declarado de IA generativa frente a expectativas sobre robots</span></span>
+        <span class="doc-meta"><span class="badge ok">Fuente verificada</span></span>
+        <span class="doc-meta">INE · 11-nov-2026</span>
+        <span class="doc-type">Ver uso de IA →</span>
+      </a>
+      <a class="doc-row" href="/estudios/epa-3t-2026.html" style="border:1px solid var(--line)">
+        <span><span class="doc-title">EPA 3T 2026 · empleo, paro y hogares</span><span class="doc-sub">Ocupación, actividad, sectores, contratos y territorio</span></span>
+        <span class="doc-meta"><span class="badge ok">Fuente verificada</span></span>
+        <span class="doc-meta">INE · 27-oct-2026</span>
+        <span class="doc-type">Ver paro por CCAA →</span>
+      </a>
+      <p class="source-line" style="margin-top:14px">No hay evaluación electoral del 29N: faltan escrutinio oficial y candidaturas. Los cinco análisis ya están publicados; el CIS 3586 es contexto, no estimación.</p>
+    </div>
+  </section>
+  <section class="page-section">
+    <div class="wrap">
+      <div class="sectionhead"><div><p class="eyebrow">02 · Qué se puede consultar</p><h2>Tres capas separadas.</h2></div><p class="lede">No se mezcla intención declarada, estimación del organismo y resultado oficial.</p></div>
+      <div class="link-grid">
+        <a class="link-card" href="/estudios.html"><span class="lc-kicker">Estudios</span><strong>Expedientes documentales</strong><span>Fichas de fuente, campo, muestra y trazabilidad. No son evaluaciones.</span></a>
+        <a class="link-card" href="/evaluaciones.html"><span class="lc-kicker">Evaluaciones</span><strong>Bloqueadas</strong><span>Sin estudio electoral verificado y resultado normalizado no hay cálculo.</span></a>
+        <a class="link-card" href="/metodologia.html"><span class="lc-kicker">Método</span><strong>Estados y límites</strong><span>verified, provisional y rejected; sin nota global del organismo.</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="page-section">
+    <div class="wrap">
+      <div class="two-col">
+        <div class="panel dark"><p class="eyebrow" style="color:var(--amber-2)">Regla editorial</p><h3>El 3586 no entra en la evaluación.</h3><p class="small">Es contexto preelectoral. Su estado documental es verified, pero su estado de evaluación es not_applicable. No se compara con el escrutinio.</p></div>
+        <div class="panel"><p class="eyebrow">Regla de datos</p><h3>Si falta, se dice.</h3><p class="small">Sin fuente, fecha, hash y resultado oficial no hay fila. Sin estudio electoral verificado no hay evaluación. Sin resultados no hay gráfico.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="page-section">
+    <div class="wrap">
+      <div class="sectionhead"><div><p class="eyebrow">03 · Próximas investigaciones</p><h2>Lo que estoy preparando.</h2></div><p class="lede">Dos investigaciones con documentación verificada. Sin fechas hasta que el análisis y los límites estén cerrados.</p></div>
+      <div class="link-grid">
+        <a class="link-card" href="/investigaciones.html?t=vivienda#vivienda"><span class="lc-kicker">En preparación</span><strong>Vivienda: acceso y desigualdad</strong><span>Percepción, esfuerzo y territorio con CIS 3587 e INE.</span></a>
+        <a class="link-card" href="/investigaciones.html?t=empleo#empleo"><span class="lc-kicker">En preparación</span><strong>Empleo: cantidad y calidad</strong><span>EPA, condiciones laborales y percepción con CIS 3587.</span></a>
+      </div>
+      <p class="source-line">La cartera completa, con fuentes y límites, está en <a href="/investigaciones.html">Próximas investigaciones</a>.</p>
+    </div>
+  </section>
+  {subscribe_cta()}
+</main>
+'''
+    return layout("Vivienda, encuestas e indicadores públicos con datos", "OEIP: análisis independientes de vivienda, encuestas, indicadores y estadísticas públicas. IPV 3T 2026, CIS 3574, CIS 3586, TIC 2026 y EPA 3T 2026 con datos, método y límites.", body, "/", og_title="Vivienda, encuestas e indicadores públicos con datos · OEIP")
+
+
+def estudios_page(rows: list[dict]) -> str:
+    row = next((r for r in rows if r["estudio"] == "3586"), None)
+    doc = ""
+    if row:
+        doc = f'''
+<a class="doc-row" href="/estudios/vivienda-2026.html" style="border:1px solid var(--line)">
+  <span><span class="doc-title">Vivienda en España 2026 · precios, renta y territorio</span><span class="doc-sub">INE · IPV 3T 2026 + ECV 2025 + ETCL 2025</span></span>
+  <span class="doc-meta"><span class="badge ok">Fuente verificada</span></span>
+  <span class="doc-meta"><span class="badge analysis">Análisis</span> <span class="badge">No evaluación electoral</span></span>
+  <span class="doc-type">Ver vivienda →</span>
+</a>
+<a class="doc-row" href="/estudios/cis-3586.html" style="border:1px solid var(--line)">
+  <span><span class="doc-title">{esc(row["titulo"])}</span><span class="doc-sub">Estudio {esc(row["estudio"])} · {esc(row["tipo"])} · {esc(row["ambito"])}</span></span>
+  <span class="doc-meta"><span class="badge ok">Documental verified</span></span>
+  <span class="doc-meta"><span class="badge context">Contexto</span> <span class="badge">Evaluación no aplica</span></span>
+  <span class="doc-type">Ver contexto 3586 →</span>
+</a>
+<a class="doc-row" href="/estudios/cis-3574.html" style="border:1px solid var(--line)">
+  <span><span class="doc-title">Barómetro Sanitario 2026 · segunda oleada</span><span class="doc-sub">Estudio 3574 · salud pública · análisis con microdatos</span></span>
+  <span class="doc-meta"><span class="badge ok">Documental verified</span></span>
+  <span class="doc-meta"><span class="badge analysis">Análisis</span> <span class="badge">Evaluación no aplica</span></span>
+  <span class="doc-type">Ver análisis 3574 →</span>
+</a>
+<a class="doc-row" href="/estudios/tic-ia-2026.html" style="border:1px solid var(--line)">
+  <span><span class="doc-title">TIC 2026 + CIS 3586 · IA, uso y expectativas</span><span class="doc-sub">INE + CIS · comparación agregada de uso y expectativas</span></span>
+  <span class="doc-meta"><span class="badge ok">Documental verified</span></span>
+  <span class="doc-meta"><span class="badge analysis">Análisis</span> <span class="badge">No evaluación electoral</span></span>
+  <span class="doc-type">Ver uso de IA →</span>
+</a>
+<a class="doc-row" href="/estudios/epa-3t-2026.html" style="border:1px solid var(--line)">
+  <span><span class="doc-title">EPA 3T 2026 · empleo, paro y hogares</span><span class="doc-sub">INE · encuesta trimestral · no registro administrativo</span></span>
+  <span class="doc-meta"><span class="badge ok">Documental verified</span></span>
+  <span class="doc-meta"><span class="badge analysis">Análisis</span> <span class="badge">No evaluación electoral</span></span>
+  <span class="doc-type">Ver paro por CCAA →</span>
+</a>'''
+    body = pagehero("01 · Estudios", "Expedientes documentales.", "Cada ficha conserva la fuente original, el campo, la muestra, los documentos y sus hashes. Un expediente verificado como contexto no es un estudio evaluable.", 'Inicio <span>/</span> Estudios') + f'''
+<section class="page-section">
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Estado de la colección</strong><span>5 expedientes documentales · 0 estudios electorales listos para evaluación.</span></div></div>
+  <p class="source-line" style="margin-bottom:12px"><a href="/fichas.html">Ver la ficha técnica comparada</a> · universo, muestra, campo, modo, error, ponderación y no respuesta.</p>
+  {doc}
+  <div class="note-box"><strong>Lectura correcta:</strong> «Documental verified» significa que el documento y sus hashes están comprobados. No significa que el estudio sea una estimación electoral válida ni que pueda evaluarse.</div>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">Estudios evaluables</p><h2>Ahora mismo: ninguno.</h2></div><p class="lede">Los estudios electorales de 2015–2023 siguen en estado provisional. No se convierten en evaluaciones por el hecho de existir en el inventario.</p></div>
+  <div class="empty-large"><div class="ring">◌</div><strong>Sin estudios electorales verificados</strong><span>La colección se completará cuando cada estudio tenga fuente, campo, muestra, tipo y estado de evaluación documentados.</span></div>
+</section>
+</main>'''
+    return layout("Estudios", "Expedientes documentales OEIP: Vivienda 2026, CIS 3586, CIS 3574, TIC 2026 + CIS 3586 y EPA 3T 2026; sin evaluación electoral.", body, "/estudios.html")
+
+
+def dossier_page(row: dict, manifest: dict) -> str:
+    pdf = manifest["pdf"]; xlsx = manifest["xlsx"]
+    body = pagehero("Expediente documental · CIS 3586", "Encuesta sobre tendencias sociales (VI).", "Ficha documental del estudio 3586. Se conserva como contexto preelectoral verificado. No es una estimación electoral y no genera evaluación.", 'Inicio <span>/</span> <a href="/estudios.html">Estudios</a> <span>/</span> CIS 3586') + f'''
+<div class="study-actions">
+  <a class="btn primary" href="/data/v1/estudios.json" download>Descargar índice (JSON)</a>
+  <a class="btn ghost" href="/datos.html">Ver datos y método</a>
+  <details><summary>Citar</summary><p>Castillo, M. (2026). «CIS 3586: encuesta sobre tendencias sociales (VI)». OEIP. https://oeip.pruebapublica.com/estudios/cis-3586.html · Fuente: CIS 3586, campo 30 oct–11 nov 2026.</p></details>
+  <span class="next">Siguiente: <a href="/estudios/tic-ia-2026.html">TIC 2026, uso de IA</a></span>
+</div>
+<section class="page-section">
+  <p class="source-line"><strong>Título oficial:</strong> «Encuesta sobre tendencias sociales (VI)». El diseño es transversal: describe opiniones y expectativas en un momento, no una serie temporal.</p>
+  <div class="note-box"><strong>Advertencia expresa:</strong> el 3586 no constituye una estimación electoral. Es una encuesta transversal sobre opiniones y expectativas, con un módulo C2R de intención de voto. No mide una tendencia temporal, no se compara con el escrutinio y no satisface el prerrequisito de evaluación.</div>
+  <div class="dossier-hero">
+    <div>
+      <div class="meta-grid">
+        <div class="meta-item"><dt>Estudio</dt><dd>{esc(row["estudio"])}<small>{esc(row["titulo"])}</small></dd></div>
+        <div class="meta-item"><dt>Organismo</dt><dd>CIS<small>Centro de Investigaciones Sociológicas</small></dd></div>
+        <div class="meta-item"><dt>Ámbito</dt><dd>{esc(row["ambito"])}<small>Población de 18 años y más</small></dd></div>
+        <div class="meta-item"><dt>Trabajo de campo</dt><dd>{esc(row["campo_inicio"])} → {esc(row["campo_fin"])}<small>Fechas del avance del CIS</small></dd></div>
+        <div class="meta-item"><dt>Publicación</dt><dd>{esc(row["publicacion"])}<small>Avance de resultados</small></dd></div>
+        <div class="meta-item"><dt>Muestra</dt><dd>{esc(row["muestra"])}<small>Entrevistas realizadas</small></dd></div>
+      </div>
+    </div>
+    <aside class="dossier-stamp">
+      <div class="stamp-label">Estado del expediente</div>
+      <div class="stamp-big">Contexto</div>
+      <p class="stamp-sub">Documento verificado, evaluación no aplicable.</p>
+      <div class="stamp-badges"><span class="badge ok">Documental verified</span><span class="badge context">Uso: contexto</span><span class="badge blocked">Evaluación: no aplica</span></div>
+    </aside>
+  </div>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">Trazabilidad documental</p><h2>Los archivos originales, no solo sus nombres.</h2></div><p class="lede">PDF y Excel descargados de la ficha del CIS. Los hashes se recalculan en la validación del proyecto.</p></div>
+  <div class="tablewrap"><table class="data-table">
+    <thead><tr><th>Documento</th><th>Archivo local</th><th>Tamaño</th><th>SHA-256</th><th>Fuente</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Avance de resultados</strong><br><span class="badge ok">verified</span></td><td class="hash">{esc(pdf["file"])}</td><td>{fmt_bytes(pdf["bytes"])}</td><td class="hash">{esc(pdf["sha256"])}</td><td><a href="{esc(pdf["url"])}" rel="noopener" target="_blank">CIS PDF ↗</a></td></tr>
+      <tr><td><strong>Cruces completos</strong><br><span class="badge ok">verified</span></td><td class="hash">{esc(xlsx["file"])}</td><td>{fmt_bytes(xlsx["bytes"])}</td><td class="hash">{esc(xlsx["sha256"])}</td><td><a href="{esc(xlsx["url"])}" rel="noopener" target="_blank">CIS Excel ↗</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="source-line" style="margin-top:12px">Consultado: {esc(manifest.get("consulted_at", "—"))}. Estado del manifest: <code>{esc(manifest.get("state", "—"))}</code>. Uso: <code>{esc(manifest.get("use", "—"))}</code>. Evaluación: <code>{esc(manifest.get("evaluation_state", "—"))}</code>.</p>
+</section>
+<section class="page-section">
+  <div class="two-col">
+    <div class="panel"><h3>Qué contiene</h3><p class="small">Frecuencias y cruces de una encuesta nacional transversal sobre opiniones y expectativas. Incluye un módulo de intención de voto C2R, pero el estudio no es una estimación electoral.</p></div>
+    <div class="panel"><h3>Qué no se hace aquí</h3><p class="small">No se calcula MAE, sesgo ni error. No se compara con resultados. No se estiman provincias ni escaños. No se usa para la media del 29N.</p></div>
+  </div>
+  <div class="note-box"><strong>Motivo:</strong> el campo termina antes del 29N, pero la publicación es posterior. Además, su estado de evaluación es <code>not_applicable</code>: no es un estudio electoral evaluable.</div>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">Lectura del expediente</p><h2>Qué encuentra el CIS 3586.</h2></div><p class="lede">Síntesis descriptiva de los resultados. Las cifras son del CIS; las sumas y diferencias son cálculos OEIP. No hay inferencia causal ni estimación electoral.</p></div>
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Lectura en cuatro niveles</strong><span>Dato original · cálculo OEIP · interpretación · limitación. Cada tabla remite a su pregunta y hoja.</span></div></div>
+  <p class="lede"><strong>Resumen.</strong> El 3586 describe una opinión pública que pide protección pública, desconfía de los partidos y mira con ambivalencia el cambio tecnológico. No es un pronóstico electoral.</p>
+  <div class="two-col" style="margin-top:22px">
+    <div class="panel"><h3>Estado y confianza</h3><p class="small">El 72,8 % apoya que el Estado intervenga en la economía; solo el 21,1 % prefiere no intervención. Pero la confianza media en los partidos es 3,88/10, frente a 6,53 en la Constitución. El 47,2 % <strong>dice</strong> confiar menos en los partidos que hace cinco años; es una declaración retrospectiva, no una serie objetiva.</p><p class="small"><span class="badge context">P3 · P4 · P5</span></p></div>
+    <div class="panel"><h3>Tecnología y trabajo</h3><p class="small">El 58,2 % cree que los robots aumentarán el paro y solo el 9,9 % que crearán empleo. El 84,2 % espera más robots que sustituyan trabajadores. La expansión tecnológica se ve como presión laboral, no como promesa automática.</p><p class="small"><span class="badge context">P12 · P13 · P19</span></p></div>
+  </div>
+  <div class="two-col" style="margin-top:14px">
+    <div class="panel"><h3>Futuro social</h3><p class="small">El 76,9 % espera más soledad, el 69,6 % más desastres naturales, el 62,7 % más diferencias sociales y el 57,5 % más deterioro ambiental. En paralelo, el 70,2 % espera más mujeres en puestos de responsabilidad y el 72,7 % más interés por la salud. No se mide apoyo a la igualdad ni una tendencia temporal.</p><p class="small"><span class="badge context">P16 · P17 · P18 · P19</span></p></div>
+    <div class="panel"><h3>Interés y educación</h3><p class="small">El 63,3 % declara mucho o bastante interés político. La brecha por estudios es muy grande: 80,1 % entre titulados superiores frente a 33,3 % entre quienes no tienen estudios. Es una asociación descriptiva, no una relación causal.</p><p class="small"><span class="badge context">P1</span></p></div>
+  </div>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">Resultados</p><h2>Las cifras que sostienen la lectura.</h2></div><p class="lede">Tablas seleccionadas por relevancia sustantiva. No se reproducen las 54 preguntas: el inventario completo está en el repositorio.</p></div>
+  <h3>Trazabilidad de los titulares</h3>
+  <div class="tablewrap"><table class="data-table"><thead><tr><th>Titular</th><th>Pregunta</th><th>Base</th><th>Fuente</th></tr></thead><tbody>
+  <tr><td>72,75 % apoya intervención del Estado</td><td>P3</td><td class="num">8.044</td><td>PDF p. 3; Excel `Resultados`</td></tr>
+  <tr><td>63,32 % mucho/bastante interés</td><td>P1 (suma)</td><td class="num">8.044</td><td>PDF p. 2; Excel `Nivel de estudios`</td></tr>
+  <tr><td>58,20 % robots aumentarán el paro</td><td>P12</td><td class="num">8.044</td><td>PDF p. 7; Excel `Nivel de estudios`</td></tr>
+  <tr><td>6,53 confianza media en la Constitución</td><td>P4</td><td class="num">7.809</td><td>PDF p. 4; Excel `Resultados`</td></tr>
+  <tr><td>3,88 confianza media en partidos</td><td>P4</td><td class="num">7.932</td><td>PDF p. 4; Excel `Resultados`</td></tr>
+  <tr><td>84,2 % más robots que sustituyen</td><td>P19</td><td class="num">8.044</td><td>PDF p. 10</td></tr>
+  <tr><td>76,9 % más soledad</td><td>P17</td><td class="num">8.044</td><td>PDF p. 10</td></tr>
+  <tr><td>62,7 % más diferencias sociales</td><td>P18</td><td class="num">8.044</td><td>PDF p. 10</td></tr>
+  <tr><td>47,2 % dice confiar menos en partidos</td><td>P5</td><td class="num">8.044</td><td>PDF p. 4</td></tr>
+  <tr><td>8,95 probabilidad media de voto</td><td>C1</td><td class="num">8.012</td><td>PDF p. 12</td></tr>
+  <tr><td>78,9 % marca 10 en probabilidad de voto</td><td>C1</td><td class="num">8.044</td><td>PDF p. 12</td></tr>
+  </tbody></table></div>
+  <p class="source-line">Sumas y diferencias: cálculo OEIP. Datos: CIS. Las bases de P4 y C1 excluyen NS/NC cuando el CIS calcula la media.</p>
+  <h3>Intervención económica por ideología</h3>
+  <div class="tablewrap"><table class="data-table"><thead><tr><th>Autoubicación</th><th>Apoya intervención</th><th>Base ponderada</th></tr></thead><tbody>
+  <tr><td>1 Izquierda</td><td class="num">90,45 %</td><td class="num">1.452,9</td></tr><tr><td>2</td><td class="num">95,92 %</td><td class="num">511,2</td></tr><tr><td>3</td><td class="num">95,28 %</td><td class="num">1.086,1</td></tr><tr><td>4</td><td class="num">88,04 %</td><td class="num">676,3</td></tr><tr><td>5</td><td class="num">64,75 %</td><td class="num">1.635,6</td></tr><tr><td>6</td><td class="num">60,68 %</td><td class="num">598,5</td></tr><tr><td>7</td><td class="num">51,59 %</td><td class="num">565,0</td></tr><tr><td>8</td><td class="num">45,11 %</td><td class="num">479,4</td></tr><tr><td>9</td><td class="num">43,68 %</td><td class="num">102,4</td></tr><tr><td>10 Derecha</td><td class="num">43,41 %</td><td class="num">631,6</td></tr>
+  </tbody></table></div>
+  <p class="source-line">CIS 3586, P3. Excel `Escala de ideología`. Porcentajes verticales ponderados. Total: 72,75 %. El apoyo cae 47,0 puntos entre los extremos.</p>
+  <figure class="figure"><img src="{{FIG_INTERVENCION}}" alt="Gráfico de barras: apoyo a la intervención económica por autoubicación ideológica, del 90% en la izquierda al 43% en la derecha."><figcaption>Apoyo a la intervención económica por ideología. Fuente: CIS 3586, P3; elaboración OEIP.</figcaption></figure>
+
+  <h3>Interés político por nivel de estudios</h3>
+  <div class="tablewrap"><table class="data-table"><thead><tr><th>Estudios</th><th>Mucho + bastante</th><th>Base</th></tr></thead><tbody>
+  <tr><td>Sin estudios</td><td class="num">33,30 %</td><td class="num">220,2</td></tr><tr><td>Primaria</td><td class="num">43,38 %</td><td class="num">735,6</td></tr><tr><td>Secundaria 1.ª</td><td class="num">54,02 %</td><td class="num">2.242,0</td></tr><tr><td>Secundaria 2.ª</td><td class="num">69,42 %</td><td class="num">1.191,7</td></tr><tr><td>FP</td><td class="num">61,63 %</td><td class="num">1.369,8</td></tr><tr><td>Superiores</td><td class="num">80,14 %</td><td class="num">2.216,6</td></tr>
+  </tbody></table></div>
+  <p class="source-line">CIS 3586, P1. Excel `Nivel de estudios`. Suma de “Mucho” y “Bastante”. Total: 63,32 %. Diferencia superiores–sin estudios: 46,8 puntos.</p>
+  <figure class="figure"><img src="{{FIG_INTERES}}" alt="Gráfico de barras: interés político alto o bastante por nivel de estudios, del 33% sin estudios al 80% con estudios superiores."><figcaption>Interés político por estudios. Fuente: CIS 3586, P1; elaboración OEIP.</figcaption></figure>
+
+  <h3>Robots, paro y educación</h3>
+  <div class="tablewrap"><table class="data-table"><thead><tr><th>Estudios</th><th>Más paro</th><th>Más empleo</th><th>Base</th></tr></thead><tbody>
+  <tr><td>Sin estudios</td><td class="num">50,75 %</td><td class="num">11,88 %</td><td class="num">220,2</td></tr><tr><td>Primaria</td><td class="num">66,20 %</td><td class="num">2,75 %</td><td class="num">735,6</td></tr><tr><td>Secundaria 1.ª</td><td class="num">63,15 %</td><td class="num">6,66 %</td><td class="num">2.242,0</td></tr><tr><td>Secundaria 2.ª</td><td class="num">57,39 %</td><td class="num">12,43 %</td><td class="num">1.191,7</td></tr><tr><td>FP</td><td class="num">59,60 %</td><td class="num">10,38 %</td><td class="num">1.369,8</td></tr><tr><td>Superiores</td><td class="num">50,92 %</td><td class="num">13,60 %</td><td class="num">2.216,6</td></tr>
+  </tbody></table></div>
+  <p class="source-line">CIS 3586, P12. Excel `Nivel de estudios`. Porcentajes verticales ponderados. Total: 58,20 % cree que aumentará el paro; 9,88 % cree que se crearán más puestos.</p>
+  <figure class="figure"><img src="{{FIG_ROBOTS}}" alt="Gráfico de barras: porcentaje que cree que los robots aumentarán el paro por nivel de estudios."><figcaption>Expectativa de paro tecnológico por estudios. Fuente: CIS 3586, P12; elaboración OEIP.</figcaption></figure>
+
+  <h3>Confianza institucional</h3>
+  <div class="tablewrap"><table class="data-table"><thead><tr><th>Institución</th><th>Media 1–10</th></tr></thead><tbody>
+  <tr><td>Constitución de 1978</td><td class="num">6,53</td></tr><tr><td>Tribunal Constitucional</td><td class="num">4,94</td></tr><tr><td>Justicia</td><td class="num">4,92</td></tr><tr><td>Organizaciones empresariales</td><td class="num">4,53</td></tr><tr><td>Medios de comunicación</td><td class="num">4,36</td></tr><tr><td>Parlamento</td><td class="num">4,34</td></tr><tr><td>Gobierno de España</td><td class="num">4,14</td></tr><tr><td>Partidos políticos</td><td class="num">3,88</td></tr><tr><td>Sindicatos</td><td class="num">3,84</td></tr>
+  </tbody></table></div>
+  <p class="source-line">CIS 3586, P4. PDF p. 4 y Excel `Resultados`. Medias calculadas por el CIS; N válido entre 7.809 y 8.020.</p>
+  <figure class="figure"><img src="{{FIG_CONFIANZA}}" alt="Gráfico de barras horizontales: confianza media en instituciones, máxima en la Constitución y mínima en partidos y sindicatos."><figcaption>Confianza media institucional. Fuente: CIS 3586, P4; elaboración OEIP.</figcaption></figure>
+
+  <h3>Expectativas sociales a diez años</h3>
+  <div class="tablewrap"><table class="data-table"><thead><tr><th>Expectativa</th><th>“Más que ahora”</th></tr></thead><tbody>
+  <tr><td>Robots que sustituyen a trabajadores</td><td class="num">84,2 %</td></tr><tr><td>Soledad o aislamiento</td><td class="num">76,9 %</td></tr><tr><td>Teletrabajo en casa</td><td class="num">76,1 %</td></tr><tr><td>Desastres naturales</td><td class="num">69,6 %</td></tr><tr><td>Diferencias sociales y económicas</td><td class="num">62,7 %</td></tr><tr><td>Deterioro del medio ambiente</td><td class="num">57,5 %</td></tr>
+  </tbody></table></div>
+  <p class="source-line">CIS 3586, P17–P19. PDF pp. 9–10. Porcentajes ponderados.</p>
+  <figure class="figure"><img src="{{FIG_EXPECTATIVAS}}" alt="Gráfico de barras horizontales: expectativas sociales a diez años, con robots sustituyendo trabajadores a la cabeza."><figcaption>Expectativas sociales. Fuente: CIS 3586, P17–P19; elaboración OEIP.</figcaption></figure>
+
+  <h3>Módulo electoral: solo contexto</h3>
+  <div class="tablewrap"><table class="data-table"><thead><tr><th>Indicador</th><th>Total</th><th>18–24</th><th>75+</th></tr></thead><tbody>
+  <tr><td>PSOE</td><td class="num">26,06 %</td><td class="num">15,62 %</td><td class="num">39,10 %</td></tr><tr><td>PP</td><td class="num">15,61 %</td><td class="num">12,85 %</td><td class="num">19,63 %</td></tr><tr><td>VOX</td><td class="num">11,41 %</td><td class="num">14,73 %</td><td class="num">4,43 %</td></tr><tr><td>No sabe todavía</td><td class="num">15,67 %</td><td class="num">17,26 %</td><td class="num">15,60 %</td></tr>
+  <tr><td>C1 · probabilidad media de voto</td><td class="num">8,95/10</td><td class="num">—</td><td class="num">—</td></tr>
+  </tbody></table></div>
+  <div class="note-box"><strong>No es una estimación electoral.</strong> C2R mide intención declarada en una encuesta transversal sobre opiniones y expectativas. No se compara con el 29N, no se convierte en escaños y no entra en la evaluación. La preferencia por Sánchez como presidente es 30,3 %, Feijóo 16,1 %, Abascal 9,2 % (C4R), también como contexto. En C1, la pregunta es la probabilidad de votar “si mañana se celebrasen elecciones generales”, escala 0–10; la media es 8,95 y el 78,9 % marca 10, con base 8.012 para la media.</p>
+</section>
+<section class="page-section">
+  <div class="two-col">
+    <div class="panel"><h3>Tensiones que merecen atención</h3><ul class="small"><li>Más demanda de Estado y baja confianza en partidos y Gobierno.</li><li>Expansión tecnológica esperada y temor mayoritario al paro.</li><li>Más presencia esperada de mujeres en puestos de responsabilidad y más interés por la salud, junto a más soledad y desigualdad.</li><li>Probabilidad declarada de voto alta (C1: media 8,95/10; 78,9 % marca 10; base 8.012) y alta indeterminación electoral.</li></ul></div>
+    <div class="panel"><h3>Qué no puede concluirse</h3><ul class="small"><li>Tendencia temporal con una sola encuesta.</li><li>Causalidad por educación, edad, clase o ideología.</li><li>Significación estadística sin microdatos y diseño.</li><li>Provincias, escaños, gobiernos o resultado electoral.</li></ul></div>
+  </div>
+  <p class="source-line">Este análisis se publica en esta página; los datos agregados y descargables están en <a href="/datos.html">Datos y descargas</a>. El código y los originales se conservan en el repositorio privado del proyecto.</p>
+</section>
+<section class="page-section">
+  <h2>Documentos</h2>
+  <p><a class="btn primary" href="{esc(pdf["url"])}" rel="noopener" target="_blank">PDF original</a> <a class="btn ghost" href="{esc(xlsx["url"])}" rel="noopener" target="_blank" style="border-color:var(--line);color:var(--petrol)">Excel de cruces</a> <a class="btn ghost" href="/evaluaciones.html" style="border-color:var(--line);color:var(--petrol)">Ver estado de evaluación</a></p>
+</section>
+</main>'''
+    body = (body
+        .replace("{FIG_INTERVENCION}", data_uri(ROOT / "docs" / "figuras" / "3586-intervencion-ideologia.png"))
+        .replace("{FIG_INTERES}", data_uri(ROOT / "docs" / "figuras" / "3586-interes-estudios.png"))
+        .replace("{FIG_ROBOTS}", data_uri(ROOT / "docs" / "figuras" / "3586-robots-estudios.png"))
+        .replace("{FIG_CONFIANZA}", data_uri(ROOT / "docs" / "figuras" / "3586-confianza.png"))
+        .replace("{FIG_EXPECTATIVAS}", data_uri(ROOT / "docs" / "figuras" / "3586-expectativas.png")))
+    return layout("CIS 3586 · expediente documental y análisis", "Análisis independiente del CIS 3586: contexto preelectoral, resultados sociales, tablas y límites. No es estimación electoral.", body, "/estudios.html", canonical="/estudios/cis-3586.html", og_image="/assets/og/cis-3586.png")
+
+
+def evaluaciones_page() -> str:
+    body = pagehero("03 · Evaluaciones", "Evaluación pendiente.", "El 29N ya se celebró. Faltan el escrutinio oficial normalizado y las candidaturas para poder calcular una evaluación.", 'Inicio <span>/</span> Evaluaciones') + '''
+<section class="page-section">
+  <div class="empty-large"><div class="ring">◌</div><strong>Evaluación pendiente</strong><span>No se ha calculado ningún error ni comparación con resultados. El CIS 3586 está analizado como contexto, no como estudio electoral.</span></div>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">Prerrequisitos</p><h2>Los cuatro tienen que cumplirse.</h2></div><p class="lede">El 3586 no satisface el primero: está verificado como contexto, no como estudio electoral evaluable.</p></div>
+  <ul class="prereq">
+    <li><span class="num">01</span><span>Estudio electoral verificado para evaluación</span><span class="state">Pendiente</span></li>
+    <li><span class="num">02</span><span>Resultado oficial normalizado</span><span class="state">Pendiente</span></li>
+    <li><span class="num">03</span><span>Candidaturas normalizadas</span><span class="state">Pendiente</span></li>
+    <li><span class="num">04</span><span>Tests de cálculo superados</span><span class="state">Pendiente</span></li>
+  </ul>
+</section>
+<section class="page-section">
+  <div class="two-col">
+    <div class="panel"><h3>Por qué no se usa el 3586</h3><p class="small">Su estado documental es <code>verified</code>, pero su estado de evaluación es <code>not_applicable</code>. El módulo C2R es intención declarada, no una estimación electoral.</p></div>
+    <div class="panel"><h3>Cuándo se activará</h3><p class="small">Cuando exista un estudio electoral verificado, resultado oficial, candidaturas normalizadas y los tests superen los cálculos. Entonces se publicará el expediente de evaluación.</p></div>
+  </div>
+</section>
+</main>'''
+    return layout("Evaluaciones", "Evaluación electoral no disponible: faltan estudio electoral verificado, resultados oficiales normalizados y tests.", body, "/evaluaciones.html")
+
+
+def metodologia_page() -> str:
+    body = pagehero("04 · Metodología", "Reproducible antes que convincente.", "Estados independientes, denominadores explícitos y ninguna nota global. Si no se puede verificar, no se publica.", 'Inicio <span>/</span> Metodología') + '''
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">Estados</p><h2>Dos verificaciones distintas.</h2></div><p class="lede">Un documento puede estar verificado como contexto y no ser evaluable. Son estados separados.</p></div>
+  <div class="tablewrap"><table class="data-table">
+    <thead><tr><th>Estado</th><th>Qué significa</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge ok">verified</span></td><td>Comprobado contra la fuente primaria y sus hashes.</td></tr>
+      <tr><td><span class="badge pending">provisional</span></td><td>Localizado, pendiente de comprobación documental.</td></tr>
+      <tr><td><span class="badge blocked">rejected</span></td><td>Descartado por inconsistencia o falta de trazabilidad.</td></tr>
+      <tr><td><span class="badge context">contexto</span></td><td>Documento útil para contexto, fuera de la evaluación electoral.</td></tr>
+      <tr><td><span class="badge">not_applicable</span></td><td>No procede evaluación: el estudio no es electoral o no cumple el uso.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section class="page-section">
+  <div class="two-col">
+    <div class="panel"><h3>Qué se calculará</h3><p class="small">Error firmado, error absoluto, MAE, sesgo, error ponderado y cobertura, solo cuando existan datos de evaluación verificados.</p></div>
+    <div class="panel"><h3>Qué no se hará</h3><p class="small">No habrá una nota global del CIS. No se comparará intención directa con estimación como si fueran lo mismo. No se simularán escaños.</p></div>
+  </div>
+  <div class="note-box"><strong>Denominadores:</strong> voto válido, voto a candidaturas y censo no son intercambiables. Cada serie declara su base.</div>
+</section>
+<section class="page-section"><h2>Regla de publicación</h2><p class="lede">Si faltan datos, la web dirá «insuficiente» o «no disponible». No se rellenan huecos.</p></section>
+<section class="page-section" id="correcciones">
+  <div class="sectionhead"><div><p class="eyebrow">Correcciones y contacto</p><h2>Corregir también es publicar.</h2></div><p class="lede">Una corrección no se borra: se registra con fecha, página, valor anterior, valor nuevo y motivo. Si una cifra se mantiene, se explica la base y la ponderación.</p></div>
+  <div class="two-col">
+    <div class="panel"><h3>Política</h3><ul class="small"><li>Se revisa la fuente primaria y se documenta el cambio.</li><li>No se elimina el rastro de la corrección.</li><li>No se cambia una cifra sin declarar la base anterior y la nueva.</li><li>Las correcciones se anotan en <a href="/cambios.html#correcciones">Cambios → Registro de correcciones</a>.</li></ul></div>
+    <div class="panel"><h3>Contacto</h3><p class="small">Correo de recepción: <!--email_off--><a href="mailto:info@pruebapublica.com?subject=Corrección%20OEIP">info@pruebapublica.com</a><!--/email_off-->.<br>Asunto recomendado: <strong>«Corrección OEIP»</strong>.<br>Incluye la URL, el dato discutido y la fuente que lo respalda.</p><p class="small">Las correcciones recibidas se revisan y, si procede, se publican con el mismo criterio que el resto del expediente.</p></div>
+  </div>
+</section>
+<section class="page-section" id="protocolo-29n">
+  <h2>Protocolo de evaluación del 29N</h2>
+  <p class="lede">Publicado antes de calcular. Si alguna regla cambia, se registra en Cambios y se explica el motivo.</p>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>Regla</th><th>Definición</th></tr></thead><tbody>
+    <tr><td><strong>Encuestas incluidas</strong></td><td>Estimaciones publicadas antes del <strong>23-nov-2026, 23:59</strong> y con trabajo de campo anterior al 29N. Se excluyen encuestas postelectorales y las que no declaran muestra, campo o método.</td></tr>
+    <tr><td><strong>Una por casa / todas</strong></td><td>El titular usa la <strong>última estimación de cada casa</strong> antes del corte, con peso igual por casa. La sensibilidad usa todas las publicaciones y se muestra aparte; no se mezcla con el titular.</td></tr>
+    <tr><td><strong>Base</strong></td><td>Voto válido. Blancos y nulos no se asignan a partidos; si se usa otra base, se declara y no se compara con la principal.</td></tr>
+    <tr><td><strong>Partidos y “otros”</strong></td><td>Se calculan errores por partido con representación oficial. “Otros” se agrega para cobertura, pero no se puntúa como si fuera un partido comparable.</td></tr>
+    <tr><td><strong>Cobertura</strong></td><td>Porcentaje del voto oficial representado por las candidaturas evaluadas: <code>Σ v_p(evaluados) / Σ v_p(oficial total)</code>.</td></tr>
+    <tr><td><strong>Resultado oficial</strong></td><td>Escrutinio de la JEC/Interior normalizado por candidatura. Sin ese dato no hay evaluación; no se usan resultados provisionales como definitivos.</td></tr>
+  </tbody></table></div>
+  <p class="source-line">Este protocolo no convierte una encuesta en un resultado ni autoriza una atribución. El 29N se evalúa cuando estén disponibles el escrutinio oficial y las candidaturas normalizadas.</p>
+</section>
+<section class="page-section"><h2>Fórmulas de evaluación</h2><p class="lede">Se aplicarán cuando exista un estudio electoral verificado y un resultado oficial normalizado. La fórmula se publica antes de calcular para evitar ajustes posteriores.</p><div class="table-wrap"><table class="data-table"><thead><tr><th>Métrica</th><th>Fórmula</th><th>Uso</th></tr></thead><tbody><tr><td>Error firmado</td><td><code>e_i = estimación_i − oficial_i</code></td><td>Dirección del error por partido.</td></tr><tr><td>Error absoluto</td><td><code>|e_i|</code></td><td>Distancia sin signo.</td></tr><tr><td>MAE</td><td><code>(1/n) · Σ |e_i|</code></td><td>Error medio absoluto entre partidos.</td></tr><tr><td>Sesgo por partido</td><td><code>b_p = (1/S) · Σ_s e_{s,p}</code></td><td>Media del error firmado del partido p a través de S encuestas. No se calcula una media global entre partidos: si suman 100, tiende a cero por construcción.</td></tr><tr><td>Error ponderado</td><td><code>Σ v_p·|e_p| / Σ v_p</code></td><td>Pondera por voto oficial v_p. Se declara la base y si se excluye alguna candidatura.</td></tr><tr><td>Cobertura</td><td><code>Σ v_p(evaluados) / Σ v_p(oficial total)</code></td><td>Parte del voto oficial representada por las candidaturas incluidas.</td></tr></tbody></table></div><p class="source-line">No se publicará una nota global del CIS. Las métricas se presentan por partido, con base, pesos y exclusiones declarados.</p></section>
+<section class="page-section"><h2>Autoría</h2><p class="lede">Dirección editorial, análisis y mantenimiento: <strong>Miguel Castillo</strong>. Las correcciones y la autoría se registran en <a href="/sobre.html">Sobre OEIP</a> y <a href="/cambios.html#correcciones">Cambios</a>.</p></section><section class="page-section"><h2>Series históricas</h2><p class="lede">La serie 2024–2026 sobre robots y paro se ha verificado en los resultados generales del CIS 3486 (P15), 3535 (P12) y 3586 (P12): mismo enunciado y misma categoría, aunque cambia el número de pregunta. La variante MT citada para 2024 no se mezcla con los resultados generales; si se incorpora, debe hacerse para los tres años.</p></section>
+</main>'''
+    return layout("Metodología", "Metodología OEIP: estados documentales independientes, denominadores explícitos y sin nota global.", body, "/metodologia.html")
+
+
+def datos_page() -> str:
+    body = pagehero("05 · Datos y descargas", "Lo que se publica y lo que se conserva.", "Publico agregados reproducibles de los análisis y conservo fuera de la web los PDF, Excel y microdatos originales. Un CSV agregado no es un microdato: no contiene filas individuales.", 'Inicio <span>/</span> Datos y descargas') + '''
+<section class="page-section">
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Descarga pública · cinco estudios</strong><span>Los CSV y JSON contienen agregados que sostienen las tablas y los gráficos. No contienen respuestas individuales ni identificadores.</span></div></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Recurso</th><th>Contenido</th><th>Formato</th><th>Acceso</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Índice de datos</strong><br><span class="badge ok">v1</span></td><td>Metadatos de los cinco estudios, enlaces, estados y hashes.</td><td><a href="/data/v1/estudios.json">JSON</a> · <a href="/data/v1/manifest.json">Manifest</a></td><td>Público</td></tr>
+      <tr><td><strong>Diccionario de variables</strong><br><span class="badge ok">v1</span></td><td>Columnas de los CSV, unidades y ponderación.</td><td><a href="/data/v1/diccionario.json">JSON</a></td><td>Público</td></tr>
+      <tr><td><strong>Release 0.4.0</strong><br><span class="badge ok">recuperable</span></td><td>Copia congelada de los datos v1 y su manifiesto.</td><td><a href="/data/releases/0.4.0/estudios.json">JSON</a></td><td>Público</td></tr>
+      <tr><td><strong>Vivienda 2026 · agregados</strong><br><span class="badge ok">publicado</span></td><td>IPV, tipos de vivienda, CCAA, renta de los hogares y coste salarial.</td><td><a href="/data/v1/vivienda-2026-agregados.csv" download>CSV</a> · <a href="/data/v1/vivienda-2026.json">JSON</a></td><td>Público</td></tr>
+      <tr><td><strong>CIS 3574 · agregados</strong><br><span class="badge ok">publicado</span></td><td>Valoración, esperas, acceso, especializada, público/privado, IA y CCAA; base y ponderación por fila.</td><td><a href="/data/v1/cis-3574-agregados.csv" download>CSV</a> · <a href="/data/v1/cis-3574.json">JSON</a></td><td>Público</td></tr>
+      <tr><td><strong>TIC 2026 + CIS 3586 · agregados</strong><br><span class="badge ok">publicado</span></td><td>Uso de IA, edad, estudios, habilidades y expectativas sobre robots.</td><td><a href="/data/v1/ine-tic-2026-agregados.csv" download>CSV</a> · <a href="/data/v1/tic-2026.json">JSON</a></td><td>Público</td></tr>
+      <tr><td><strong>EPA 3T 2026 · agregados</strong><br><span class="badge ok">publicado</span></td><td>Ocupación, paro, actividad, sectores, hogares y tasas por CCAA.</td><td><a href="/data/v1/ine-epa-3t-2026-agregados.csv" download>CSV</a> · <a href="/data/v1/epa-3t-2026.json">JSON</a></td><td>Público</td></tr>
+      <tr><td><strong>CIS 3586 · contexto</strong><br><span class="badge context">sin dataset</span></td><td>Resultados analizados en el expediente; no se publica como CSV mientras no se cierre su ficha de datos.</td><td>—</td><td>Expediente</td></tr>
+      <tr><td><strong>Originales y microdatos</strong><br><span class="badge blocked">no servidos</span></td><td>PDF, Excel, ZIP y microdatos de CIS/Sanidad.</td><td>—</td><td>Fuente oficial / archivo interno</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">Cómo leer el CSV</p><h2>Una fila, un resultado y su base.</h2></div><p class="lede">Cada fila declara pregunta, indicador, categoría, valor, unidad, base, ponderación y procedencia. Los agregados de vivienda y las estimaciones autonómicas llevan su fuente y su base.</p></div>
+  <div class="two-col">
+    <div class="panel"><h3>Qué incluye</h3><p class="small">Agregados de vivienda, CIS 3574 y estimaciones por comunidad autónoma. Los porcentajes están redondeados a dos decimales; las bases se declaran en cada fila.</p></div>
+    <div class="panel"><h3>Qué no incluye</h3><p class="small">Microdatos, respuestas individuales, identificadores, PDF, Excel ni el ZIP original. Tampoco incluye una estimación electoral: el 3574 es una encuesta sanitaria.</p></div>
+  </div>
+  <p class="source-line">Fuente: CIS 3574, Barómetro Sanitario 2026 (2.ª oleada), y nota técnica del Ministerio de Sanidad. Elaboración: OEIP. Licencia de los análisis y visualizaciones propias: CC BY 4.0; datos de terceros según su fuente.</p>
+  <p class="source-line">Los JSON de <code>/data/v1/</code> son estáticos y versionados; no hay API de datos ni de evaluación. El formulario de aviso usa un endpoint propio y no sirve datos electorales.</p>
+</section>
+<section class="page-section">
+  <div class="note-box"><strong>Regla:</strong> los documentos originales se conservan fuera del directorio público. La web solo sirve resultados agregados y recursos de visualización; los microdatos no se redistribuyen.</div>
+</section>
+</main>'''
+    return layout("Datos y descargas", "Datos agregados de OEIP: vivienda, CIS 3574 y bases; sin microdatos ni documentos originales servidos.", body, "/datos.html")
+
+
+def cambios_page() -> str:
+    body = pagehero("06 · Registro de cambios", "Lo que cambia y por qué.", "Historial editorial y registro de correcciones. Cada cambio relevante lleva fecha, página, valor anterior, valor nuevo y motivo.", 'Inicio <span>/</span> Cambios') + f'''
+<div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Versión actual: v{VERSION} · 2026-12-08</strong><span>Los cambios de esta versión están fechados el 8 de diciembre de 2026; las correcciones anteriores conservan su fecha original.</span></div></div>
+<section class="page-section" id="correcciones">
+  <div class="sectionhead"><div><p class="eyebrow">Registro de correcciones</p><h2>Lo que se corrigió y por qué.</h2></div><p class="lede">Una entrada por corrección. Cuando se mantiene una cifra distinta de la fuente, se declara la base y la ponderación usadas.</p></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Fecha</th><th>Página</th><th>Antes</th><th>Ahora</th><th>Motivo</th></tr></thead>
+    <tbody>
+      <tr><td>2026-12-07</td><td><a href="/estudios/cis-3574.html">CIS 3574</a></td><td>79,3 % de valoración positiva del especialista</td><td>78,5 %</td><td>Se publica la nota técnica de Sanidad (base 1.138). El recálculo del microdato da 79,3 % sobre 1.180; la diferencia es de base y tratamiento de categorías. Queda documentada en la ficha.</td></tr>
+      <tr><td>2026-12-07</td><td><a href="/estudios/cis-3574.html">CIS 3574</a></td><td>82,0 % de valoración positiva de primaria</td><td>82,1 %</td><td>La nota técnica publica 82,1 %; el microdato coincide al redondear.</td></tr>
+      <tr><td>2026-12-07</td><td><a href="/estudios/cis-3574.html">CIS 3574</a></td><td>21,5 % atendido el mismo día o el siguiente</td><td>21,0 %</td><td>Se usa la nota técnica. El recálculo del microdato da 21,5 % por diferencia de base; queda anotado.</td></tr>
+      <tr><td>2026-12-07</td><td><a href="/estudios/cis-3574.html">CIS 3574</a></td><td>73,7 % sin cita antes; 4,8 % cita no conveniente</td><td>72,0 %; 4,7 %</td><td>Se publica la nota técnica. El recálculo del microdato da 73,7 % y 4,8 %; la base difiere.</td></tr>
+      <tr><td>2026-12-08</td><td><a href="/estudios/cis-3574.html">CIS 3574</a></td><td>Base P5C aparentemente confundida con la de P5F</td><td>Base P5C = 2.020 (oficial); 1.417/1.462 son solo los días válidos para la media</td><td>La tabulación oficial de P5C declara N=2.020; no es la base de usuarios de primaria. Se aclara en la ficha y en el CSV.</td></tr>
+      <tr><td>2026-12-08</td><td><a href="/estudios/tic-ia-2026.html">TIC + CIS 3586</a></td><td>Expectativa de paro por robots: 58,2 % como foto aislada</td><td>Serie 2024–2026: 52,4 / 55,1 / 58,2 %</td><td>Verificada en los PDF del CIS 3486 (P15), 3535 (P12) y 3586 (P12); misma redacción, numeración distinta. La variante MT citada da 52,2 % en 2024; no se ha localizado la misma variante para 2025/2026, así que la serie usa los resultados generales del CIS: 52,4 / 55,1 / 58,2 %.</td></tr>
+      <tr><td>2026-12-07</td><td><a href="/estudios/cis-3574.html">CIS 3574</a></td><td>“Totalmente incómodo” con IA: 45,2 / 31,2 / 27,6 / 39,0 %</td><td>44,9 / 30,4 / 27,1 / 38,2 %</td><td>Se usan 2.644 entrevistas con N.S./N.C. en el denominador, como la nota técnica. Las medias siguen calculadas sobre respuestas válidas (2.571–2.626).</td></tr>
+      <tr><td>2026-12-07</td><td><a href="/estudios/cis-3574.html">CIS 3574</a></td><td>“Comodidad con IA” como etiqueta de P23_1</td><td>“Hablar con una IA”</td><td>P23_1 mide una situación concreta, no una comodidad general con la IA.</td></tr>
+      <tr><td>2026-12-07</td><td><a href="/estudios/cis-3574.html">CIS 3574</a></td><td>Sin titular sobre la espera del especialista</td><td>72,7 % considera poco o nada aceptable la espera del especialista</td><td>Se añade el dato de P14_01 con base 2.644 y nota técnica.</td></tr>
+      <tr><td>2026-12-07</td><td><a href="/estudios/cis-3574.html">CIS 3574</a></td><td>Ficha sin hashes, enlace, universo, modo ni error</td><td>Ficha con seis SHA-256, enlaces al CIS, universo, CATI, campo y error ±1,9 %</td><td>La ficha técnica y la trazabilidad documental son el prerrequisito de “verified”.</td></tr>
+      <tr><td>2026-12-07</td><td><a href="/estudios/cis-3574.html">CIS 3574</a></td><td>Media de espera 141,25 días; 20,7 % &gt;6 meses; 31,4 % en seguimiento</td><td>139,58 días; 19,9 %; 30,8 %</td><td>Se publica la nota técnica; el recálculo del microdato figura en la ficha cuando difiere.</td></tr>
+      <tr><td>2026-12-07</td><td><a href="/estudios/cis-3574.html">CIS 3574</a></td><td>Ceuta y Melilla sin margen explícito</td><td>No concluyente; ±18 pp aproximados</td><td>n=32 y n=30. Murcia (n=117) lleva aviso de ±9 pp. No se rankean.</td></tr>
+      <tr><td>2026-12-07</td><td><a href="/datos.html">Datos y descargas</a></td><td>3574 sin descarga</td><td>CSV agregado de 93 filas</td><td>Se publican agregados, no microdatos ni originales.</td></tr>
+      <tr><td>2026-12-07</td><td><a href="/">Portada</a></td><td>Un único estudio visible en una copia antigua</td><td>2 análisis publicados y 2 expedientes enlazados</td><td>La copia revisada estaba desactualizada; se comprueba la portada publicada.</td></tr>
+      <tr><td>2026-12-07</td><td><a href="/cambios.html">Cambios</a></td><td>Detalles internos de infraestructura</td><td>Sin detalles internos</td><td>El lector necesita alcance editorial, no la implementación del servidor.</td></tr>
+      <tr><td>2026-12-07</td><td><a href="/metodologia.html#correcciones">Metodología</a></td><td>Sin política de correcciones ni contacto</td><td>Sección “Correcciones y contacto”</td><td>Se fija el procedimiento y un buzón de recepción.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="source-line">Este registro es acumulativo. Una corrección no elimina la entrada anterior; si una cifra se mantiene, se documenta su base y su ponderación.</p>
+</section>
+<section class="page-section">
+  <div class="changelog">
+    <div class="change"><time>2026-12-08</time><div><b>v0.4.0 · Vivienda 2026</b><p>Nuevo análisis con el IPV del 3T 2026, vivienda nueva y usada, diferencias territoriales y comparación con la renta de los hogares y el coste salarial. No se mezcla con el alquiler ni se inventa una tasa de esfuerzo. Se añade aviso legal y política de privacidad.</p></div></div>
+    <div class="change"><time>2026-12-08</time><div><b>Ajustes de interpretación</b><p>Se sustituyen lecturas que excedían los datos: seguro privado como posible estrategia sin motivación medida; experiencia declarada frente a capacidad objetiva; identidad aritmética de EPA sin trayectorias individuales; y uso de IA frente a brechas de habilidades, no confianza.</p></div></div>
+    <div class="change"><time>2026-12-08</time><div><b>Datos v1 · JSON estático</b><p>Índice de estudios y datasets agregados en <code>/data/v1/</code>, con manifiesto de hashes. Sin API ni microdatos.</p></div></div>
+    <div class="change"><time>2026-12-08</time><div><b>TIC 2026 + CIS 3586 · IA, uso y expectativas</b><p>Nuevo expediente que contrasta el uso declarado de IA generativa del INE con las expectativas sobre robots y empleo del CIS 3586. Comparación agregada, sin cruce individual.</p></div></div>
+    <div class="change"><time>2026-12-08</time><div><b>EPA 3T 2026 · empleo y paro</b><p>Nuevo expediente con ocupación, paro, actividad, sectores, contratos, hogares y tasas por comunidad. Es una encuesta, no un registro administrativo.</p></div></div>
+    <div class="change"><time>2026-12-07</time><div><b>Glosario y canal de correcciones</b><p>Se añade el Glosario, la política de correcciones y el contacto info@pruebapublica.com; se enlazan desde la navegación, el pie, Sobre y Metodología.</p></div></div>
+    <div class="change"><time>2026-12-07</time><div><b>CIS 3574 · corrección de detalle y ficha técnica</b><p>Se añaden ficha técnica, hashes, enlace a la fuente, bases y avisos de submuestras pequeñas. Se ajustan las cifras de especialista e IA al criterio de la nota técnica y se identifica P23_1 como “hablar con una IA”. El CSV agregado queda disponible.</p></div></div>
+    <div class="change"><time>2026-12-07</time><div><b>CIS 3574 · valores corregidos</b><p>P7E 79,3 → 78,5 %; P5F 82,0 → 82,1 %; mismo/siguiente 21,5 → 21,0 %; sin cita 73,7 → 72,0 % y cita no conveniente 4,8 → 4,7 %; IA 45,2/31,2/27,6/39,0 → 44,9/30,4/27,1/38,2 %; P23_1 “comodidad con IA” → “hablar con una IA”. Detalle en la tabla de correcciones.</p></div></div>
+    <div class="change"><time>2026-12-07</time><div><b>CIS 3574 · análisis de salud pública</b><p>Expediente con tablas y gráficos calculados desde los microdatos MD3574; valoración, listas de espera, acceso, especializada, público/privado e IA.</p></div></div>
+    <div class="change"><time>2026-12-08</time><div><b>v0.3.0 · datos v1, TIC y EPA</b><p>Datos v1 con CSV, JSON y diccionario; expedientes TIC 2026 + CIS 3586 y EPA 3T 2026. Metodología: el sesgo pasa de media entre candidaturas a media por partido entre encuestas; el error ponderado usa voto oficial y se define la cobertura.</p></div></div>
+    <div class="change"><time>2026-12-07</time><div><b>v0.2.1 · estructura editorial y expediente 3586</b><p>Estructura editorial, ficha documental del CIS 3586, estados documental/evaluación separados, trazabilidad de PDF/Excel y bloqueo explícito de evaluaciones.</p></div></div>
+    <div class="change"><time>2026-12-07</time><div><b>v0.1.1 · base técnica del proyecto</b><p>Primera estructura editorial, validaciones y shell estática. Sin datos electorales.</p></div></div>
+    <div class="change"><time>2026-12-07</time><div><b>v0.1.0 · checkpoint inicial</b><p>Inventario, metodología, tests y shell local. Sin evaluación.</p></div></div>
+  </div>
+</section>
+<section class="page-section"><p class="source-line">Este registro no es un blog ni una promesa de calendario. Cada cambio relevante se documenta con su fecha y alcance.</p></section>
+</main>'''
+    return layout("Registro de cambios", "Cambios editoriales y registro de correcciones de OEIP: valores anteriores, nuevos y motivo.", body, "/cambios.html")
+
+
+
+
+def sobre_page() -> str:
+    body = pagehero("Sobre OEIP", "Un observatorio pequeño, con método explícito.", "OEIP analiza encuestas, estadísticas e indicadores públicos. Publica resultados propios, documentación de fuentes, metodología y limitaciones; no convierte una encuesta en un pronóstico.", 'Inicio <span>/</span> Sobre OEIP') + """
+<section class="page-section">
+  <div class="two-col">
+    <div class="panel dark"><p class="eyebrow" style="color:var(--amber-2)">Qué es</p><h3>Un observatorio, no una terminal de titulares.</h3><p class="small">OEIP es un proyecto independiente de Prueba Pública. Su unidad de trabajo es el expediente: una fuente primaria, una base declarada, un cálculo reproducible y una lectura que no excede los datos.</p></div>
+    <div class="panel"><p class="eyebrow">Qué publica</p><h3>Análisis y agregados verificables.</h3><p class="small">Estudios documentados, tablas y visualizaciones propias, metodología, bases y ponderaciones. Los microdatos y documentos originales se conservan fuera de la web pública.</p></div>
+  </div>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">Reglas de trabajo</p><h2>Primero el dato. Después la lectura.</h2></div><p class="lede">La independencia no consiste en no tener opinión: consiste en separar lo que se mide de lo que se interpreta.</p></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Principio</th><th>Qué significa en la práctica</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Fuente primaria</strong></td><td>Se enlaza el CIS, Sanidad, INE u organismo correspondiente; no se sustituye por una noticia de terceros.</td></tr>
+      <tr><td><strong>Trazabilidad</strong></td><td>Los originales se conservan con URL, fecha, tamaño y SHA-256; la ficha técnica declara universo, campo, muestra, modo y error.</td></tr>
+      <tr><td><strong>Base explícita</strong></td><td>Cada resultado indica pregunta, base, ponderación y procedencia. No se comparan denominadores distintos como si fueran iguales.</td></tr>
+      <tr><td><strong>Límites</strong></td><td>Una encuesta transversal no se convierte en serie; una submuestra pequeña no se convierte en ranking; una asociación no se convierte en causalidad.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section class="page-section" id="quien">
+  <div class="sectionhead"><div><p class="eyebrow">Autoría y correcciones</p><h2>Quién está detrás.</h2></div><p class="lede">Una persona, varios proyectos y una misma regla: enseñar la fuente antes que la conclusión.</p></div>
+  <div class="panel"><p class="small">Detrás de OEIP está <strong>M. Castillo (Miguel Castillo)</strong>, desarrollador indie que construye en <a href="https://www.pruebapublica.com" target="_blank" rel="noopener">pruebapublica.com</a> herramientas y publicaciones para mirar lo público con los datos delante. En ese mismo espacio conviven <a href="https://analisis.pruebapublica.com" target="_blank" rel="noopener">Análisis</a>, sobre geopolítica, poder y seguridad; <a href="https://politicus.pruebapublica.com" target="_blank" rel="noopener">Politicus</a>, un índice de proyectos de observación política; y <a href="https://zonagris.pruebapublica.com" target="_blank" rel="noopener">Atlas Zona Gris</a>, que documenta incidentes en infraestructuras críticas sin atribuir autorías. Son proyectos distintos con una misma idea: enseñar las fuentes, declarar los límites y dejar que cada lector pueda comprobar. En OEIP asume la dirección editorial, el análisis y el mantenimiento, y responde también de los errores.</p></div>
+</section>
+<section class="page-section">
+  <div class="two-col">
+    <div class="panel"><h3>Independencia y financiación</h3><p class="small">Sin publicidad, sin afiliación partidista y sin encargos que condicionen el resultado. El apoyo en Ko-fi es opcional y no da acceso a decisiones editoriales ni a resultados antes de su publicación.</p></div>
+    <div class="panel"><h3>Correcciones y contacto</h3><p class="small">Las correcciones se registran en <a href="/cambios.html#correcciones">Cambios</a>, siguen la <a href="/metodologia.html#correcciones">política de correcciones</a> y pueden enviarse a <!--email_off--><a href="mailto:info@pruebapublica.com?subject=Corrección%20OEIP">info@pruebapublica.com</a><!--/email_off-->.</p></div>
+  </div>
+</section>
+<section class="page-section">
+  <div class="two-col">
+    <div class="panel"><h3>Licencia</h3><p class="small">Código: <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a>. Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, con atribución. Datos de terceros: licencia y condiciones de su fuente.</p></div>
+    <div class="panel"><h3>Qué no es OEIP</h3><p class="small">No es una nota global del CIS, no atribuye fraude ni intención, no convierte encuestas en escaños y no publica una evaluación electoral sin estudio, resultado y candidaturas verificados.</p></div>
+  </div>
+  <p class="source-line">OEIP · Observatorio de Encuestas e Indicadores Públicos · Proyecto independiente de Prueba Pública.</p>
+</section>
+</main>"""
+    return layout("Sobre OEIP", "Qué es OEIP, cómo trabaja, quién lo firma, cómo se financia y bajo qué licencia publica análisis y datos agregados.", body, "/sobre.html")
+
+
+def fichas_page() -> str:
+    rows = [
+        ("Vivienda 2026", "/estudios/vivienda-2026.html", "Estadística / índice", "Vivienda en España (no encuesta de personas)", "No aplica", "3T 2026 · ECV 2025 · ETCL 2025", "No aplica", "No aplica", "No aplica", "No aplica", "INE"),
+        ("CIS 3586", "/estudios/cis-3586.html", "Encuesta transversal", "18 años y más", "8.044 realizadas · 8.000 diseñadas", "30 oct–11 nov 2026", "CATI", "±1,1 % (95,5 %, p=q, MAS)", "PESO / PESOCCAA", "No consta en la ficha", "CIS"),
+        ("CIS 3574", "/estudios/cis-3574.html", "Encuesta transversal", "18 años y más residentes", "2.644 · 2.600 diseñadas", "21–24 jul 2026", "CATI", "±1,9 %", "PESO / PESOCCAA", "No consta en la ficha", "CIS / Sanidad"),
+        ("TIC 2026 + CIS 3586", "/estudios/tic-ia-2026.html", "Encuesta", "16–74 años", "26.858 viviendas teóricas", "2026", "Telefónica e Internet", "No consta", "Ponderación INE", "No consta", "INE / CIS"),
+        ("EPA 3T 2026", "/estudios/epa-3t-2026.html", "Encuesta de hogares", "16 años y más en viviendas familiares", "≈49.000 viviendas · ≈117.500 personas", "3T 2026", "No consta en la nota", "No oficial para la tasa; CV parados 1,77 % · activos 0,24 %", "Diseño EPA", "No consta", "INE"),
+    ]
+    body = pagehero(
+        "Ficha técnica comparada",
+        "Qué se mide, con qué muestra y qué no consta.",
+        "Una misma tabla para los cinco análisis. «No consta» significa que el dato no aparece en la documentación consultada: no se inventa ni se deduce.",
+        'Inicio <span>/</span> Fichas técnicas',
+    ) + f'''
+<section class="page-section">
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Estudio</th><th>Tipo</th><th>Universo</th><th>Muestra</th><th>Campo</th><th>Modo</th><th>Error</th><th>Ponderación</th><th>No respuesta</th><th>Fuente</th></tr></thead>
+    <tbody>
+      {''.join(f'<tr><td><a href="{href}">{esc(name)}</a></td><td>{esc(kind)}</td><td>{esc(universe)}</td><td>{esc(sample)}</td><td>{esc(field)}</td><td>{esc(mode)}</td><td>{esc(error)}</td><td>{esc(weight)}</td><td>{esc(nr)}</td><td>{esc(source)}</td></tr>' for name, href, kind, universe, sample, field, mode, error, weight, nr, source in rows)}
+    </tbody>
+  </table></div>
+  <p class="source-line">Los datos de esta tabla se han tomado de las fichas técnicas y notas de cada organismo. Los originales no se redistribuyen en la web; cada ficha enlaza la fuente oficial y conserva su hash en los metadatos internos.</p>
+</section>
+<section class="page-section">
+  <div class="two-col">
+    <div class="panel"><h3>Para qué sirve</h3><p class="small">Comparar universos, muestras, campo, modo y error antes de leer una cifra. Un porcentaje sin base no es un hallazgo.</p></div>
+    <div class="panel"><h3>Qué no es</h3><p class="small">No es una evaluación electoral. Un estudio puede estar documentado y no ser evaluable; la evaluación exige resultado oficial y candidaturas normalizadas.</p></div>
+  </div>
+</section>
+</main>'''
+    return layout("Fichas técnicas", "Ficha técnica comparada de los cinco análisis OEIP: universo, muestra, campo, modo, error, ponderación y límites.", body, "/fichas.html")
+
+
+def investigaciones_page() -> str:
+    body = pagehero(
+        "05 · Próximas investigaciones",
+        "Lo que estoy preparando.",
+        "Dos investigaciones en documentación verificada. No son una promesa de calendario: una ficha solo se publica cuando la fuente, la base y los límites están comprobados.",
+        'Inicio <span>/</span> Próximas investigaciones',
+    ) + f'''
+<section class="page-section">
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Cartera de trabajo · 2 investigaciones</strong><span>CIS 3587 está verificado: Barómetro de noviembre de 2026, 8.034 entrevistas, campo del 10 al 17 de noviembre, ±1,1 %. La cartera se actualiza cuando cambia la documentación, no para llenar un calendario.</span></div></div>
+  <div class="two-col">
+    <article class="panel" id="vivienda">
+      <p class="eyebrow">Prioridad 1 · En preparación</p>
+      <h2>Vivienda: acceso y desigualdad</h2>
+      <p class="small"><strong>Pregunta.</strong> ¿Cómo se relacionan precios, renta, esfuerzo y percepción ciudadana en el acceso a la vivienda?</p>
+      <p class="small"><strong>Por qué ahora.</strong> El CIS 3587 sitúa la vivienda como primer problema para el 33,3 % y en el top 3 para el 59,5 %. No es una encuesta de acceso: sirve para contrastar la percepción con el IPV, la ECV y el coste salarial, no para sustituirlos.</p>
+      <p class="small"><strong>Fuentes previstas.</strong> CIS 3587; INE, IPV/ECV/ETCL. Base publicada: <a href="/estudios/vivienda-2026.html">Vivienda 2026</a>.</p>
+      <p class="small"><strong>Estado.</strong> Documentación verificada · análisis en preparación. Sin fecha comprometida.</p>
+      <p class="source-line">Límite: compra, alquiler, renta y territorio no se mezclan en una sola cifra.</p>
+    </article>
+    <article class="panel" id="empleo">
+      <p class="eyebrow">Prioridad 2 · En preparación</p>
+      <h2>Empleo: cantidad y calidad</h2>
+      <p class="small"><strong>Pregunta.</strong> ¿Qué distancia hay entre la evolución del empleo que mide la EPA y la percepción de precariedad?</p>
+      <p class="small"><strong>Por qué ahora.</strong> El CIS 3587 coloca la calidad del empleo en el top 3 de problemas para el 23,9 % y el paro para el 9,1 %. La EPA 3T 2026 registra 22.852.600 ocupados y 2.591.200 parados, con una tasa de paro del 10,18 %; mide cantidad y condiciones agregadas, no percepción.</p>
+      <p class="small"><strong>Fuentes previstas.</strong> CIS 3587; INE, EPA 3T 2026. Base publicada: <a href="/estudios/epa-3t-2026.html">Empleo y paro</a>.</p>
+      <p class="small"><strong>Estado.</strong> Documentación verificada · análisis en preparación. Sin fecha comprometida.</p>
+      <p class="source-line">Límite: la EPA no es un registro administrativo y la percepción no es una tasa.</p>
+    </article>
+  </div>
+</section>
+<section class="page-section">
+  <div class="two-col">
+    <div class="panel dark"><p class="eyebrow" style="color:var(--amber-2)">Qué significa «en preparación»</p><h3>Hay fuente; todavía no hay análisis publicado.</h3><p class="small">No hay fecha estimada. Si la documentación no permite sostener una lectura, la investigación se detiene o se reformula. No se publica una ficha para cumplir una promesa.</p></div>
+    <div class="panel"><p class="eyebrow">Cómo se mide el interés</p><h3>Visitas agregadas, no una encuesta.</h3><p class="small">Los enlaces desde la portada llevan un parámetro anónimo para saber qué ficha se abre. Se leen en los registros del servidor, sin cookies ni perfiles. Las visitas indican interés de los visitantes de OEIP, no opinión de la población española.</p></div>
+  </div>
+</section>
+<section class="page-section">
+  <div class="panel"><p class="eyebrow">¿Qué falta?</p><h3>¿Qué aspecto de estas investigaciones merece más atención?</h3><p class="small">Puedes escribir a <!--email_off--><a href="mailto:info@pruebapublica.com?subject=Cartera%20de%20investigaci%C3%B3n%20OEIP">info@pruebapublica.com</a><!--/email_off-->. No es una votación ni una encuesta: es una pista para ordenar el trabajo.</p></div>
+  <p class="source-line">Sanidad ya está cubierta por <a href="/estudios/cis-3574.html">CIS 3574</a>. Pensiones e inmigración se incorporarán cuando exista un estudio específico verificable. Fuente directa del CIS 3587: <a href="https://www.cis.es/documents/d/guest/es3587mar_A-pdf" target="_blank" rel="noopener">PDF oficial</a>.</p>
+</section>
+</main>'''
+    return layout(
+        "Próximas investigaciones",
+        "Cartera de investigación de OEIP: vivienda, acceso y desigualdad; empleo, cantidad y calidad. Fuentes, estado y límites.",
+        body,
+        "/investigaciones.html",
+    )
+
+
+def privacidad_page() -> str:
+    body = pagehero(
+        "Privacidad y aviso legal",
+        "Qué datos se tratan y qué no.",
+        "OEIP es una publicación estática de análisis. No hay cuentas, cookies de analítica ni publicidad. Hay un formulario opcional de aviso de nuevos estudios. Esta página explica el tratamiento, los derechos y las condiciones de uso.",
+        'Inicio <span>/</span> Privacidad y aviso legal',
+    ) + f'''
+<section class="page-section">
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Sin cookies de seguimiento ni perfilado</strong><span>No se usan Google Analytics, píxeles publicitarios ni herramientas de grabación de sesión. La web solo tiene el formulario opcional de aviso de nuevos estudios; no hay área de usuario.</span></div></div>
+  <div class="two-col">
+    <div class="panel"><h3>Titular</h3><p class="small"><strong>Miguel Castillo</strong>, responsable del proyecto OEIP / Prueba Pública.</p><p class="small">Contacto para privacidad, correcciones o ejercicio de derechos: <!--email_off--><a href="mailto:info@pruebapublica.com?subject=Privacidad%20OEIP">info@pruebapublica.com</a><!--/email_off-->.</p></div>
+    <div class="panel"><h3>Naturaleza del sitio</h3><p class="small">Publicación independiente de análisis de encuestas, indicadores y estadísticas públicas. No es un observatorio electoral oficial, no evalúa encuestas en esta fase y no presta asesoramiento jurídico, financiero o electoral.</p></div>
+  </div>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">01 · Datos personales</p><h2>Qué se trata y con qué finalidad.</h2></div><p class="lede">La web solo solicita un correo si decides activar el aviso de nuevos estudios. El alojamiento y la red de distribución registran datos técnicos necesarios para servir la página y protegerla.</p></div>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>Tratamiento</th><th>Datos</th><th>Finalidad y base</th><th>Conservación</th></tr></thead><tbody>
+    <tr><td>Registros técnicos del servidor y de la CDN</td><td>Dirección IP, fecha y hora, URL solicitada, agente de usuario y código de respuesta.</td><td>Seguridad, disponibilidad y prevención de abuso. Interés legítimo en mantener el servicio operativo y seguro.</td><td>El tiempo mínimo necesario para seguridad y diagnóstico; no se usan para elaborar perfiles ni para publicidad.</td></tr>
+    <tr><td>Correo de contacto</td><td>Dirección de correo y contenido del mensaje que envíes voluntariamente.</td><td>Atender consultas, correcciones o solicitudes. Consentimiento al enviar el mensaje.</td><td>El tiempo necesario para responder y conservar el registro de la corrección; después se elimina.</td></tr>
+    <tr><td>Aviso de nuevos estudios</td><td>Correo electrónico, fecha, página, UTM y host del referrer. No se guarda la IP.</td><td>Enviar un aviso cuando se publique un estudio o una corrección relevante. Consentimiento mediante doble confirmación.</td><td>Hasta la baja; las solicitudes pendientes se eliminan a los 30 días. La baja conserva solo el correo necesario para no volver a escribir.</td></tr>
+    <tr><td>Cookies propias</td><td>Ninguna.</td><td>No hay cookies de analítica, publicidad o personalización.</td><td>—</td></tr>
+  </tbody></table></div>
+  <div class="note-box"><strong>El aviso es opcional y de baja frecuencia.</strong> No es una newsletter de noticias: solo se envía cuando hay un estudio nuevo o una corrección relevante. La confirmación es doble y la baja está en cada mensaje. No se usa la dirección de contacto para enviar comunicaciones no solicitadas.</div>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">02 · Destinatarios y derechos</p><h2>Quién interviene y cómo reclamar.</h2></div><p class="lede">El servicio se apoya en un proveedor de alojamiento y una red de distribución. No se venden datos ni se ceden a terceros para publicidad.</p></div>
+  <div class="two-col">
+    <div class="panel"><h3>Encargados técnicos</h3><p class="small">Alojamiento en la Unión Europea, red de distribución Cloudflare y servicio de envío de correo Resend. Pueden tratar datos técnicos y la dirección de correo como encargados o subencargados, con las garantías contractuales aplicables y, cuando corresponda, cláusulas contractuales tipo. No se cede la dirección a terceros para publicidad.</p></div>
+    <div class="panel"><h3>Derechos</h3><p class="small">Puedes solicitar acceso, rectificación, supresión, oposición, limitación o portabilidad escribiendo a <a href="mailto:info@pruebapublica.com?subject=Derechos%20privacidad%20OEIP">info@pruebapublica.com</a>. También puedes reclamar ante la Agencia Española de Protección de Datos (AEPD).</p></div>
+  </div>
+  <p class="source-line">No se tratan categorías especiales de datos. No se adopta ninguna decisión automatizada sobre las personas. La web no está dirigida a menores de 14 años.</p>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">03 · Aviso legal</p><h2>Uso, autoría y límites.</h2></div><p class="lede">El código y los análisis tienen licencias distintas; los datos de terceros conservan la licencia y atribución de su fuente.</p></div>
+  <div class="two-col">
+    <div class="panel"><h3>Contenido y licencias</h3><p class="small">El código de OEIP se publica bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a>. Los análisis, textos y visualizaciones propias se publican bajo <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, con atribución a Miguel Castillo / OEIP. Los datos de terceros (INE, CIS, Sanidad y otros) se rigen por su licencia y se citan en cada expediente.</p></div>
+    <div class="panel"><h3>Responsabilidad</h3><p class="small">La información se publica con método y límites declarados, pero no constituye asesoramiento profesional ni una estimación electoral. No se garantiza la ausencia de errores; las correcciones se registran en <a href="/cambios.html">Cambios</a>. Los enlaces externos pertenecen a sus titulares.</p></div>
+  </div>
+  <p class="source-line">Legislación aplicable: española. Para cualquier controversia sobre el sitio, serán competentes los juzgados y tribunales que correspondan conforme a derecho. Última actualización: 2026-12-08 · v{VERSION}.</p>
+</section>
+</main>'''
+    return layout("Privacidad y aviso legal", "Privacidad y aviso legal de OEIP: sin cookies de seguimiento; aviso opcional de nuevos estudios con doble confirmación; derechos y licencias.", body, "/privacidad.html")
+
+
+def suscribirse_page() -> str:
+    body = pagehero(
+        "Aviso de nuevos estudios",
+        "Solo cuando haya algo nuevo que leer.",
+        "Un correo cuando publique un análisis nuevo o una corrección relevante. Sin newsletter de noticias, sin envíos diarios y sin cesión de datos. La confirmación es por email y la baja está en cada mensaje.",
+        'Inicio <span>/</span> Aviso de nuevos estudios',
+    ) + f'''
+<section class="page-section">
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Aviso opcional · doble confirmación</strong><span>Te enviaré un correo para confirmar la dirección. Hasta que pulses el enlace, no recibirás avisos. Puedes darte de baja en un clic.</span></div></div>
+  <div class="two-col">
+    <div class="panel"><h3>Qué recibirás</h3><ul class="small"><li>Un aviso cuando se publique un estudio nuevo.</li><li>Alguna corrección relevante de un expediente.</li><li>Nada más: no hay resumen diario ni publicidad.</li></ul></div>
+    <div class="panel"><h3>Qué no recibirás</h3><ul class="small"><li>Una newsletter de noticias generales.</li><li>Mensajes para pedir clics o apoyos.</li><li>Comunicaciones de terceros.</li></ul></div>
+  </div>
+  {subscribe_cta(compact=True)}
+  <p class="source-line">El tratamiento de la dirección se explica en <a href="/privacidad.html">Privacidad y aviso legal</a>: se guarda el correo, la fecha, la página y el origen de la suscripción; no se usa para publicidad. La baja borra los datos de contexto y conserva solo la exclusión necesaria para no volver a escribirte.</p>
+</section>
+</main>'''
+    return layout(
+        "Aviso de nuevos estudios",
+        "Aviso por email cuando OEIP publique un estudio nuevo o una corrección relevante. Doble confirmación y baja en un clic.",
+        body,
+        "/suscribirse.html",
+        canonical="/suscribirse.html",
+    )
+
+
+def glosario_page() -> str:
+    body = pagehero("Glosario", "Las palabras que importan, sin jerga innecesaria.", "Una guía breve para leer OEIP: qué es una fuente primaria, qué significa un hash, por qué importa la base y cuándo una diferencia no es concluyente.", 'Inicio <span>/</span> Glosario') + """
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">Cómo leer este sitio</p><h2>Cuatro capas, no una mezcla.</h2></div><p class="lede">La misma página separa el dato, el cálculo, la lectura y el límite. Si una capa no está, se dice.</p></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Capa</th><th>Qué es</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Dato</strong></td><td>Lo que publica la fuente primaria.</td><td>CIS 3574, pregunta P1, 2.644 entrevistas.</td></tr>
+      <tr><td><strong>Cálculo</strong></td><td>Una suma, media o diferencia hecha por OEIP.</td><td>52,7 % = suma de las dos categorías positivas.</td></tr>
+      <tr><td><strong>Lectura</strong></td><td>Interpretación limitada por el dato.</td><td>“Aprueba con condiciones” no significa “satisfacción alta”.</td></tr>
+      <tr><td><strong>Límite</strong></td><td>Lo que no se puede concluir.</td><td>Una oleada no es una serie; una submuestra pequeña no es un ranking.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">Términos</p><h2>Del documento al resultado.</h2></div><p class="lede">Términos técnicos con una traducción práctica.</p></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Término</th><th>Qué significa</th><th>Por qué importa</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Fuente primaria</strong></td><td>Documento original del organismo que produce el dato: CIS, Sanidad, BOE, JEC.</td><td>Evita depender de una noticia de terceros o de una captura.</td></tr>
+      <tr><td><strong>SHA-256</strong></td><td>Huella digital del archivo.</td><td>Si el archivo cambia, la huella cambia. Permite comprobar que la copia es la misma que se analizó.</td></tr>
+      <tr><td><strong>Base</strong></td><td>Número de casos sobre los que se calcula un porcentaje o una media.</td><td>Un 50 % sobre 30 casos no vale lo mismo que sobre 3.000.</td></tr>
+      <tr><td><strong>Ponderación</strong></td><td>Peso que se da a cada entrevista para corregir la afijación.</td><td>Sin ponderar, una comunidad sobrerrepresentada pesaría demasiado.</td></tr>
+      <tr><td><strong>PESO / PESOCCAA</strong></td><td>Pesos del conjunto y de cada comunidad autónoma.</td><td>No se mezclan: el total usa PESO; una CCAA usa PESOCCAA.</td></tr>
+      <tr><td><strong>Microdatos</strong></td><td>Respuestas individuales, no las tablas agregadas.</td><td>Permiten análisis propios, pero no se publican en OEIP: se enlaza la fuente oficial.</td></tr>
+      <tr><td><strong>Intención declarada</strong></td><td>Lo que responde una persona sobre su voto.</td><td>No es una estimación de escaños ni un resultado.</td></tr>
+      <tr><td><strong>Estimación</strong></td><td>Cálculo del organismo para aproximar el resultado.</td><td>No es lo mismo que intención directa ni que escrutinio.</td></tr>
+      <tr><td><strong>Resultado oficial</strong></td><td>Dato del escrutinio o del organismo competente.</td><td>Es otra capa; no se mezcla con la encuesta.</td></tr>
+      <tr><td><strong>verified / provisional / rejected</strong></td><td>Estado documental: comprobado / pendiente / descartado.</td><td>Indica si la fuente y sus hashes están comprobados.</td></tr>
+      <tr><td><strong>not_applicable</strong></td><td>No procede evaluación.</td><td>El documento puede ser contexto, no un estudio electoral evaluable.</td></tr>
+      <tr><td><strong>No concluyente</strong></td><td>La muestra es demasiado pequeña para sostener una comparación.</td><td>Ceuta (n=32) y Melilla (n=30) tienen márgenes aproximados de ±18 pp.</td></tr>
+      <tr><td><strong>Punto porcentual</strong></td><td>Diferencia aritmética entre dos porcentajes.</td><td>Pasar del 40 % al 45 % son 5 puntos, no un 5 % de aumento.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section class="page-section">
+  <div class="two-col">
+    <div class="panel"><h3>Qué no significa una banda o un estado</h3><p class="small">Un estado documental no es una evaluación electoral. Un porcentaje alto no es una coordinación confirmada. Una diferencia entre comunidades no es causalidad.</p></div>
+    <div class="panel"><h3>Regla de oro</h3><p class="small">Si falta la base, la fecha o la fuente, no hay resultado. Si la muestra es pequeña, se dice. Si el dato no permite una conclusión, no se inventa.</p></div>
+  </div>
+  <p class="source-line">Glosario de OEIP · v0.4.0. Para dudas o correcciones: <!--email_off--><a href="mailto:info@pruebapublica.com?subject=Corrección%20OEIP">info@pruebapublica.com</a><!--/email_off-->.</p>
+</section>
+</main>"""
+    return layout("Glosario", "Glosario OEIP: fuente primaria, SHA-256, base, ponderación, microdatos, intención, estimación, resultado y estados documentales.", body, "/glosario.html")
+
+
+def rss_page() -> str:
+    items = [
+        (
+            "Vivienda en España 2026: precios, renta y desigualdad territorial",
+            "https://oeip.pruebapublica.com/estudios/vivienda-2026.html",
+            "IPV 3T 2026, vivienda nueva y usada, diferencias territoriales y comparación con renta y coste salarial. Sin confundirlo con el alquiler.",
+            "Tue, 08 Dec 2026 12:00:00 +0100",
+        ),
+        (
+            "Uso de IA en España 2026: datos del INE y CIS",
+            "https://oeip.pruebapublica.com/estudios/tic-ia-2026.html",
+            "Uso declarado de IA generativa, habilidades digitales y expectativas sobre robots: dos encuestas distintas, sin cruce individual.",
+            "Tue, 08 Dec 2026 09:00:00 +0100",
+        ),
+        (
+            "Paro en España 3T 2026: 10,18 % según la EPA",
+            "https://oeip.pruebapublica.com/estudios/epa-3t-2026.html",
+            "La ocupación crece y el paro también en el tercer trimestre de 2026. Qué dice la EPA y qué no permite concluir.",
+            "Tue, 08 Dec 2026 09:00:00 +0100",
+        ),
+        (
+            "CIS 3574: la sanidad que funciona, pero no siempre llega a tiempo",
+            "https://oeip.pruebapublica.com/estudios/cis-3574.html",
+            "Listas de espera, atención primaria y especializada, elección público/privada y tecnología sanitaria con microdatos del CIS.",
+            "Tue, 08 Dec 2026 09:00:00 +0100",
+        ),
+        (
+            "CIS 3586: encuesta sobre tendencias sociales (VI)",
+            "https://oeip.pruebapublica.com/estudios/cis-3586.html",
+            "Ficha documental del CIS 3586: contexto preelectoral verificado, sin estimación electoral ni evaluación.",
+            "Tue, 08 Dec 2026 09:00:00 +0100",
+        ),
+    ]
+    rows = []
+    for title, link, desc, date in items:
+        rows.append(
+            "    <item>\n"
+            f"      <title>{esc(title)}</title>\n"
+            f"      <link>{esc(link)}</link>\n"
+            f"      <guid isPermaLink=\"true\">{esc(link)}</guid>\n"
+            f"      <pubDate>{date}</pubDate>\n"
+            f"      <description>{esc(desc)}</description>\n"
+            "    </item>"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        "  <channel>\n"
+        "    <title>OEIP · análisis y datos</title>\n"
+        "    <link>https://oeip.pruebapublica.com/</link>\n"
+        "    <description>Análisis independientes de encuestas y estadísticas públicas, con método y límites declarados.</description>\n"
+        "    <language>es-ES</language>\n"
+        f"    <lastBuildDate>{BUILD_RFC}</lastBuildDate>\n"
+        '    <atom:link href="https://oeip.pruebapublica.com/rss.xml" rel="self" type="application/rss+xml"/>\n'
+        + "\n".join(rows)
+        + "\n  </channel>\n</rss>\n"
+    )
+
+
+def main() -> int:
+    rows = load_inventory()
+    manifest = load_manifest()
+    row = next((r for r in rows if r["estudio"] == "3586"), None)
+    if not row:
+        raise SystemExit("falta el expediente 3586")
+    (WEB / "index.html").write_text(index_page(), encoding="utf-8")
+    (WEB / "estudios.html").write_text(estudios_page(rows), encoding="utf-8")
+    (WEB / "estudios").mkdir(exist_ok=True)
+    (WEB / "estudios" / "cis-3586.html").write_text(dossier_page(row, manifest), encoding="utf-8")
+    from build_cis_3574 import build_page as build_cis_3574_page
+    (WEB / "estudios" / "cis-3574.html").write_text(build_cis_3574_page(layout, pagehero), encoding="utf-8")
+    from build_ine_studies import tic_page, epa_page
+    (WEB / "estudios" / "tic-ia-2026.html").write_text(tic_page(layout, pagehero), encoding="utf-8")
+    (WEB / "estudios" / "epa-3t-2026.html").write_text(epa_page(layout, pagehero), encoding="utf-8")
+    from build_vivienda import page as vivienda_page, write_csv as write_vivienda_csv
+    (WEB / "estudios" / "vivienda-2026.html").write_text(vivienda_page(layout, pagehero), encoding="utf-8")
+    from build_ine_studies import write_aggregates
+    write_aggregates(WEB / "data" / "v1")
+    from build_cis_3574 import write_aggregate_csv
+    write_aggregate_csv(WEB / "data" / "v1" / "cis-3574-agregados.csv")
+    write_vivienda_csv(WEB / "data" / "v1" / "vivienda-2026-agregados.csv")
+    from build_data_v1 import main as build_data_v1
+    build_data_v1()
+    (WEB / "evaluaciones.html").write_text(evaluaciones_page(), encoding="utf-8")
+    (WEB / "metodologia.html").write_text(metodologia_page(), encoding="utf-8")
+    (WEB / "datos.html").write_text(datos_page(), encoding="utf-8")
+    (WEB / "cambios.html").write_text(cambios_page(), encoding="utf-8")
+    (WEB / "sobre.html").write_text(sobre_page(), encoding="utf-8")
+    (WEB / "glosario.html").write_text(glosario_page(), encoding="utf-8")
+    (WEB / "privacidad.html").write_text(privacidad_page(), encoding="utf-8")
+    (WEB / "suscribirse.html").write_text(suscribirse_page(), encoding="utf-8")
+    (WEB / "investigaciones.html").write_text(investigaciones_page(), encoding="utf-8")
+    (WEB / "fichas.html").write_text(fichas_page(), encoding="utf-8")
+    (WEB / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+    (WEB / "rss.xml").write_text(rss_page(), encoding="utf-8")
+    print(f"web OEIP v{VERSION}: {len(rows)} filas · 12 páginas + 5 expedientes")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

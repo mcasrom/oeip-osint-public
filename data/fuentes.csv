@@ -1,0 +1,5 @@
+id,nombre,url,tipo,licencia,estado
+ine,INE,https://www.ine.es/,organismo,Reutilización con cita,verified
+cis,CIS,https://www.cis.es/,organismo,Reutilización con cita y condiciones,verified
+interior,Ministerio del Interior,https://www.infoelectoral.mir.es/,oficial,CC BY 4.0,verified
+jec,Junta Electoral Central,https://www.juntaelectoralcentral.es/,oficial,Reutilización con cita,verified

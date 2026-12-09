@@ -1,0 +1,21 @@
+{
+  "study": "3586",
+  "title": "Encuesta sobre tendencias sociales (VI)",
+  "provider": "Centro de Investigaciones Sociológicas (CIS)",
+  "consulted_at": "2026-12-07",
+  "state": "verified",
+  "use": "contexto",
+  "evaluation_state": "not_applicable",
+  "pdf": {
+    "url": "https://www.cis.es/documents/d/guest/es3586mar_A-pdf",
+    "file": "3586-avance-resultados.pdf",
+    "bytes": 512738,
+    "sha256": "3d851b859bfa55b42ef652ca893cd7ed744beb3c615abbae285a0661dcdc59a9"
+  },
+  "xlsx": {
+    "url": "https://www.cis.es/documents/d/guest/3586-multi_A-xlsx",
+    "file": "3586-cruces.xlsx",
+    "bytes": 2066958,
+    "sha256": "fd43fdeebc8867fa392ed29288c91c862cfbee0bfff594c4d8feb3d0a8a28fc8"
+  }
+}

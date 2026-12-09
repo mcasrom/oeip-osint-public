@@ -1,0 +1,8 @@
+eleccion,estudio,titulo,tipo,uso,campo_inicio,campo_fin,publicacion,muestra,ambito,estado_documental,estado_evaluacion,usado_en_auditoria,fuente,nota
+2026-11-29,3586,Encuesta sobre tendencias sociales (VI),contexto,contexto,2026-10-30,2026-11-11,2026-12-03,8044,Nacional,verified,not_applicable,false,https://www.cis.es/es/w/avance-de-resultados-del-estudio-3586-encuesta-sobre-tendencias-sociales-vi-,No es estimación electoral; C2R es intención
+2015-12-20,,,,evaluacion,,,,,,provisional,pending,false,,Buscar preelectoral generales 2015
+2016-06-26,,,,evaluacion,,,,,,provisional,pending,false,,Buscar preelectoral generales 2016
+2019-04-28,,,,evaluacion,,,,,,provisional,pending,false,,Buscar preelectoral generales 2019-A
+2019-11-10,,,,evaluacion,,,,,,provisional,pending,false,,Buscar preelectoral generales 2019-N
+2023-07-23,,,,evaluacion,,,,,,provisional,pending,false,,Buscar preelectoral generales 2023
+2026-11-29,,,,evaluacion,,,,,,provisional,pending,false,,Buscar estimación/intención CIS para 29N; no usar 3586

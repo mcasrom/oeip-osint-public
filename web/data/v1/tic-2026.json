@@ -1,0 +1,324 @@
+{
+  "version": "v0.4.0",
+  "id": "tic-2026",
+  "title": "TIC en los hogares 2026 + CIS 3586",
+  "source": "INE / CIS",
+  "updated": "2026-12-08",
+  "rows": [
+    {
+      "estudio": "TIC",
+      "indicador": "IA generativa",
+      "categoria": "Uso en los últimos 3 meses",
+      "valor": "54.8",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "IA generativa",
+      "categoria": "Uso en 2025",
+      "valor": "37.9",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "IA generativa",
+      "categoria": "Cambio 2026 vs 2025",
+      "valor": "16.9",
+      "unidad": "pp",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Habilidades digitales",
+      "categoria": "Básicas o avanzadas",
+      "valor": "70.9",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Habilidades digitales",
+      "categoria": "Cambio 2026 vs 2025",
+      "valor": "4.4",
+      "unidad": "pp",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Uso por sexo",
+      "categoria": "Hombres",
+      "valor": "55.3",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Uso por sexo",
+      "categoria": "Mujeres",
+      "valor": "54.2",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Uso por edad",
+      "categoria": "16–24 años",
+      "valor": "83.3",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Uso por edad",
+      "categoria": "25–34 años",
+      "valor": "76.3",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Uso por edad",
+      "categoria": "35–44 años",
+      "valor": "64.6",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Uso por edad",
+      "categoria": "45–54 años",
+      "valor": "53.9",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Uso por edad",
+      "categoria": "55–64 años",
+      "valor": "36.0",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Uso por edad",
+      "categoria": "65–74 años",
+      "valor": "19.5",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Uso por estudios",
+      "categoria": "Analfabetos / primaria incompleta",
+      "valor": "11.6",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Uso por estudios",
+      "categoria": "Educación primaria",
+      "valor": "17.8",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Uso por estudios",
+      "categoria": "1.ª etapa secundaria",
+      "valor": "41.9",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Uso por estudios",
+      "categoria": "2.ª etapa secundaria",
+      "valor": "57.3",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Uso por estudios",
+      "categoria": "FP superior",
+      "valor": "63.7",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Uso por estudios",
+      "categoria": "Diplomatura",
+      "valor": "67.3",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Uso por estudios",
+      "categoria": "Licenciatura / máster",
+      "valor": "74.2",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Motivo de uso",
+      "categoria": "Fines privados",
+      "valor": "48.7",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Motivo de uso",
+      "categoria": "Motivos profesionales",
+      "valor": "27.6",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Motivo de uso",
+      "categoria": "Educación formal",
+      "valor": "22.7",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Habilidades por edad",
+      "categoria": "16–24 años",
+      "valor": "85.8",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Habilidades por edad",
+      "categoria": "25–34 años",
+      "valor": "83.6",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Habilidades por edad",
+      "categoria": "35–44 años",
+      "valor": "79.0",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Habilidades por edad",
+      "categoria": "45–54 años",
+      "valor": "73.7",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Habilidades por edad",
+      "categoria": "55–64 años",
+      "valor": "61.0",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "TIC",
+      "indicador": "Habilidades por edad",
+      "categoria": "65–74 años",
+      "valor": "43.3",
+      "unidad": "%",
+      "base": "16–74 años",
+      "fuente": "INE TIC-H 2026"
+    },
+    {
+      "estudio": "CIS 3586",
+      "indicador": "Expectativa robots",
+      "categoria": "Robots aumentarán el paro",
+      "valor": "58.2",
+      "unidad": "%",
+      "base": "18+",
+      "fuente": "CIS 3586"
+    },
+    {
+      "estudio": "CIS 3586",
+      "indicador": "Expectativa robots",
+      "categoria": "Robots crearán empleo",
+      "valor": "9.9",
+      "unidad": "%",
+      "base": "18+",
+      "fuente": "CIS 3586"
+    },
+    {
+      "estudio": "CIS 3586",
+      "indicador": "Expectativa robots",
+      "categoria": "Habrá más robots que sustituyan",
+      "valor": "84.2",
+      "unidad": "%",
+      "base": "18+",
+      "fuente": "CIS 3586"
+    },
+    {
+      "estudio": "CIS 3486",
+      "indicador": "Expectativa robots",
+      "categoria": "Aumento del paro 2024",
+      "valor": "52.4",
+      "unidad": "%",
+      "base": "18+",
+      "fuente": "CIS 3486"
+    },
+    {
+      "estudio": "CIS 3535",
+      "indicador": "Expectativa robots",
+      "categoria": "Aumento del paro 2025",
+      "valor": "55.1",
+      "unidad": "%",
+      "base": "18+",
+      "fuente": "CIS 3535"
+    },
+    {
+      "estudio": "CIS 3586",
+      "indicador": "Expectativa robots",
+      "categoria": "Aumento del paro 2026",
+      "valor": "58.2",
+      "unidad": "%",
+      "base": "18+",
+      "fuente": "CIS 3586"
+    }
+  ]
+}

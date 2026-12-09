@@ -1,0 +1,28 @@
+{
+  "study": "3587",
+  "title": "Barómetro de noviembre 2026",
+  "organism": "CIS",
+  "field": "2026-11-10/2026-11-17",
+  "universe": "Población española, ambos sexos, 18 años y más",
+  "sample": 8034,
+  "error": "±1,1 % (95,5 %, P=Q, muestreo aleatorio simple)",
+  "mode": "CATI",
+  "consulted_at": "2026-12-08",
+  "state": "verified",
+  "documents": [
+    {
+      "file": "resultados.pdf",
+      "url": "https://www.cis.es/documents/d/guest/es3587mar_A-pdf",
+      "bytes": 283195,
+      "sha256": "6e36865f3ab9e490e785103aa6f75e03739990d1ccebb1d0835457a7c7330126",
+      "content_type": "application/pdf"
+    },
+    {
+      "file": "tabulaciones.xlsx",
+      "url": "https://www.cis.es/documents/d/guest/3587-multi_A-xlsx",
+      "bytes": 1691844,
+      "sha256": "38864f9b3be65456c5ababf528b236948018d74c5307abc4305893c6966aa667",
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "consulted_at": "2026-12-08",
+  "files": {
+    "EPA3T26.zip": {
+      "url": "https://www.ine.es/prensa/anexo_tablas/es/EPA3T26.zip",
+      "bytes": 582399,
+      "sha256": "380944e9ecce6b3ea3e4ad74af925e8d48711e29c7dff58ca2fb1226205c8d61"
+    },
+    "nota-prensa.html": {
+      "url": "https://www.ine.es/dyngs/Prensa/EPA3T26.htm",
+      "bytes": 48709,
+      "sha256": "1ce4c1f1c460b57559df82e546e010108cce4054657a3e947de7f5d4525b9273"
+    },
+    "EPA3T26_PRO.xlsx": {
+      "url": "https://www.ine.es/prensa/anexo_tablas/es/EPA3T26_PRO.xlsx",
+      "bytes": 114394,
+      "sha256": "3fd479b28ccacc2d1b3db20e5b163c724b7da6a0ba2d1a95305addf7fd2b466d"
+    }
+  }
+}

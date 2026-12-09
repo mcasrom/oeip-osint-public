@@ -1,0 +1,15 @@
+{
+  "consulted_at": "2026-12-08",
+  "files": {
+    "TICH2026.xlsx": {
+      "url": "https://www.ine.es/prensa/anexo_tablas/es/TICH2026.xlsx",
+      "bytes": 277137,
+      "sha256": "c91b9a9e47f504d8dd2998625d48ca90692c5e4f92bfd691ef98a88d02798873"
+    },
+    "nota-prensa.html": {
+      "url": "https://www.ine.es/dyngs/Prensa/TICH2026.htm",
+      "bytes": 45914,
+      "sha256": "48abede23cbf1c044c948ddad9084592f0d99dc3d3bcaf69817f0518de6220fd"
+    }
+  }
+}

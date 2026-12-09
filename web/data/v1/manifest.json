@@ -1,0 +1,46 @@
+{
+  "version": "v0.4.0",
+  "updated": "2026-12-08",
+  "files": {
+    "cis-3574-agregados.csv": {
+      "bytes": 8635,
+      "sha256": "856f53a023d687949e947123f51b81f063f7a19cac25fca6835f89401c624973"
+    },
+    "cis-3574.json": {
+      "bytes": 27231,
+      "sha256": "29037a229ad3811f91404d61f1faaac037222f7c0f5509f7bc8b9cb501b69987"
+    },
+    "diccionario.json": {
+      "bytes": 645,
+      "sha256": "155c2be9b657fb91668a99a13ef961fdfb751b5fa66863e1cf70ef6535f6bfc4"
+    },
+    "epa-3t-2026.json": {
+      "bytes": 11803,
+      "sha256": "ec28d3a079087ed80bcd4b8f0e78dc7d52bde8db9d687401b221868aea8986eb"
+    },
+    "estudios.json": {
+      "bytes": 8630,
+      "sha256": "e87055c56b7b7ef97f6889e8df7e9369501aa0cdb2df12a301b58d1d8d983a25"
+    },
+    "ine-epa-3t-2026-agregados.csv": {
+      "bytes": 4547,
+      "sha256": "5f0a775bb8501a8a685287dff087f4750a70dfacae34f68430379b05bbd4b9a6"
+    },
+    "ine-tic-2026-agregados.csv": {
+      "bytes": 2613,
+      "sha256": "7b1a3224ac7c036b1143ec0665d70d47ce8874a34ec35b8f46d14796df919e62"
+    },
+    "tic-2026.json": {
+      "bytes": 7938,
+      "sha256": "036a45e0fd6fda5b55e915c827bc02b2a0c52ed90315b93d9178582f1d39f53e"
+    },
+    "vivienda-2026-agregados.csv": {
+      "bytes": 9849,
+      "sha256": "8dcc208cd18bfd5027a6c29ea990a6018df7dc3779c432a1d050d04a8f3fd0de"
+    },
+    "vivienda-2026.json": {
+      "bytes": 31612,
+      "sha256": "18053577381bea8489ee3dd85177effcff42e2e34b3f3638471bdbd6bc1aa28a"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "consulted_at": "2026-12-08",
+  "provider": "INE",
+  "study": "IPV 3T 2026 + ECV 2025 + ETCL 2025",
+  "files": {
+    "ipv-79563.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/79563?nult=24",
+      "bytes": 584126,
+      "sha256": "16feb6410b0fcb24ffb00d1a922de6b9704e978cb0fbfdd0e91b72a9fa17bcbb",
+      "items": 240
+    },
+    "ipv-79540.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/79540?nult=2",
+      "bytes": 37770,
+      "sha256": "e25e27e6013f0f9ef52c0cecea77b5eae4c512f18a0b1417ef982c2001d01634",
+      "items": 120
+    },
+    "ecv-49146.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/49146?nult=2",
+      "bytes": 13952,
+      "sha256": "ef5617eef673b33298a8302c0df75832d90848d4ac5156697b718ea4e96e2ad5",
+      "items": 40
+    },
+    "etcl-6038.json": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/6038?nult=8",
+      "bytes": 50591,
+      "sha256": "0408a5e1ada74bffc1ab0434be64d99fc31334e201ca874370049908ba5c82b1",
+      "items": 48
+    },
+    "nota-prensa.html": {
+      "url": "https://www.ine.es/dyngs/Prensa/IPV3T26.htm",
+      "bytes": 36223,
+      "sha256": "5c595e06f4054d8b3fa028fe24b117d8c57a1ee7baa902e417d768b29519e6e5"
+    },
+    "IPV3T26.xlsx": {
+      "url": "https://www.ine.es/prensa/anexo_tablas/es/IPV3T26.xlsx",
+      "bytes": 37040,
+      "sha256": "b526c28c95d0c222f8ebe91a4311f7dce806b97357282bd005835a9d44244ff4"
+    }
+  }
+}

@@ -1,0 +1,350 @@
+#!/usr/bin/env python3
+"""Análisis OEIP de vivienda: IPV 3T 2026, renta de los hogares y coste salarial.
+
+No se calcula una tasa de esfuerzo ni un precio €/m²: el IPV es un índice y no
+se publica aquí un nivel de precio. Las comparaciones de precios y renta se
+hacen para el mismo año (2025) y se declaran sus límites.
+"""
+from __future__ import annotations
+
+import csv
+import html
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw" / "ine" / "vivienda-2026"
+
+
+def esc(value: object) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def fmt(value: float | None, decimals: int = 1) -> str:
+    if value is None:
+        return "—"
+    return f"{value:.{decimals}f}".replace(".", ",")
+
+
+def load(name: str) -> list[dict]:
+    return json.loads((RAW / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def row(rows: list[dict], name: str) -> dict:
+    for item in rows:
+        if item["Nombre"].strip() == name.strip():
+            return item
+    raise KeyError(name)
+
+
+def value(rows: list[dict], name: str, year: int, period: int | None = None) -> float | None:
+    item = row(rows, name)
+    for point in item.get("Data", []):
+        if point["Anyo"] == year and (period is None or point["FK_Periodo"] == period):
+            return float(point["Valor"])
+    return None
+
+
+def period_label(period: int) -> str:
+    return {19: "T1", 20: "T2", 21: "T3", 22: "T4", 28: "anual"}.get(period, str(period))
+
+
+def clean_geo(name: str) -> str:
+    names = {
+        "Total Nacional": "España",
+        "Nacional": "España",
+        "Asturias, Principado de": "Asturias",
+        "Balears, Illes": "Illes Balears",
+        "Castilla - La Mancha": "Castilla-La Mancha",
+        "Madrid, Comunidad de": "Madrid",
+        "Murcia, Región de": "Murcia",
+        "Navarra, Comunidad Foral de": "Navarra",
+        "Rioja, La": "La Rioja",
+    }
+    return names.get(name, name)
+
+
+def source_names(items: list[dict]) -> list[str]:
+    out = []
+    for item in items:
+        name = item["Nombre"].split(". ")[0]
+        if name not in out:
+            out.append(name)
+    return out
+
+
+def metrics() -> dict:
+    ipv_q = load("ipv-79563")
+    ipv_a = load("ipv-79540")
+    ecv = load("ecv-49146")
+    etcl = load("etcl-6038")
+
+    national = {
+        "general_2026": value(ipv_q, "Nacional. General. Variación anual.", 2026, 21),
+        "general_trim_2026": value(ipv_q, "Nacional. General. Variación trimestral.", 2026, 21),
+        "nueva_2026": value(ipv_q, "Nacional. Vivienda nueva. Variación anual.", 2026, 21),
+        "nueva_trim_2026": value(ipv_q, "Nacional. Vivienda nueva. Variación trimestral.", 2026, 21),
+        "usada_2026": value(ipv_q, "Nacional. Vivienda segunda mano. Variación anual.", 2026, 21),
+        "usada_trim_2026": value(ipv_q, "Nacional. Vivienda segunda mano. Variación trimestral.", 2026, 21),
+        "general_2025": value(ipv_a, "Nacional. Variación anual. General.", 2025),
+        "nueva_2025": value(ipv_a, "Nacional. Variación anual. Vivienda nueva.", 2025),
+        "usada_2025": value(ipv_a, "Nacional. Variación anual. Vivienda segunda mano.", 2025),
+        "renta_2025": value(ecv, "Total Nacional. Renta neta media por hogar. Base 2013.", 2025),
+        "renta_2024": value(ecv, "Total Nacional. Renta neta media por hogar. Base 2013.", 2024),
+    }
+    national["renta_growth"] = 100 * (national["renta_2025"] / national["renta_2024"] - 1)
+    national["gap_renta"] = national["general_2025"] - national["renta_growth"]
+
+    salary_row = next(
+        item for item in etcl
+        if "Industria, construcción y servicios" in item["Nombre"]
+        and "Coste salarial total" in item["Nombre"]
+        and "Total Nacional" in item["Nombre"]
+        and "Ambas jornadas" in item["Nombre"]
+    )
+    salary = {p["Anyo"]: float(p["Valor"]) for p in salary_row["Data"] if p["FK_Periodo"] == 22}
+    national["salario_2025"] = salary.get(2025)
+    national["salario_2024"] = salary.get(2024)
+    national["salario_growth"] = 100 * (national["salario_2025"] / national["salario_2024"] - 1)
+    national["gap_salario"] = national["general_2025"] - national["salario_growth"]
+
+    quarterly = []
+    for year in (2024, 2025, 2026):
+        for period in (19, 20, 21, 22):
+            if year == 2026 and period > 21:
+                continue
+            q = {
+                "label": f"{year} {period_label(period)}",
+                "general": value(ipv_q, "Nacional. General. Variación anual.", year, period),
+                "nueva": value(ipv_q, "Nacional. Vivienda nueva. Variación anual.", year, period),
+                "usada": value(ipv_q, "Nacional. Vivienda segunda mano. Variación anual.", year, period),
+            }
+            if q["general"] is not None:
+                quarterly.append(q)
+
+    regions = []
+    for geo in source_names(ipv_q):
+        if geo in {"Nacional", "Total Nacional"}:
+            continue
+        latest = value(ipv_q, f"{geo}. General. Variación anual.", 2026, 21)
+        p2025 = value(ipv_a, f"{geo}. Variación anual. General.", 2025)
+        income25 = value(ecv, f"{geo}. Renta neta media por hogar. Base 2013.", 2025)
+        income24 = value(ecv, f"{geo}. Renta neta media por hogar. Base 2013.", 2024)
+        income_growth = 100 * (income25 / income24 - 1) if income25 and income24 else None
+        gap = p2025 - income_growth if p2025 is not None and income_growth is not None else None
+        regions.append({
+            "geo": clean_geo(geo),
+            "ipv_2026": latest,
+            "ipv_2025": p2025,
+            "renta_2025": income25,
+            "renta_growth": income_growth,
+            "gap": gap,
+        })
+    regions.sort(key=lambda item: item["ipv_2026"] if item["ipv_2026"] is not None else -999, reverse=True)
+    regions_gap = sorted(regions, key=lambda item: item["gap"] if item["gap"] is not None else -999, reverse=True)
+    return {"national": national, "quarterly": quarterly, "regions": regions, "regions_gap": regions_gap}
+
+
+def line_svg(series: list[dict], width: int = 760, height: int = 330) -> str:
+    labels = [item["label"] for item in series]
+    keys = [("general", "General", "#123c46"), ("nueva", "Vivienda nueva", "#2f7d62"), ("usada", "Segunda mano", "#a55b32")]
+    left, right, top, bottom = 48, 18, 30, 62
+    plot_w, plot_h = width - left - right, height - top - bottom
+    ymin, ymax = 0, 16
+    def y(v: float) -> float:
+        return top + plot_h - (v - ymin) / (ymax - ymin) * plot_h
+    def x(i: int) -> float:
+        return left + (plot_w * i / max(1, len(series) - 1))
+    parts = [
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="Evolución de la variación anual del IPV por tipo de vivienda">',
+        '<title>Variación anual del IPV, 2024–2026</title>',
+        '<rect width="100%" height="100%" fill="#fffdf8"/>',
+    ]
+    for tick in range(0, 17, 4):
+        yy = y(tick)
+        parts.append(f'<line x1="{left}" y1="{yy:.1f}" x2="{width-right}" y2="{yy:.1f}" stroke="#e7dfd2"/>')
+        parts.append(f'<text x="8" y="{yy+4:.1f}" font-size="11" fill="#69777a">{tick} %</text>')
+    for i, label in enumerate(labels):
+        if i % 2 == 0 or i == len(labels) - 1:
+            parts.append(f'<text x="{x(i):.1f}" y="{height-35}" text-anchor="middle" font-size="9" fill="#69777a">{esc(label)}</text>')
+    for key, label, color in keys:
+        points = [(x(i), y(item[key])) for i, item in enumerate(series) if item.get(key) is not None]
+        if not points:
+            continue
+        path = " ".join(f"{px:.1f},{py:.1f}" for px, py in points)
+        parts.append(f'<polyline points="{path}" fill="none" stroke="{color}" stroke-width="3"/>')
+        for px, py in points:
+            parts.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3.2" fill="{color}"/>')
+        parts.append(f'<text x="{width-right}" y="{top+10+keys.index((key,label,color))*19}" text-anchor="end" font-size="11" font-weight="700" fill="{color}">{label}</text>')
+    parts.append(f'<text x="{left}" y="{top-8}" font-size="10" fill="#69777a">Variación anual (%)</text>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def bar_svg(items: list[tuple[str, float]], *, width: int = 760, max_value: float = 18, color: str = "#123c46") -> str:
+    height = 42 + len(items) * 34
+    left, right = 238, 58
+    bar_w = width - left - right
+    parts = [f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="Crecimiento anual del IPV por comunidad autónoma">',
+             '<title>Variación anual del IPV por comunidad autónoma</title>', '<rect width="100%" height="100%" fill="#fffdf8"/>']
+    for index, (label, val) in enumerate(items):
+        yy = 22 + index * 34
+        length = max(2, bar_w * val / max_value)
+        parts.append(f'<text x="8" y="{yy+15}" font-size="11" fill="#1e292d">{esc(label)}</text>')
+        parts.append(f'<rect x="{left}" y="{yy}" width="{bar_w}" height="22" fill="#efe8da"/>')
+        parts.append(f'<rect x="{left}" y="{yy}" width="{length:.1f}" height="22" fill="{color}"/>')
+        parts.append(f'<text x="{left+length+7:.1f}" y="{yy+15}" font-size="11" font-weight="700" fill="#123c46">{fmt(val)} %</text>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def page(layout, pagehero) -> str:
+    m = metrics()
+    n = m["national"]
+    regions = m["regions"]
+    gaps = m["regions_gap"]
+    top_gap = [item for item in gaps if item["gap"] is not None][:6]
+    low_gap = [item for item in gaps if item["gap"] is not None][-3:]
+    table_rows = "".join(
+        f'<tr><td>{esc(item["geo"])}</td><td class="num">{fmt(item["ipv_2026"])} %</td>'
+        f'<td class="num">{fmt(item["ipv_2025"])} %</td><td class="num">{fmt(item["renta_2025"], 0)} €</td>'
+        f'<td class="num">{fmt(item["renta_growth"])} %</td><td class="num">{fmt(item["gap"])} pp</td></tr>'
+        for item in regions
+    )
+    raw_manifest = json.loads((RAW / "manifest.json").read_text(encoding="utf-8"))
+    hash_rows = "".join(
+        f'<tr><td>{esc(name)}</td><td class="num">{item["bytes"]/1024:.0f} KB</td><td class="hash">{esc(item["sha256"])}</td></tr>'
+        for name, item in raw_manifest["files"].items()
+    )
+    body = pagehero(
+        "Análisis · INE · IPV 3T 2026, ECV 2025 y ETCL",
+        "Vivienda en España 2026: precios, renta y desigualdad territorial",
+        "El IPV sube un 11,9 % anual y un 2,7 % en el trimestre. La pregunta no es cuánto sube, sino qué distancia se abre entre el precio de la vivienda y la capacidad económica de los hogares. Este expediente separa precios, renta y salarios; no los convierte en una tasa de esfuerzo inventada.",
+        'Inicio <span>/</span> <a href="/estudios.html">Estudios</a> <span>/</span> Vivienda 2026',
+    ) + f'''
+<div class="study-actions">
+  <a class="btn primary" href="/data/v1/vivienda-2026-agregados.csv" download>Descargar datos (CSV)</a>
+  <a class="btn ghost" href="/datos.html">Ver datos y método</a>
+  <details><summary>Citar</summary><p>Castillo, M. (2026). «Vivienda en España 2026: precios, renta y desigualdad territorial». OEIP. https://oeip.pruebapublica.com/estudios/vivienda-2026.html · Fuentes: INE IPV 3T 2026, ECV 2025 y ETCL 2025.</p></details>
+  <span class="next">Siguiente: <a href="/estudios/epa-3t-2026.html">EPA 3T 2026</a></span>
+</div>
+<section class="page-section" aria-label="Resumen">
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Índice de Precios de Vivienda · tercer trimestre de 2026</strong><span>Publicado por el INE el 4 de diciembre de 2026. El IPV mide precios de adquisición; no es un índice de alquiler ni un precio medio en euros por metro cuadrado.</span></div></div>
+  <div class="kpi-grid">
+    <div class="kpi"><span class="kpi-label">IPV general anual</span><strong>{fmt(n["general_2026"])} %</strong><span class="kpi-note">3T 2026 · variación anual</span></div>
+    <div class="kpi"><span class="kpi-label">IPV trimestral</span><strong>{fmt(n["general_trim_2026"])} %</strong><span class="kpi-note">3T 2026 · variación trimestral</span></div>
+    <div class="kpi"><span class="kpi-label">Vivienda nueva</span><strong>{fmt(n["nueva_2026"])} %</strong><span class="kpi-note">variación anual · 3T 2026</span></div>
+    <div class="kpi"><span class="kpi-label">Segunda mano</span><strong>{fmt(n["usada_2026"])} %</strong><span class="kpi-note">variación anual · 3T 2026</span></div>
+  </div>
+  <p class="lede"><strong>La distancia que importa.</strong> En 2025, el IPV general subió un <strong>{fmt(n["general_2025"])} %</strong>, la renta neta media por hogar un <strong>{fmt(n["renta_growth"])} %</strong> y el coste salarial total por trabajador un <strong>{fmt(n["salario_growth"])} %</strong>. Son tres indicadores distintos, con poblaciones y definiciones distintas. La diferencia de <strong>{fmt(n["gap_renta"])} pp</strong> frente a la renta y de <strong>{fmt(n["gap_salario"])} pp</strong> frente al coste salarial mide presión de precios, no una tasa de esfuerzo.</p>
+</section>
+
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">01 · La evolución</p><h2>El precio no se mueve en una sola velocidad.</h2></div><p class="lede">La variación anual se moderó desde el 12,9 % de principios de 2026 hasta el 11,9 % del tercer trimestre, pero sigue muy por encima del último crecimiento comparable de la renta de los hogares (2025). La segunda mano crece más que la vivienda nueva.</p></div>
+  <div class="viz">{line_svg(m["quarterly"])}<div class="viz-caption">Variación anual del IPV por tipo de vivienda. Cada punto es un trimestre; el último es el 3T 2026.</div></div>
+  {source_line("INE IPV, tabla 79563", "Índice base 2025; variación anual", "cifras oficiales")}
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>Indicador</th><th class="num">3T 2026</th><th class="num">2025 (media anual)</th><th class="num">Lectura</th></tr></thead><tbody>
+    <tr><td>IPV general</td><td class="num">{fmt(n["general_2026"])} %</td><td class="num">{fmt(n["general_2025"])} %</td><td>La subida sigue siendo alta, aunque inferior al pico de 2025.</td></tr>
+    <tr><td>Vivienda nueva</td><td class="num">{fmt(n["nueva_2026"])} %</td><td class="num">{fmt(n["nueva_2025"])} %</td><td>Menor crecimiento que la segunda mano en el último año.</td></tr>
+    <tr><td>Segunda mano</td><td class="num">{fmt(n["usada_2026"])} %</td><td class="num">{fmt(n["usada_2025"])} %</td><td>El componente que más presiona el índice general.</td></tr>
+    <tr><td>IPV trimestral general</td><td class="num">{fmt(n["general_trim_2026"])} %</td><td class="num">—</td><td>La subida no es solo un efecto de doce meses: también avanza en el trimestre.</td></tr>
+  </tbody></table></div>
+  <div class="note-box"><strong>No es alquiler.</strong> El IPV mide precios de adquisición de vivienda. No es el precio del alquiler, no es el IPC de la vivienda y no es un precio medio en €/m². No se mezcla con el mercado de alquiler en esta página.</div>
+</section>
+
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">02 · El territorio</p><h2>El mapa no es plano.</h2></div><p class="lede">Ceuta (16,7 %), Asturias (15,8 %), Melilla (15,7 %), Castilla y León (14,9 %) y Murcia (14,5 %) encabezan la subida anual. País Vasco (9,2 %), Navarra (9,5 %) y Cataluña (10,0 %) están en el otro extremo. Son tasas oficiales; no un ranking de accesibilidad.</p></div>
+  <div class="viz">{bar_svg([(item["geo"], item["ipv_2026"]) for item in regions if item["ipv_2026"] is not None])}<div class="viz-caption">Variación anual del IPV general por comunidad autónoma y ciudad autónoma. 3T 2026.</div></div>
+  {source_line("INE IPV, tabla 79563", "Índice base 2025; variación anual", "cifras oficiales")}
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>Territorio</th><th class="num">IPV 3T 2026</th><th class="num">IPV 2025</th><th class="num">Renta hogar 2025</th><th class="num">Renta 2024→2025</th><th class="num">Diferencial 2025</th></tr></thead><tbody>{table_rows}</tbody></table></div>
+  <p class="source-line">Renta: ECV 2025, renta neta media por hogar (base 2013). El diferencial es <strong>crecimiento del IPV 2025 menos crecimiento de la renta 2024→2025</strong>, en puntos porcentuales. No es una tasa de esfuerzo ni un ratio precio/renta.</p>
+</section>
+
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">03 · Precios, salarios y renta</p><h2>Tres series, tres definiciones.</h2></div><p class="lede">La comparación válida es la del mismo año. En 2024–2025 el IPV general creció más que la renta de los hogares y que el coste salarial. Eso describe una presión; no demuestra una causa ni una capacidad de compra individual.</p></div>
+  <div class="analysis-grid">
+    <div class="panel"><h3>IPV general 2025</h3><p class="small"><strong>{fmt(n["general_2025"])} %</strong> de variación anual media. Fuente: INE, tabla 79540.</p></div>
+    <div class="panel"><h3>Renta neta media por hogar 2025</h3><p class="small"><strong>{fmt(n["renta_growth"])} %</strong> de crecimiento (2024→2025), hasta <strong>{fmt(n["renta_2025"], 0)} €</strong> por hogar. Fuente: ECV 2025.</p></div>
+    <div class="panel"><h3>Coste salarial total por trabajador</h3><p class="small"><strong>{fmt(n["salario_growth"])} %</strong> en el cuarto trimestre de 2025 frente al cuarto de 2024. Fuente: ETCL; es coste salarial, no salario neto.</p></div>
+    <div class="panel dark"><h3>Diferencial</h3><p class="small">Precio menos renta: <strong>{fmt(n["gap_renta"])} pp</strong>. Precio menos coste salarial: <strong>{fmt(n["gap_salario"])} pp</strong>. No se suman ni se convierten en un índice compuesto.</p></div>
+  </div>
+  <div class="note-box"><strong>Por qué no hay una tasa de esfuerzo.</strong> Para calcular precio/renta haría falta un nivel de precio de la vivienda (€/m² o precio medio) comparable con la renta; el IPV es un índice de variación. No se inventa ese nivel. La comparación se limita a crecimiento de precios, renta y coste salarial en el mismo año.</div>
+</section>
+
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">04 · Presión territorial</p><h2>Dónde la brecha de 2025 es mayor.</h2></div><p class="lede">El diferencial ordena territorios por la distancia entre el crecimiento del IPV y el de la renta de los hogares en 2025. Es una señal de presión, no una medida de dificultad de acceso: no incorpora el nivel de precios ni el esfuerzo real de cada hogar.</p></div>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>Territorio</th><th class="num">IPV 2025</th><th class="num">Renta 2024→2025</th><th class="num">Diferencial</th><th>Lectura</th></tr></thead><tbody>
+    {''.join(f'<tr><td>{esc(item["geo"])}</td><td class="num">{fmt(item["ipv_2025"])} %</td><td class="num">{fmt(item["renta_growth"])} %</td><td class="num">{fmt(item["gap"])} pp</td><td>{"Presión alta" if item["gap"] >= 9 else "Presión media" if item["gap"] >= 6 else "Presión comparativamente menor"}</td></tr>' for item in gaps)}
+  </tbody></table></div>
+  <p class="source-line">Top: {', '.join(f'{esc(x["geo"])} ({fmt(x["gap"])} pp)' for x in top_gap)}. Menor diferencial: {', '.join(f'{esc(x["geo"])} ({fmt(x["gap"])} pp)' for x in low_gap)}.</p>
+  <div class="note-box"><strong>Ceuta y Melilla.</strong> Tienen IPV general, pero no todas las desagregaciones de nueva/segunda mano. Sus rentas y tasas deben leerse con cautela por el tamaño de muestra. No se usan para concluir una tendencia estable.</div>
+</section>
+
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">05 · Límites</p><h2>Lo que este análisis no dice.</h2></div><p class="lede">La precisión también consiste en no mezclar indicadores que no comparten periodo, población o definición.</p></div>
+  <div class="two-col">
+    <div class="panel"><h3>Qué se puede afirmar</h3><ul class="small"><li>El IPV general subió un 11,9 % anual en el 3T 2026 y un 2,7 % trimestral.</li><li>La segunda mano creció más que la vivienda nueva.</li><li>Hay diferencias territoriales amplias: de 9,2 % a 16,7 % anual.</li><li>En 2025, el IPV creció más que la renta media por hogar y el coste salarial.</li></ul></div>
+    <div class="panel"><h3>Qué no se puede afirmar</h3><ul class="small"><li>Que el IPV sea el precio del alquiler o un €/m².</li><li>Que el diferencial de 2025 sea una tasa de esfuerzo.</li><li>Que los datos de 2026 de precios se puedan comparar con renta de 2025 como si fueran el mismo año.</li><li>Que exista una relación causal entre precios, renta y salarios.</li></ul></div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">Ficha técnica · fuentes</p><h2>Qué se usó y qué se conserva.</h2></div><p class="lede">Datos descargados de la API del INE y conservados fuera de la web pública. La página publica agregados, no microdatos.</p></div>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>Fichero</th><th class="num">Tamaño</th><th>SHA-256</th></tr></thead><tbody>{hash_rows}</tbody></table></div>
+  <p class="source-line">Fuentes: <a href="https://www.ine.es/dyngs/Prensa/IPV3T26.htm" target="_blank" rel="noopener">IPV 3T 2026</a> · <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=79563&amp;L=0" target="_blank" rel="noopener">tabla 79563</a> · <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=79540&amp;L=0" target="_blank" rel="noopener">tabla 79540</a> · <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=49146&amp;L=0" target="_blank" rel="noopener">ECV 2025</a> · <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=6038&amp;L=0" target="_blank" rel="noopener">ETCL</a>.</p>
+  <p class="source-line">El IPV, la ECV y la ETCL son operaciones distintas. Se comparan solo sus tasas anuales de 2025 cuando corresponde; no se usan para una estimación individual ni para una proyección.</p>
+</section>
+</main>'''
+    return layout(
+        "Vivienda en España 2026: precios, renta y desigualdad territorial",
+        "Análisis del IPV del 3T 2026: precios de vivienda nueva y usada, diferencias territoriales y comparación con la renta de los hogares y el coste salarial. Sin confundirlo con el alquiler.",
+        body,
+        "/estudios.html",
+        canonical="/estudios/vivienda-2026.html",
+        og_image="/assets/og/vivienda-2026.png",
+    )
+
+
+def write_csv(path: Path) -> None:
+    m = metrics()
+    n = m["national"]
+    rows = []
+    def add(pregunta: str, indicador: str, categoria: str, valor: float | None, unidad: str, base: str = "") -> None:
+        if valor is None:
+            return
+        rows.append({
+            "estudio": "Vivienda 2026", "pregunta": pregunta, "indicador": indicador,
+            "categoria": categoria, "valor": f"{valor:.2f}".replace(".", ","),
+            "unidad": unidad, "base": base, "ponderacion": "—", "procedencia": "INE",
+        })
+    add("IPV 3T 2026", "Variación anual", "General", n["general_2026"], "%", "Índice base 2025")
+    add("IPV 3T 2026", "Variación trimestral", "General", n["general_trim_2026"], "%", "Índice base 2025")
+    add("IPV 3T 2026", "Variación anual", "Vivienda nueva", n["nueva_2026"], "%", "Índice base 2025")
+    add("IPV 3T 2026", "Variación trimestral", "Vivienda nueva", n["nueva_trim_2026"], "%", "Índice base 2025")
+    add("IPV 3T 2026", "Variación anual", "Vivienda segunda mano", n["usada_2026"], "%", "Índice base 2025")
+    add("IPV 3T 2026", "Variación trimestral", "Vivienda segunda mano", n["usada_trim_2026"], "%", "Índice base 2025")
+    add("IPV 2025", "Variación anual media", "General", n["general_2025"], "%", "Media anual")
+    add("IPV 2025", "Variación anual media", "Vivienda nueva", n["nueva_2025"], "%", "Media anual")
+    add("IPV 2025", "Variación anual media", "Vivienda segunda mano", n["usada_2025"], "%", "Media anual")
+    add("ECV 2025", "Renta neta media por hogar", "Nacional", n["renta_2025"], "euros", "Base 2013")
+    add("ECV 2025", "Crecimiento de la renta", "Nacional", n["renta_growth"], "%", "2024→2025")
+    add("ECV 2025", "Diferencial IPV menos renta", "Nacional", n["gap_renta"], "pp", "2025")
+    add("ETCL 2025", "Coste salarial total por trabajador", "Nacional", n["salario_2025"], "euros/mes", "Q4 2025")
+    add("ETCL 2025", "Crecimiento del coste salarial", "Nacional", n["salario_growth"], "%", "Q4 2024→Q4 2025")
+    add("ETCL 2025", "Diferencial IPV menos coste salarial", "Nacional", n["gap_salario"], "pp", "2025")
+    for item in m["regions"]:
+        add("IPV 3T 2026", "Variación anual", item["geo"], item["ipv_2026"], "%", "Índice base 2025")
+        add("IPV 2025", "Variación anual media", item["geo"], item["ipv_2025"], "%", "Media anual")
+        add("ECV 2025", "Renta neta media por hogar", item["geo"], item["renta_2025"], "euros", "Base 2013")
+        add("ECV 2025", "Crecimiento de la renta", item["geo"], item["renta_growth"], "%", "2024→2025")
+        add("Diferencial 2025", "IPV menos renta", item["geo"], item["gap"], "pp", "2025")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    headers = ["estudio", "pregunta", "indicador", "categoria", "valor", "unidad", "base", "ponderacion", "procedencia"]
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=headers, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def source_line(question: str, base: str, weight: str) -> str:
+    return f'<p class="source-line"><b>Pregunta:</b> {esc(question)} · <b>Base:</b> {esc(base)} · <b>Ponderación:</b> {esc(weight)} · <b>Procedencia:</b> INE.</p>'

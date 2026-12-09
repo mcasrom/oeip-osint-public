@@ -1,0 +1,111 @@
+estudio,pregunta,indicador,categoria,valor,unidad,base,ponderacion,procedencia
+Vivienda 2026,IPV 3T 2026,Variación anual,General,"11,90",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación trimestral,General,"2,70",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Vivienda nueva,"10,40",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación trimestral,Vivienda nueva,"3,40",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Vivienda segunda mano,"12,10",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación trimestral,Vivienda segunda mano,"2,50",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,General,"12,70",%,Media anual,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Vivienda nueva,"11,30",%,Media anual,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Vivienda segunda mano,"12,90",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,Nacional,"38994,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,Nacional,"5,40",%,2024→2025,—,INE
+Vivienda 2026,ECV 2025,Diferencial IPV menos renta,Nacional,"7,30",pp,2025,—,INE
+Vivienda 2026,ETCL 2025,Coste salarial total por trabajador,Nacional,"2531,22",euros/mes,Q4 2025,—,INE
+Vivienda 2026,ETCL 2025,Crecimiento del coste salarial,Nacional,"3,64",%,Q4 2024→Q4 2025,—,INE
+Vivienda 2026,ETCL 2025,Diferencial IPV menos coste salarial,Nacional,"9,06",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Ceuta,"16,70",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Ceuta,"13,40",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,Ceuta,"42555,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,Ceuta,"-0,57",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,Ceuta,"13,97",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Asturias,"15,80",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Asturias,"13,50",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,Asturias,"36869,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,Asturias,"3,03",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,Asturias,"10,47",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Melilla,"15,70",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Melilla,"13,60",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,Melilla,"40711,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,Melilla,"2,15",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,Melilla,"11,45",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Castilla y León,"14,90",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Castilla y León,"14,00",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,Castilla y León,"35011,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,Castilla y León,"4,15",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,Castilla y León,"9,85",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Murcia,"14,50",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Murcia,"14,30",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,Murcia,"34155,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,Murcia,"4,25",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,Murcia,"10,05",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,La Rioja,"14,40",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,La Rioja,"13,90",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,La Rioja,"36828,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,La Rioja,"7,39",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,La Rioja,"6,51",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Aragón,"14,20",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Aragón,"14,00",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,Aragón,"39943,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,Aragón,"6,34",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,Aragón,"7,66",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Galicia,"13,20",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Galicia,"12,90",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,Galicia,"36925,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,Galicia,"5,83",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,Galicia,"7,07",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Comunitat Valenciana,"12,80",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Comunitat Valenciana,"12,90",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,Comunitat Valenciana,"34682,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,Comunitat Valenciana,"5,00",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,Comunitat Valenciana,"7,90",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Extremadura,"12,60",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Extremadura,"12,30",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,Extremadura,"30519,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,Extremadura,"4,01",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,Extremadura,"8,29",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Andalucía,"12,50",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Andalucía,"13,10",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,Andalucía,"33078,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,Andalucía,"6,65",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,Andalucía,"6,45",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Canarias,"11,90",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Canarias,"11,80",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,Canarias,"37023,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,Canarias,"6,33",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,Canarias,"5,47",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Madrid,"11,70",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Madrid,"13,40",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,Madrid,"47375,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,Madrid,"5,54",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,Madrid,"7,86",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Castilla-La Mancha,"11,50",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Castilla-La Mancha,"11,50",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,Castilla-La Mancha,"33499,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,Castilla-La Mancha,"8,06",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,Castilla-La Mancha,"3,44",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Cantabria,"11,10",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Cantabria,"11,80",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,Cantabria,"38022,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,Cantabria,"8,17",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,Cantabria,"3,63",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Illes Balears,"10,50",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Illes Balears,"12,00",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,Illes Balears,"44457,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,Illes Balears,"5,27",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,Illes Balears,"6,73",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Cataluña,"10,00",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Cataluña,"11,30",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,Cataluña,"43889,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,Cataluña,"4,60",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,Cataluña,"6,70",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,Navarra,"9,50",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,Navarra,"11,40",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,Navarra,"46136,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,Navarra,"6,00",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,Navarra,"5,40",pp,2025,—,INE
+Vivienda 2026,IPV 3T 2026,Variación anual,País Vasco,"9,20",%,Índice base 2025,—,INE
+Vivienda 2026,IPV 2025,Variación anual media,País Vasco,"12,20",%,Media anual,—,INE
+Vivienda 2026,ECV 2025,Renta neta media por hogar,País Vasco,"46537,00",euros,Base 2013,—,INE
+Vivienda 2026,ECV 2025,Crecimiento de la renta,País Vasco,"4,11",%,2024→2025,—,INE
+Vivienda 2026,Diferencial 2025,IPV menos renta,País Vasco,"8,09",pp,2025,—,INE

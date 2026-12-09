@@ -1,0 +1,16 @@
+{
+  "version": "v0.4.0",
+  "updated": "2026-12-08",
+  "columns": {
+    "estudio": "Identificador del estudio y año.",
+    "pregunta": "Pregunta o tabla de origen cuando existe.",
+    "indicador": "Concepto medido.",
+    "categoria": "Categoría, grupo o territorio.",
+    "valor": "Valor numérico en la unidad indicada.",
+    "unidad": "Unidad: %, puntos, días, miles o pp.",
+    "base": "Casos o población de referencia.",
+    "ponderacion": "Peso aplicado: PESO, PESOCCAA, diseño EPA o nota técnica.",
+    "procedencia": "Fuente y elaboración."
+  },
+  "note": "Los CSV publicados son agregados; no contienen respuestas individuales."
+}

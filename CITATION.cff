@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Si usas OEIP, cita la versión y la URL del análisis concreto."
+title: "OEIP · Observatorio de Encuestas, Indicadores y Estadísticas Públicas"
+abstract: "Micrositio independiente de análisis de encuestas, indicadores y estadísticas públicas. Publica fuentes, bases, límites y datos agregados; no calcula evaluaciones electorales sin resultados oficiales normalizados y candidaturas verificadas."
+type: software
+authors:
+  - family-names: Castillo
+    given-names: Miguel
+version: 0.4.0
+date-released: 2026-12-09
+license: AGPL-3.0-only
+repository-code: "https://github.com/mcasrom/oeip-osint-public"
+url: "https://oeip.pruebapublica.com"
+keywords:
+  - datos abiertos
+  - encuestas
+  - estadísticas públicas
+  - transparencia
+  - España

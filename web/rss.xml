@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>OEIP · análisis y datos</title>
+    <link>https://oeip.pruebapublica.com/</link>
+    <description>Análisis independientes de encuestas y estadísticas públicas, con método y límites declarados.</description>
+    <language>es-ES</language>
+    <lastBuildDate>Wed, 09 Dec 2026 08:36:37 +0000</lastBuildDate>
+    <atom:link href="https://oeip.pruebapublica.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Vivienda en España 2026: precios, renta y desigualdad territorial</title>
+      <link>https://oeip.pruebapublica.com/estudios/vivienda-2026.html</link>
+      <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/vivienda-2026.html</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0100</pubDate>
+      <description>IPV 3T 2026, vivienda nueva y usada, diferencias territoriales y comparación con renta y coste salarial. Sin confundirlo con el alquiler.</description>
+    </item>
+    <item>
+      <title>Uso de IA en España 2026: datos del INE y CIS</title>
+      <link>https://oeip.pruebapublica.com/estudios/tic-ia-2026.html</link>
+      <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/tic-ia-2026.html</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0100</pubDate>
+      <description>Uso declarado de IA generativa, habilidades digitales y expectativas sobre robots: dos encuestas distintas, sin cruce individual.</description>
+    </item>
+    <item>
+      <title>Paro en España 3T 2026: 10,18 % según la EPA</title>
+      <link>https://oeip.pruebapublica.com/estudios/epa-3t-2026.html</link>
+      <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/epa-3t-2026.html</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0100</pubDate>
+      <description>La ocupación crece y el paro también en el tercer trimestre de 2026. Qué dice la EPA y qué no permite concluir.</description>
+    </item>
+    <item>
+      <title>CIS 3574: la sanidad que funciona, pero no siempre llega a tiempo</title>
+      <link>https://oeip.pruebapublica.com/estudios/cis-3574.html</link>
+      <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/cis-3574.html</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0100</pubDate>
+      <description>Listas de espera, atención primaria y especializada, elección público/privada y tecnología sanitaria con microdatos del CIS.</description>
+    </item>
+    <item>
+      <title>CIS 3586: encuesta sobre tendencias sociales (VI)</title>
+      <link>https://oeip.pruebapublica.com/estudios/cis-3586.html</link>
+      <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/cis-3586.html</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0100</pubDate>
+      <description>Ficha documental del CIS 3586: contexto preelectoral verificado, sin estimación electoral ni evaluación.</description>
+    </item>
+  </channel>
+</rss>

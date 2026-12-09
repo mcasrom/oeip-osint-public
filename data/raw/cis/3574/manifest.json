@@ -1,0 +1,48 @@
+{
+  "study": "3574",
+  "title": "Barómetro Sanitario 2026, segunda oleada",
+  "provider": "CIS y Ministerio de Sanidad",
+  "consulted_at": "2026-12-07",
+  "files": {
+    "resultados.pdf": {
+      "url": "https://www.cis.es/documents/20117/14436279/es3574mar.pdf",
+      "bytes": 692943,
+      "sha256": "7e6c15494721189f2044f6c2da8d0a9d3cf6d9706430381936ed7fd05df81a10",
+      "content_type": "application/pdf"
+    },
+    "tabulaciones.xlsx": {
+      "url": "https://www.cis.es/documents/20117/14436279/3574-multi.xlsx",
+      "bytes": 1982846,
+      "sha256": "70e65f9a495262de5fd906de98c4f436fba6f25fe4438613b5a94bef8fe2cd77",
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    "ficha-tecnica.pdf": {
+      "url": "https://www.cis.es/documents/20117/14436279/FT3574.pdf",
+      "bytes": 38753,
+      "sha256": "6c5e4c6aa2cac0d7caba00135d1d2aa9a46c2a2c7196f5b5b310ba8ce6b5889d",
+      "content_type": "application/pdf"
+    },
+    "cuestionario.pdf": {
+      "url": "https://www.cis.es/documents/20117/14436279/cues3574.pdf",
+      "bytes": 256659,
+      "sha256": "4b05779de39cc29e24ad42a8f45fcabce4e53665421adeed4904d974215b0d6d",
+      "content_type": "application/pdf"
+    },
+    "nota-tecnica-ministerio.pdf": {
+      "url": "https://www.sanidad.gob.es/estadEstudios/estadisticas/BarometroSanitario/Barom_Sanit_2026/2Oleada/2026_2_OLA_NOTA_TECNICA.pdf",
+      "bytes": 591134,
+      "sha256": "ae8ca9c2f0067a79eb3b2f046cbed8798416867643903d81c6616224a530c4ca",
+      "content_type": "application/pdf"
+    },
+    "microdatos.zip": {
+      "url": "https://www.cis.es/documents/20117/14436279/MD3574.zip",
+      "bytes": 2330387,
+      "sha256": "e05f00d06ea0e71ec05b13a195681b088ce4cd6a8064f6bb4b00686c6a4f1697",
+      "content_type": "application/zip"
+    }
+  },
+  "extracted": {
+    "microdatos": "data/raw/cis/3574/microdatos/",
+    "note": "Extraído del ZIP oficial; no sustituye al original."
+  }
+}
