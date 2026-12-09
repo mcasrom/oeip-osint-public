@@ -106,6 +106,7 @@ def footer() -> str:
         <a href="/metodologia.html">Metodología</a>
         <a href="/datos.html">Datos y descargas</a>
         <a href="/fichas.html">Fichas técnicas</a>
+        <a href="/reproducibilidad.html">Cómo se obtuvo</a>
         <a href="/evaluaciones.html">Evaluaciones</a>
         <a href="/cambios.html">Cambios</a>
         <a href="/sobre.html">Sobre OEIP</a>
@@ -361,7 +362,7 @@ def estudios_page(rows: list[dict]) -> str:
     body = pagehero("01 · Estudios", "Expedientes documentales.", "Cada ficha conserva la fuente original, el campo, la muestra, los documentos y sus hashes. Un expediente verificado como contexto no es un estudio evaluable.", 'Inicio <span>/</span> Estudios') + f'''
 <section class="page-section">
   <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Estado de la colección</strong><span>5 expedientes documentales · 1 evaluación electoral · 1 evaluación metodológica.</span></div></div>
-  <p class="source-line" style="margin-bottom:12px"><a href="/fichas.html">Ver la ficha técnica comparada</a> · universo, muestra, campo, modo, error, ponderación y no respuesta.</p>
+  <p class="source-line" style="margin-bottom:12px"><a href="/fichas.html">Ver la ficha técnica comparada</a> · universo, muestra, campo, modo, error, ponderación y no respuesta. <a href="/reproducibilidad.html">Cómo se obtuvo cada cálculo</a>.</p>
   {doc}
   <div class="note-box"><strong>Lectura correcta:</strong> «Documental verified» significa que el documento y sus hashes están comprobados. No significa que el estudio sea una estimación electoral válida ni que pueda evaluarse.</div>
 </section>
@@ -529,6 +530,42 @@ def evaluacion_electoral_3411_page() -> str:
         ("CCa", "0,3", "0,5", "−0,2", "0–1", "1", "Sí"),
         ("CUP", "0,6", "0,4", "+0,2", "0–1", "0", "Sí"),
     ]
+    # Gráfico de puntos: estimación CIS frente a resultado oficial.
+    chart_rows = [
+        ("PP", 31.4, 33.1, "−1,7"), ("PSOE", 31.2, 31.7, "−0,5"),
+        ("Sumar", 16.4, 12.3, "+4,1"), ("VOX", 10.6, 12.4, "−1,8"),
+        ("ERC", 1.6, 1.9, "−0,3"), ("Junts", 1.1, 1.6, "−0,5"),
+        ("EH Bildu", 1.2, 1.4, "−0,2"), ("EAJ-PNV", 1.0, 1.1, "−0,1"),
+        ("BNG", 1.0, 0.6, "+0,4"), ("CCa", 0.3, 0.5, "−0,2"), ("CUP", 0.6, 0.4, "+0,2"),
+    ]
+    x0, x1, y0, step, maxv = 150, 690, 72, 28, 35
+    def xpos(v): return x0 + (v / maxv) * (x1 - x0)
+    chart = []
+    chart.append(f'<line x1="{x0}" y1="34" x2="{x1}" y2="34" stroke="#d9d1c2" stroke-width="1"/>')
+    for tick in (0, 10, 20, 30):
+        x = xpos(tick)
+        chart.append(f'<line x1="{x:.1f}" y1="34" x2="{x:.1f}" y2="{y0 + step * len(chart_rows) - 8}" stroke="#e9e3d7" stroke-width="1"/>')
+        chart.append(f'<text x="{x:.1f}" y="{y0 + step * len(chart_rows) + 12}" text-anchor="middle" font-size="10" fill="#69777a">{tick} %</text>')
+    for i, (name, cis, off, diff) in enumerate(chart_rows):
+        y = y0 + i * step
+        xc, xo = xpos(cis), xpos(off)
+        hot = name in ("Sumar", "VOX")
+        chart.append(f'<text x="18" y="{y+4}" font-size="11" font-weight="{"700" if hot else "500"}" fill="#1e292d">{esc(name)}</text>')
+        chart.append(f'<line x1="{xc:.1f}" y1="{y}" x2="{xo:.1f}" y2="{y}" stroke="#c9bfae" stroke-width="2"/>')
+        chart.append(f'<circle cx="{xc:.1f}" cy="{y}" r="4" fill="#d99532"><title>{esc(name)}: CIS {cis:.1f} %</title></circle>')
+        chart.append(f'<circle cx="{xo:.1f}" cy="{y}" r="4" fill="#123c46"><title>{esc(name)}: oficial {off:.1f} %</title></circle>')
+        chart.append(f'<text x="{x1+30}" y="{y+4}" text-anchor="end" font-size="10" font-weight="{"700" if hot else "500"}" fill="{"#8b3f31" if hot else "#69777a"}">{diff} pp</text>')
+    chart_svg = (
+        '<div class="viz"><svg viewBox="0 0 760 410" role="img" aria-labelledby="eval-chart-title eval-chart-desc">'
+        '<title id="eval-chart-title">Estimación del CIS y resultado oficial por partido, 23J 2023</title>'
+        '<desc id="eval-chart-desc">Gráfico de puntos. El punto ámbar es la estimación del CIS; el punto petróleo, el resultado oficial. La línea muestra la diferencia en puntos porcentuales. Sumar y VOX son los casos destacados.</desc>'
+        '<text x="18" y="18" font-size="10" fill="#69777a">CIS 3411 · estimación de voto</text>'
+        '<text x="742" y="18" text-anchor="end" font-size="10" fill="#69777a">Oficial 23J</text>'
+        '<circle cx="420" cy="14" r="4" fill="#d99532"/><text x="430" y="18" font-size="10" fill="#69777a">CIS</text>'
+        '<circle cx="472" cy="14" r="4" fill="#123c46"/><text x="482" y="18" font-size="10" fill="#69777a">Oficial</text>'
+        + ''.join(chart) + '</svg>'
+        '<div class="viz-caption">Cada fila compara la estimación del CIS con el resultado oficial. Sumar (+4,1 pp) y VOX (−1,8 pp) concentran el error principal. La tabla siguiente da las cifras y los escaños.</div></div>'
+    )
     body = pagehero(
         "Evaluación electoral · CIS 3411",
         "Acertó el ganador; falló el tamaño de Sumar y VOX.",
@@ -543,6 +580,7 @@ def evaluacion_electoral_3411_page() -> str:
     <div class="kpi"><span class="kpi-label">Rangos de escaños</span><strong>7/11</strong><span class="kpi-note">incluyen el resultado oficial</span></div>
     <div class="kpi"><span class="kpi-label">Ganador</span><strong>PP</strong><span class="kpi-note">acertado · 137 escaños</span></div>
   </div>
+  {chart_svg}
 </section>
 <section class="page-section">
   <div class="sectionhead"><div><p class="eyebrow">01 · Resultado</p><h2>El orden acertó; el bloque de Sumar y VOX, no.</h2></div><p class="lede">El CIS estimó PP 31,4 % y PSOE 31,2 %, con rangos de 122–140 y 115–135 escaños. El resultado oficial fue PP 137 y PSOE 121. El error grande está en Sumar (+4,1 pp) y VOX (−1,8 pp).</p></div>
@@ -854,7 +892,7 @@ def fichas_page() -> str:
       {''.join(f'<tr><td><a href="{href}">{esc(name)}</a></td><td>{esc(kind)}</td><td>{esc(universe)}</td><td>{esc(sample)}</td><td>{esc(field)}</td><td>{esc(mode)}</td><td>{esc(error)}</td><td>{esc(weight)}</td><td>{esc(nr)}</td><td>{esc(source)}</td></tr>' for name, href, kind, universe, sample, field, mode, error, weight, nr, source in rows)}
     </tbody>
   </table></div>
-  <p class="source-line">Los datos de esta tabla se han tomado de las fichas técnicas y notas de cada organismo. Los originales no se redistribuyen en la web; cada ficha enlaza la fuente oficial y conserva su hash en los metadatos internos.</p>
+  <p class="source-line">Los datos de esta tabla se han tomado de las fichas técnicas y notas de cada organismo. Los originales no se redistribuyen en la web; cada ficha enlaza la fuente oficial y conserva su hash en los metadatos internos. No se comparan tamaños muestrales de encuestas de personas, encuestas de hogares e índices como si midieran lo mismo.</p>
 </section>
 <section class="page-section">
   <div class="two-col">
@@ -864,6 +902,37 @@ def fichas_page() -> str:
 </section>
 </main>'''
     return layout("Fichas técnicas", "Ficha técnica comparada de los cinco análisis OEIP: universo, muestra, campo, modo, error, ponderación y límites.", body, "/fichas.html")
+
+
+def reproducibilidad_page() -> str:
+    items = [
+        ("Vivienda 2026", "vivienda", "INE · IPV 79563 / 79540, ECV 49146 y ETCL 6038", "Variación anual del índice; renta neta media por hogar; coste salarial total.", "Total nacional y CCAA cuando la tabla lo permite.", "No aplica: no es una encuesta de personas.", "Cifras oficiales del INE; no se recalcula el índice.", "No aplica.", "Variación anual: (índice actual / índice anterior − 1) × 100. Rentas y costes: variación anual publicada.", "1 decimal en porcentajes; 0 decimales en euros.", "scripts/build_vivienda.py", "/estudios/vivienda-2026.html"),
+        ("CIS 3586", "cis-3586", "CIS 3586 · PDF de avance y Excel de cruces", "P1 interés político; P12 robots y paro; P19 sustitución.", "Población de 18 años y más.", "8.044 entrevistas realizadas.", "PESO del CIS.", "N.S./N.C. incluidos cuando la tabla los ofrece en el denominador.", "Suma de categorías y porcentajes ponderados; no se usan microdatos individuales.", "1 decimal.", "scripts/build_web.py", "/estudios/cis-3586.html"),
+        ("CIS 3574", "cis-3574", "CIS 3574 · PDF de resultados, nota técnica y microdatos MD3574", "P1/P2 valoración; P5C acceso; P7A/P7B esperas; P7E especialista; P23 IA.", "18 años y más residentes en España.", "2.644 entrevistas; bases parciales declaradas en cada tabla.", "PESO del CIS; PESOCCAA para comunidades.", "N.S./N.C. incluidos en el denominador cuando la nota técnica lo indica.", "Porcentajes ponderados; medias sobre casos válidos; recálculo con microdatos.", "1 decimal; las diferencias con la nota se documentan.", "scripts/build_cis_3574.py", "/estudios/cis-3574.html"),
+        ("TIC 2026 + CIS 3586", "tic", "INE · TIC-H 2026 (TICH2026.xlsx) y CIS 3586", "Uso de IA generativa; habilidades digitales; expectativas sobre robots y empleo.", "TIC: 16–74 años; CIS: 18 años y más.", "TIC: 26.858 viviendas teóricas; CIS: 8.044 entrevistas.", "Ponderación INE y PESO del CIS, por separado.", "No se cruzan individuos: son encuestas distintas con universos distintos.", "Descripción agregada de cada fuente; no se estima una asociación individual.", "1 decimal.", "scripts/build_ine_studies.py", "/estudios/tic-ia-2026.html"),
+        ("EPA 3T 2026", "epa", "INE · EPA 3T 2026, nota de prensa y tablas provinciales", "Ocupados, parados, activos, tasa de paro, contratos, jornada y hogares.", "Población de 16 años y más en viviendas familiares.", "≈49.000 viviendas; ≈117.500 personas de muestra efectiva.", "Diseño EPA; cifras oficiales.", "No se dispone de microdato en esta ficha; se usan tablas oficiales.", "Tasas y variaciones oficiales; no se recalcula la EPA.", "2 decimales en tasas; 1 decimal en variaciones.", "scripts/build_ine_studies.py", "/estudios/epa-3t-2026.html"),
+    ]
+    rows = []
+    for name, anchor, source, variables, universe, sample, weight, missing, formula, rounding, code, page in items:
+        rows.append(
+            f'<article class="panel" id="{anchor}" style="margin-bottom:18px">'
+            f'<p class="eyebrow">{esc(name)}</p><h2>{esc(name)}</h2>'
+            f'<p class="small"><strong>Archivo y fuente.</strong> {esc(source)}</p>'
+            f'<p class="small"><strong>Variable o pregunta.</strong> {esc(variables)}</p>'
+            f'<p class="small"><strong>Universo y base.</strong> {esc(universe)} · {esc(sample)}</p>'
+            f'<p class="small"><strong>Ponderación.</strong> {esc(weight)}</p>'
+            f'<p class="small"><strong>N.S./N.C. y perdidos.</strong> {esc(missing)}</p>'
+            f'<p class="small"><strong>Procedimiento.</strong> {esc(formula)}</p>'
+            f'<p class="small"><strong>Redondeo.</strong> {esc(rounding)}</p>'
+            f'<p class="source-line">Código: <a href="https://github.com/mcasrom/oeip-osint-public/blob/main/{esc(code)}" target="_blank" rel="noopener">{esc(code)}</a> · <a href="{page}">Ver análisis</a></p></article>'
+        )
+    body = pagehero(
+        "Cómo se obtuvo",
+        "Trazabilidad para intentar repetir el cálculo.",
+        "No es una promesa de replicación perfecta: es la cadena mínima entre fuente, variable, base, ponderación, fórmula y redondeo. Los microdatos y originales de terceros no se redistribuyen.",
+        'Inicio <span>/</span> Cómo se obtuvo',
+    ) + '<section class="page-section"><div class="note-box"><strong>Límite.</strong> Esta página documenta el procedimiento, pero no sustituye una auditoría externa ni una réplica independiente. Cuando el análisis usa tablas oficiales y no microdatos, se dice expresamente.</div>' + ''.join(rows) + '</section></main>'
+    return layout("Cómo se obtuvo", "Trazabilidad metodológica de los cinco análisis OEIP: fuente, variable, base, ponderación, procedimiento y redondeo.", body, "/reproducibilidad.html")
 
 
 def investigaciones_page() -> str:
@@ -1124,12 +1193,13 @@ def main() -> int:
     (WEB / "suscribirse.html").write_text(suscribirse_page(), encoding="utf-8")
     (WEB / "investigaciones.html").write_text(investigaciones_page(), encoding="utf-8")
     (WEB / "fichas.html").write_text(fichas_page(), encoding="utf-8")
+    (WEB / "reproducibilidad.html").write_text(reproducibilidad_page(), encoding="utf-8")
     (WEB / "evaluaciones").mkdir(exist_ok=True)
     (WEB / "evaluaciones" / "metodologica-cis-3574.html").write_text(evaluacion_metodologica_page(), encoding="utf-8")
     (WEB / "evaluaciones" / "electoral-cis-3411-2023.html").write_text(evaluacion_electoral_3411_page(), encoding="utf-8")
     (WEB / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     (WEB / "rss.xml").write_text(rss_page(), encoding="utf-8")
-    print(f"web OEIP v{VERSION}: {len(rows)} filas · 14 páginas + 5 expedientes")
+    print(f"web OEIP v{VERSION}: {len(rows)} filas · 15 páginas + 5 expedientes")
     return 0
 
 

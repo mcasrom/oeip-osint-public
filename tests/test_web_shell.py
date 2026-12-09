@@ -16,6 +16,7 @@ PAGES = [
     "estudios/vivienda-2026.html",
     "investigaciones.html",
     "fichas.html",
+    "reproducibilidad.html",
     "evaluaciones.html",
     "evaluaciones/metodologica-cis-3574.html",
     "evaluaciones/electoral-cis-3411-2023.html",
@@ -136,6 +137,11 @@ class WebShellTest(unittest.TestCase):
             text = (WEB / page).read_text(encoding="utf-8")
             self.assertIn('rel="manifest" href="/manifest.webmanifest"', text, page)
 
+    def test_pages_share_current_version(self) -> None:
+        for page in PAGES:
+            text = (WEB / page).read_text(encoding="utf-8")
+            self.assertIn("v0.4.0", text, page)
+
     def test_header_has_build_timestamp(self) -> None:
         for page in PAGES:
             text = (WEB / page).read_text(encoding="utf-8")
@@ -164,6 +170,12 @@ class WebShellTest(unittest.TestCase):
             self.assertIn(needle, text)
         self.assertNotIn("La dirección editorial y el análisis son de Miguel Castillo", text)
         self.assertNotIn("no se sustituye por una nota de prensa", text)
+
+    def test_reproducibility_page_is_explicit(self) -> None:
+        text = (WEB / "reproducibilidad.html").read_text(encoding="utf-8")
+        for needle in ("Cómo se obtuvo", "Archivo y fuente", "Variable o pregunta", "Ponderación", "N.S./N.C. y perdidos", "Procedimiento", "Redondeo", "scripts/build_vivienda.py", "scripts/build_cis_3574.py"):
+            self.assertIn(needle, text)
+        self.assertIn("no sustituye una auditoría externa", text)
 
     def test_technical_sheets_are_homogeneous(self) -> None:
         text = (WEB / "fichas.html").read_text(encoding="utf-8")
@@ -254,6 +266,8 @@ class WebShellTest(unittest.TestCase):
         text = (WEB / "evaluaciones/electoral-cis-3411-2023.html").read_text(encoding="utf-8")
         for needle in ("Evaluación electoral", "CIS 3411", "PP", "PSOE", "Sumar", "VOX", "+4,1", "−1,8", "137", "121", "33", "31", "No hay indicio de manipulación", "evaluación de todas las casas"):
             self.assertIn(needle, text)
+        self.assertIn("<svg", text)
+        self.assertIn("eval-chart-title", text)
 
     def test_methodological_evaluation_is_not_electoral(self) -> None:
         text = (WEB / "evaluaciones/metodologica-cis-3574.html").read_text(encoding="utf-8")

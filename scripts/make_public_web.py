@@ -19,7 +19,7 @@ for path in OUT.rglob("*.html"):
     text = text.replace("Privado · no indexable", "Público · indexable")
     text = text.replace("No indexable · investigación en curso", "Investigación abierta")
     path.write_text(text, encoding="utf-8")
-paths = ["", "estudios.html", "estudios/cis-3586.html", "estudios/cis-3574.html", "estudios/tic-ia-2026.html", "estudios/epa-3t-2026.html", "estudios/vivienda-2026.html", "investigaciones.html", "fichas.html", "evaluaciones.html", "evaluaciones/metodologica-cis-3574.html", "evaluaciones/electoral-cis-3411-2023.html", "metodologia.html", "datos.html", "cambios.html", "sobre.html", "glosario.html", "privacidad.html", "suscribirse.html"]
+paths = ["", "estudios.html", "estudios/cis-3586.html", "estudios/cis-3574.html", "estudios/tic-ia-2026.html", "estudios/epa-3t-2026.html", "estudios/vivienda-2026.html", "investigaciones.html", "fichas.html", "reproducibilidad.html", "evaluaciones.html", "evaluaciones/metodologica-cis-3574.html", "evaluaciones/electoral-cis-3411-2023.html", "metodologia.html", "datos.html", "cambios.html", "sobre.html", "glosario.html", "privacidad.html", "suscribirse.html"]
 urls = "\n".join(f"  <url><loc>https://oeip.pruebapublica.com/{p}</loc></url>" for p in paths)
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+'\n</urlset>\n', encoding="utf-8")
 (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://oeip.pruebapublica.com/sitemap.xml\n", encoding="utf-8")
