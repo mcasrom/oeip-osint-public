@@ -16,6 +16,9 @@ Código y páginas generadas del Observatorio de Encuestas, Indicadores y Estad�
 - `tests/`: tests de contrato de la web.
 - `docs/`: metodología y notas editoriales.
 - `data/raw/*/manifest.json`: URL, tamaño, SHA-256 y fecha de consulta de los originales.
+- `data/raw/*/README.md`: condiciones de uso y alcance del archivo privado.
+
+El índice de estudios no es una nota global del CIS ni una evaluación agregada: cada cifra conserva fuente, base y límite. Los originales no se redistribuyen; se enlazan y se verifican por hash.
 - `data/*.csv` y `data/processed/`: inventario y datos derivados.
 
 ## Qué no incluye

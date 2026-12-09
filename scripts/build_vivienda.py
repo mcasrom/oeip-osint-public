@@ -218,14 +218,14 @@ def page(layout, pagehero) -> str:
     )
     body = pagehero(
         "Análisis · INE · IPV 3T 2026, ECV 2025 y ETCL",
-        "Vivienda en España 2026: precios, renta y desigualdad territorial",
+        "Vivienda en España 2026: precios, renta y presión territorial",
         "El IPV sube un 11,9 % anual y un 2,7 % en el trimestre. La pregunta no es cuánto sube, sino qué distancia se abre entre el precio de la vivienda y la capacidad económica de los hogares. Este expediente separa precios, renta y salarios; no los convierte en una tasa de esfuerzo inventada.",
         'Inicio <span>/</span> <a href="/estudios.html">Estudios</a> <span>/</span> Vivienda 2026',
     ) + f'''
 <div class="study-actions">
   <a class="btn primary" href="/data/v1/vivienda-2026-agregados.csv" download>Descargar datos (CSV)</a>
   <a class="btn ghost" href="/datos.html">Ver datos y método</a>
-  <details><summary>Citar</summary><p>Castillo, M. (2026). «Vivienda en España 2026: precios, renta y desigualdad territorial». OEIP. https://oeip.pruebapublica.com/estudios/vivienda-2026.html · Fuentes: INE IPV 3T 2026, ECV 2025 y ETCL 2025.</p></details>
+  <details><summary>Citar</summary><p>Castillo, M. (2026). «Vivienda en España 2026: precios, renta y presión territorial». OEIP. https://oeip.pruebapublica.com/estudios/vivienda-2026.html · Fuentes: INE IPV 3T 2026, ECV 2025 y ETCL 2025.</p></details>
   <span class="next">Siguiente: <a href="/estudios/epa-3t-2026.html">EPA 3T 2026</a></span>
 </div>
 <section class="page-section" aria-label="Resumen">
@@ -253,10 +253,11 @@ def page(layout, pagehero) -> str:
 </section>
 
 <section class="page-section">
-  <div class="sectionhead"><div><p class="eyebrow">02 · El territorio</p><h2>El mapa no es plano.</h2></div><p class="lede">Ceuta (16,7 %), Asturias (15,8 %), Melilla (15,7 %), Castilla y León (14,9 %) y Murcia (14,5 %) encabezan la subida anual. País Vasco (9,2 %), Navarra (9,5 %) y Cataluña (10,0 %) están en el otro extremo. Son tasas oficiales; no un ranking de accesibilidad.</p></div>
+  <div class="sectionhead"><div><p class="eyebrow">02 · El territorio</p><h2>El territorio no es plano.</h2></div><p class="lede">Ceuta (16,7 %), Asturias (15,8 %), Melilla (15,7 %), Castilla y León (14,9 %) y Murcia (14,5 %) encabezan la subida anual. País Vasco (9,2 %), Navarra (9,5 %) y Cataluña (10,0 %) están en el otro extremo. Son tasas oficiales; no un ranking de accesibilidad.</p></div>
   <div class="viz">{bar_svg([(item["geo"], item["ipv_2026"]) for item in regions if item["ipv_2026"] is not None])}<div class="viz-caption">Variación anual del IPV general por comunidad autónoma y ciudad autónoma. 3T 2026.</div></div>
   {source_line("INE IPV, tabla 79563", "Índice base 2025; variación anual", "cifras oficiales")}
   <div class="table-wrap"><table class="data-table"><thead><tr><th>Territorio</th><th class="num">IPV 3T 2026</th><th class="num">IPV 2025</th><th class="num">Renta hogar 2025</th><th class="num">Renta 2024→2025</th><th class="num">Diferencial 2025</th></tr></thead><tbody>{table_rows}</tbody></table></div>
+  <div class="viz" style="padding:6px"><img src="/assets/figures/vivienda-ccaa-map.svg" alt="Mapa coroplético de la variación anual del IPV por comunidad autónoma en el 3T 2026" loading="lazy" style="display:block;width:100%;height:auto"><div class="viz-caption">Mapa coroplético del IPV anual del 3T 2026. Color más oscuro = mayor subida. Canarias, Ceuta y Melilla se muestran ampliadas. Geometría simplificada de las CCAA; solo para localizar los datos.</div></div>
   <p class="source-line">Renta: ECV 2025, renta neta media por hogar (base 2013). El diferencial es <strong>crecimiento del IPV 2025 menos crecimiento de la renta 2024→2025</strong>, en puntos porcentuales. No es una tasa de esfuerzo ni un ratio precio/renta.</p>
 </section>
 
@@ -276,7 +277,7 @@ def page(layout, pagehero) -> str:
   <div class="table-wrap"><table class="data-table"><thead><tr><th>Territorio</th><th class="num">IPV 2025</th><th class="num">Renta 2024→2025</th><th class="num">Diferencial</th><th>Lectura</th></tr></thead><tbody>
     {''.join(f'<tr><td>{esc(item["geo"])}</td><td class="num">{fmt(item["ipv_2025"])} %</td><td class="num">{fmt(item["renta_growth"])} %</td><td class="num">{fmt(item["gap"])} pp</td><td>{"Presión alta" if item["gap"] >= 9 else "Presión media" if item["gap"] >= 6 else "Presión comparativamente menor"}</td></tr>' for item in gaps)}
   </tbody></table></div>
-  <p class="source-line">Top: {', '.join(f'{esc(x["geo"])} ({fmt(x["gap"])} pp)' for x in top_gap)}. Menor diferencial: {', '.join(f'{esc(x["geo"])} ({fmt(x["gap"])} pp)' for x in low_gap)}.</p>
+  <p class="source-line"><strong>Umbral de lectura:</strong> presión alta ≥ 9 pp; media 6–8,9 pp; comparativamente menor &lt; 6 pp. Son cortes descriptivos fijados para esta tabla, no una clasificación oficial. Top: {', '.join(f'{esc(x["geo"])} ({fmt(x["gap"])} pp)' for x in top_gap)}. Menor diferencial: {', '.join(f'{esc(x["geo"])} ({fmt(x["gap"])} pp)' for x in low_gap)}.</p>
   <div class="note-box"><strong>Ceuta y Melilla.</strong> Tienen IPV general, pero no todas las desagregaciones de nueva/segunda mano. Sus rentas y tasas deben leerse con cautela por el tamaño de muestra. No se usan para concluir una tendencia estable.</div>
 </section>
 
@@ -296,7 +297,7 @@ def page(layout, pagehero) -> str:
 </section>
 </main>'''
     return layout(
-        "Vivienda en España 2026: precios, renta y desigualdad territorial",
+        "Vivienda en España 2026: precios, renta y presión territorial",
         "Análisis del IPV del 3T 2026: precios de vivienda nueva y usada, diferencias territoriales y comparación con la renta de los hogares y el coste salarial. Sin confundirlo con el alquiler.",
         body,
         "/estudios.html",

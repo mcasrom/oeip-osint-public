@@ -1,0 +1,28 @@
+{
+  "study": "3584",
+  "title": "Preelectoral elecciones generales 2026",
+  "organism": "CIS",
+  "field": "2026-10-07/2026-10-30",
+  "universe": "Población española, ambos sexos, 18 años y más con derecho a voto",
+  "sample": 45074,
+  "designed": 45000,
+  "mode": "CATI",
+  "error": "±0,5 % (95,5 %, p=q, MAS)",
+  "consulted_at": "2026-12-09",
+  "state": "verified",
+  "evaluation": "pending",
+  "documents": [
+    {
+      "file": "estimacion-voto.pdf",
+      "url": "https://www.cis.es/documents/d/guest/3584_estimacion-pdf",
+      "bytes": 243076,
+      "sha256": "dc2dafb048422bdeecbeb2009b7c411e67a50f99b5338d368bb1fcbd6fff62d2"
+    },
+    {
+      "file": "avance-resultados.pdf",
+      "url": "https://www.cis.es/documents/d/guest/es3584mar_A-pdf",
+      "bytes": 7024167,
+      "sha256": "a13284cec6878184dd8d296f0a24810b024e5ea616ac61acbd476d7ec9909984"
+    }
+  ]
+}

@@ -23,6 +23,7 @@ PAGES = [
     "evaluaciones/electoral-cis-3411-2023.html",
     "metodologia.html",
     "datos.html",
+    "tarjetas.html",
     "cambios.html",
     "sobre.html",
     "glosario.html",
@@ -36,10 +37,11 @@ class WebShellTest(unittest.TestCase):
         for page in PAGES:
             self.assertTrue((WEB / page).is_file(), page)
 
-    def test_all_pages_are_private_and_inline(self) -> None:
+    def test_all_pages_are_public_and_inline(self) -> None:
         for page in PAGES:
             text = (WEB / page).read_text(encoding="utf-8")
-            self.assertIn("noindex,nofollow,noarchive", text, page)
+            self.assertIn("index,follow", text, page)
+            self.assertNotIn("noindex,nofollow,noarchive", text, page)
             self.assertNotIn("Fase 0", text, page)
             self.assertNotIn("Privado", text, page)
             self.assertIn("<style>", text, page)
@@ -54,8 +56,9 @@ class WebShellTest(unittest.TestCase):
         text = (WEB / "index.html").read_text(encoding="utf-8")
         self.assertIn("5</b> análisis publicados", text)
         self.assertIn("No hay evaluación electoral del 29N", text)
-        self.assertIn("1</b> evaluación electoral", text)
+        self.assertIn("1</b> evaluación 2023", text)
         self.assertIn("1</b> metodológica", text)
+        self.assertIn("0</b> del 29N", text)
 
     def test_dossier_is_context_not_evaluation(self) -> None:
         text = (WEB / "estudios/cis-3586.html").read_text(encoding="utf-8")
@@ -236,7 +239,7 @@ class WebShellTest(unittest.TestCase):
 
     def test_changes_show_current_version_date(self) -> None:
         text = (WEB / "cambios.html").read_text(encoding="utf-8")
-        self.assertIn("Versión actual: v0.4.0 · 2026-12-08", text)
+        self.assertIn("Versión actual: v0.4.0 · publicada 2026-12-08", text)
         self.assertIn("Base P5C = 2.020", text)
 
     def test_vivienda_analysis_is_separate_from_rent(self) -> None:
@@ -245,6 +248,8 @@ class WebShellTest(unittest.TestCase):
             self.assertIn(needle, text)
         self.assertIn("No es una tasa de esfuerzo", text)
         self.assertIn("Variación anual del IPV", text)
+        self.assertIn("Mapa coroplético", text)
+        self.assertIn("/assets/figures/vivienda-ccaa-map.svg", text)
 
     def test_vivienda_csv_has_price_income_and_territory(self) -> None:
         import csv
@@ -319,6 +324,36 @@ class WebShellTest(unittest.TestCase):
             item = json.loads((WEB / "data/v1" / f"{name}.json").read_text(encoding="utf-8"))
             self.assertEqual(item["version"], "v0.4.0")
         self.assertTrue((WEB / "data/releases/0.4.0/estudios.json").is_file())
+
+    def test_home_counter_is_unambiguous(self) -> None:
+        text = (WEB / "index.html").read_text(encoding="utf-8")
+        self.assertIn("1</b> evaluación 2023", text)
+        self.assertIn("0</b> del 29N", text)
+        self.assertIn("CIS 3411", text)
+        self.assertIn("29N pendiente", text)
+
+    def test_cis_3574_reconciles_bases_and_labels(self) -> None:
+        text = (WEB / "estudios/cis-3574.html").read_text(encoding="utf-8")
+        for needle in ("29,3 %", "484 y 512", "482 y 567", "139,58", "conocimiento declarado", "P5A no mide confianza"):
+            self.assertIn(needle, text)
+        self.assertNotIn("supera los 140", text)
+        self.assertNotIn("mayoría relativa", text)
+
+    def test_vivienda_pressure_labels(self) -> None:
+        text = (WEB / "estudios/vivienda-2026.html").read_text(encoding="utf-8")
+        self.assertIn("presión territorial", text)
+        self.assertIn("El territorio no es plano", text)
+        self.assertIn("presión alta ≥ 9 pp", text)
+        self.assertNotIn("desigualdad territorial", text)
+        self.assertNotIn("El mapa no es plano", text)
+
+    def test_rss_is_visible_and_citation_has_version_doi(self) -> None:
+        home = (WEB / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="/rss.xml"', home)
+        data = (WEB / "datos.html").read_text(encoding="utf-8")
+        self.assertIn('id="citar"', data)
+        self.assertIn("10.5281/zenodo.25003072", data)
+        self.assertIn("sha256sum", data)
 
     def test_social_preview_and_canonical(self) -> None:
         for page in PAGES:

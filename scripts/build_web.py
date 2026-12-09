@@ -19,8 +19,8 @@ WEB = ROOT / "web"
 DATA = ROOT / "data"
 CSS = (WEB / "assets" / "css" / "oeip.css").read_text(encoding="utf-8")
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip() if (ROOT / "VERSION").exists() else "0.2.0"
-UPDATED = "2026-12-08"
 BUILD_DT = datetime.now(timezone.utc)
+UPDATED = BUILD_DT.strftime("%Y-%m-%d")
 BUILD_ISO = BUILD_DT.strftime("%Y-%m-%dT%H:%M:%SZ")
 BUILD_STAMP = BUILD_DT.strftime("%Y-%m-%d · %H:%M UTC")
 BUILD_SHORT = BUILD_DT.strftime("%d/%m · %H:%M UTC")
@@ -114,6 +114,9 @@ def footer() -> str:
         <a href="/suscribirse.html">Aviso de nuevos estudios</a>
         <a href="/privacidad.html">Privacidad y aviso legal</a>
         <a href="/glosario.html">Glosario</a>
+        <a href="/rss.xml">RSS</a>
+        <a href="/datos.html#citar">Cómo citar</a>
+        <a href="/tarjetas.html">Tarjetas para compartir</a>
         <!--email_off--><a href="mailto:info@pruebapublica.com?subject=Contacto%20OEIP">Contacto</a><!--/email_off-->
         <a href="/estudios.html">Análisis publicados</a>
       </nav>
@@ -236,17 +239,18 @@ def index_page() -> str:
         <p class="kicker">Investigación independiente · análisis público</p>
         <h1>Vivienda, encuestas e indicadores públicos, <em>leídos con método.</em></h1>
         <p>Analizo vivienda, encuestas, indicadores y estadísticas públicas sin convertirlos en pronósticos. Separo lo que una fuente declara, lo que un organismo estima y lo que finalmente ocurre. Primero el expediente documental; después, si procede, la evaluación.</p>
-        <div class="meta"><span><b>5</b> análisis publicados</span><span><b>2</b> en preparación</span><span><b>1</b> evaluación electoral</span><span><b>1</b> metodológica</span></div>
+        <div class="meta"><span><b>5</b> análisis publicados</span><span><b>2</b> en preparación</span><span><b>1</b> evaluación 2023</span><span><b>1</b> metodológica</span><span><b>0</b> del 29N</span></div>
         <div class="hero-actions"><a class="btn primary" href="/estudios/vivienda-2026.html">Abrir vivienda 2026</a><a class="btn ghost" href="/estudios/cis-3574.html">Ver análisis 3574</a><a class="btn ghost" href="/casos/29n.html">Caso 29N</a><a class="btn ghost" href="/glosario.html">Glosario</a></div>
       </div>
       <aside class="signal" aria-label="Datos publicados">
         <div class="row"><span class="label"><a href="/estudios/epa-3t-2026.html">EPA · tasa de paro</a></span><span class="value">10,18 %</span></div>
         <div class="row"><span class="label"><a href="/estudios/tic-ia-2026.html">TIC · uso de IA</a></span><span class="value">54,8 %</span></div>
         <div class="row"><span class="label"><a href="/estudios/cis-3586.html">CIS 3586 · interés político</a></span><span class="value">63,3 %</span></div>
-        <div class="row"><span class="label"><a href="/evaluaciones/electoral-cis-3411-2023.html">Evaluación electoral</a></span><span class="value">1</span></div>
+        <div class="row"><span class="label"><a href="/evaluaciones/electoral-cis-3411-2023.html">Evaluación 2023 · CIS 3411</a></span><span class="value">1</span></div>
         <div class="row"><span class="label"><a href="/evaluaciones/metodologica-cis-3574.html">Evaluación metodológica</a></span><span class="value">1</span></div>
         <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="note"><a href="/evaluaciones.html">1 electoral · 1 metodológica</a> · <a href="/estudios.html">5 análisis</a>.</p>
+        <p class="note"><a href="/evaluaciones.html">1 electoral de 2023 · 1 metodológica</a> · <a href="/estudios.html">5 análisis</a> · <strong>29N: 0</strong>.</p>
+        <p class="note"><strong>Fuente y corte:</strong> EPA 3T 2026 (INE, 27-oct); TIC-H 2026 (INE, uso declarado de IA, 11-nov); CIS 3586 (interés político, campo 30-oct–11-nov). No son indicadores comparables entre sí.</p>
       </aside>
     </div>
   </div>
@@ -287,7 +291,7 @@ def index_page() -> str:
         <span class="doc-meta">INE · 27-oct-2026</span>
         <span class="doc-type">Ver paro por CCAA →</span>
       </a>
-      <p class="source-line" style="margin-top:14px">No hay evaluación electoral del 29N: faltan escrutinio oficial y candidaturas. Los cinco análisis ya están publicados; el CIS 3586 es contexto, no estimación.</p>
+      <p class="source-line" style="margin-top:14px">No hay evaluación electoral del 29N: faltan escrutinio oficial y candidaturas. La evaluación electoral publicada es la de 2023 (CIS 3411); no es una evaluación del 29N. Los cinco análisis ya están publicados; el CIS 3586 es contexto, no estimación.</p>
     </div>
   </section>
   <section class="page-section">
@@ -295,7 +299,7 @@ def index_page() -> str:
       <div class="sectionhead"><div><p class="eyebrow">02 · Qué se puede consultar</p><h2>Tres capas separadas.</h2></div><p class="lede">No se mezcla intención declarada, estimación del organismo y resultado oficial.</p></div>
       <div class="link-grid">
         <a class="link-card" href="/estudios.html"><span class="lc-kicker">Estudios</span><strong>Expedientes documentales</strong><span>Fichas de fuente, campo, muestra y trazabilidad. No son evaluaciones.</span></a>
-        <a class="link-card" href="/evaluaciones.html"><span class="lc-kicker">Evaluaciones</span><strong>Bloqueadas</strong><span>Sin estudio electoral verificado y resultado normalizado no hay cálculo.</span></a>
+        <a class="link-card" href="/evaluaciones.html"><span class="lc-kicker">Evaluaciones</span><strong>1 de 2023 · 29N pendiente</strong><span>La evaluación electoral de 2023 y la metodológica están publicadas; falta la del 29N.</span></a>
         <a class="link-card" href="/metodologia.html"><span class="lc-kicker">Método</span><strong>Estados y límites</strong><span>verified, provisional y rejected; sin nota global del organismo.</span></a>
       </div>
     </div>
@@ -628,7 +632,7 @@ def evaluacion_metodologica_page() -> str:
         'Inicio <span>/</span> <a href="/evaluaciones.html">Evaluaciones</a> <span>/</span> CIS 3574',
     ) + f'''
 <section class="page-section">
-  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>1 evaluación metodológica · 0 evaluaciones electorales</strong><span>El contador sube a 1 porque hay una comprobación reproducible. No se presenta como evaluación electoral.</span></div></div>
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>1 evaluación metodológica · 1 electoral de 2023 · 0 del 29N</strong><span>La metodológica comprueba reproducibilidad; la electoral de 2023 compara el CIS 3411 con el escrutinio. No se mezclan, y el 29N sigue pendiente.</span></div></div>
   <div class="kpi-grid">
     <div class="kpi"><span class="kpi-label">Diferencias documentadas</span><strong>9</strong><span class="kpi-note">PDF/nota frente a microdato</span></div>
     <div class="kpi"><span class="kpi-label">Cambios de sentido</span><strong>0</strong><span class="kpi-note">Ninguna conclusión se invierte</span></div>
@@ -775,6 +779,13 @@ def datos_page() -> str:
   <p class="source-line">Fuente: CIS 3574, Barómetro Sanitario 2026 (2.ª oleada), y nota técnica del Ministerio de Sanidad. Elaboración: OEIP. Licencia de los análisis y visualizaciones propias: CC BY 4.0; datos de terceros según su fuente.</p>
   <p class="source-line">Los JSON de <code>/data/v1/</code> son estáticos y versionados; no hay API de datos ni de evaluación. El formulario de aviso usa un endpoint propio y no sirve datos electorales.</p>
 </section>
+<section class="page-section" id="citar">
+  <div class="sectionhead"><div><p class="eyebrow">Cómo citar</p><h2>Versión, DOI y alcance.</h2></div><p class="lede">Cita la versión y la página concreta. El DOI de concepto apunta a la última versión; el DOI de versión fija esta release.</p></div>
+  <div class="note-box"><strong>OEIP v0.4.0 (2026).</strong> Castillo, M. <em>Observatorio de Encuestas, Indicadores y Estadísticas Públicas</em>. https://oeip.pruebapublica.com · DOI de concepto: <a href="https://doi.org/10.5281/zenodo.25003070" target="_blank" rel="noopener">10.5281/zenodo.25003070</a> · DOI de versión 0.4.0: <a href="https://doi.org/10.5281/zenodo.25003072" target="_blank" rel="noopener">10.5281/zenodo.25003072</a>. Para un análisis concreto, cita su URL y la fuente original.</div>
+</section>
+<section class="page-section">
+  <div class="note-box"><strong>Verificar un hash.</strong> Descarga el documento desde la fuente oficial enlazada en la ficha, ejecuta <code>sha256sum archivo.pdf</code> y compara el resultado con el SHA-256 publicado. Los originales no se alojan en OEIP: si la fuente cambia, el hash no coincidirá. La comprobación es reproducible, pero no sustituye una auditoría externa.</div>
+</section>
 <section class="page-section">
   <div class="note-box"><strong>Regla:</strong> los documentos originales se conservan fuera del directorio público. La web solo sirve resultados agregados y recursos de visualización; los microdatos no se redistribuyen.</div>
 </section>
@@ -803,14 +814,45 @@ def datos_page() -> str:
     return layout("Datos y descargas", "Datos agregados de OEIP: vivienda, CIS 3574 y bases; sin microdatos ni documentos originales servidos.", body, "/datos.html")
 
 
+def tarjetas_page() -> str:
+    cards = [
+        ("oeip.png", "OEIP · cinco análisis", "Portada del observatorio: análisis de vivienda, encuestas, TIC y EPA.", "/estudios.html", "Elaboración OEIP · CC BY 4.0"),
+        ("vivienda-2026.png", "Vivienda 2026", "IPV 11,9 % anual; segunda mano 12,1 %. Precios, renta y presión territorial.", "/estudios/vivienda-2026.html", "INE IPV 3T 2026 · ECV 2025 · ETCL"),
+        ("cis-3574.png", "CIS 3574 · sanidad", "Valoración, listas de espera, acceso y IA con 2.644 entrevistas.", "/estudios/cis-3574.html", "CIS 3574 · campo 21–24 jul 2026"),
+        ("cis-3586.png", "CIS 3586 · contexto", "Confianza, empleo y tecnología en una muestra de 8.044 personas.", "/estudios/cis-3586.html", "CIS 3586 · campo 30 oct–11 nov 2026"),
+        ("tic-2026.png", "TIC 2026 · IA", "El 54,8 % usa IA generativa; el CIS mide expectativas sobre robots y empleo.", "/estudios/tic-ia-2026.html", "INE TIC-H 2026 · CIS 3586"),
+        ("epa-3t-2026.png", "EPA 3T 2026", "Más empleo y más paro: la ocupación crece, pero la entrada al mercado también.", "/estudios/epa-3t-2026.html", "INE EPA 3T 2026 · 27 oct 2026"),
+    ]
+    cards_html = "".join(
+        f'<article class="panel" style="margin:0"><img src="/assets/og/{esc(img)}" alt="{esc(title)} · tarjeta OEIP" width="1200" height="630" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);display:block"><h3 style="margin:14px 0 6px">{esc(title)}</h3><p class="small">{esc(desc)}</p><p class="source-line">{esc(source)}</p><p><a class="btn ghost" href="/assets/og/{esc(img)}" download>Descargar PNG</a> <a class="btn ghost" href="{page}">Ver análisis</a></p></article>'
+        for img, title, desc, page, source in cards
+    )
+    body = pagehero(
+        "Tarjetas para compartir",
+        "Seis piezas de 1200 × 630, listas para redes y prensa.",
+        "Cada tarjeta lleva título, dato principal y fuente. No son un gráfico interactivo ni un informe: son una puerta de entrada al análisis completo, donde están la base, el método y los límites.",
+        'Inicio <span>/</span> Tarjetas para compartir',
+    ) + f'''
+<section class="page-section">
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Uso libre con atribución</strong><span>Análisis y visualizaciones propias: CC BY 4.0. Datos de terceros: se cita la fuente de cada tarjeta. No separar la cifra de su fuente y su periodo.</span></div></div>
+  <div class="link-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">{cards_html}</div>
+  <div class="note-box" style="margin-top:20px"><strong>Cómo citar una tarjeta.</strong> Castillo, M. (2026). «[título]». OEIP. https://oeip.pruebapublica.com · Licencia CC BY 4.0. Si se recorta o se añade texto, dilo; no se debe presentar una tarjeta como si fuera el análisis completo.</div>
+</section>
+</main>'''
+    return layout("Tarjetas para compartir", "Tarjetas PNG 1200×630 de los análisis OEIP, con fuente y licencia CC BY 4.0.", body, "/tarjetas.html")
+
+
 def cambios_page() -> str:
     body = pagehero("06 · Registro de cambios", "Lo que cambia y por qué.", "Historial editorial y registro de correcciones. Cada cambio relevante lleva fecha, página, valor anterior, valor nuevo y motivo.", 'Inicio <span>/</span> Cambios') + f'''
-<div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Versión actual: v{VERSION} · 2026-12-08</strong><span>Los cambios de esta versión están fechados el 8 de diciembre de 2026; las correcciones anteriores conservan su fecha original.</span></div></div>
+<div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Versión actual: v{VERSION} · publicada 2026-12-08</strong><span>Página generada el {BUILD_STAMP}. Los cambios de la versión 0.4.0 están fechados el 8 de diciembre de 2026; las correcciones anteriores conservan su fecha original.</span></div></div>
 <section class="page-section" id="correcciones">
   <div class="sectionhead"><div><p class="eyebrow">Registro de correcciones</p><h2>Lo que se corrigió y por qué.</h2></div><p class="lede">Una entrada por corrección. Cuando se mantiene una cifra distinta de la fuente, se declara la base y la ponderación usadas.</p></div>
   <div class="table-wrap"><table class="data-table">
     <thead><tr><th>Fecha</th><th>Página</th><th>Antes</th><th>Ahora</th><th>Motivo</th></tr></thead>
     <tbody>
+      <tr><td>2026-12-09</td><td><a href="/estudios/cis-3574.html">CIS 3574</a></td><td>28,7 % sin ponderar; “supera los 140 días”; bases 482/567 en la tabla</td><td>29,3 % ponderado; 139,58 días; 484/512 de la nota técnica y 482/567 del recálculo, declarados</td><td>El 28,7 % era el recuento sin ponderar. Se separan base oficial y microdato para que la cifra sea reproducible.</td></tr>
+      <tr><td>2026-12-09</td><td><a href="/estudios/vivienda-2026.html">Vivienda 2026</a></td><td>“desigualdad territorial”; “El mapa no es plano”; “Presión alta/media” sin cortes</td><td>“presión territorial”; “El territorio no es plano”; alta ≥ 9 pp, media 6–8,9 pp, menor &lt; 6 pp</td><td>El análisis mide presión de precios, no acceso, y el gráfico no es un mapa. Se declaran los umbrales descriptivos.</td></tr>
+      <tr><td>2026-12-09</td><td><a href="/">Portada</a></td><td>“Evaluación electoral 1” junto a “Bloqueadas”</td><td>“Evaluación 2023 · CIS 3411”; “1 de 2023 · 29N pendiente”</td><td>La evaluación publicada es de 2023; el 29N sigue en 0. Se evita la lectura de que ya hay evaluación del 29N.</td></tr>
       <tr><td>2026-12-07</td><td><a href="/estudios/cis-3574.html">CIS 3574</a></td><td>79,3 % de valoración positiva del especialista</td><td>78,5 %</td><td>Se publica la nota técnica de Sanidad (base 1.138). El recálculo del microdato da 79,3 % sobre 1.180; la diferencia es de base y tratamiento de categorías. Queda documentada en la ficha.</td></tr>
       <tr><td>2026-12-07</td><td><a href="/estudios/cis-3574.html">CIS 3574</a></td><td>82,0 % de valoración positiva de primaria</td><td>82,1 %</td><td>La nota técnica publica 82,1 %; el microdato coincide al redondear.</td></tr>
       <tr><td>2026-12-07</td><td><a href="/estudios/cis-3574.html">CIS 3574</a></td><td>21,5 % atendido el mismo día o el siguiente</td><td>21,0 %</td><td>Se usa la nota técnica. El recálculo del microdato da 21,5 % por diferencia de base; queda anotado.</td></tr>
@@ -833,8 +875,12 @@ def cambios_page() -> str:
 </section>
 <section class="page-section">
   <div class="changelog">
+    <div class="change"><time>2026-12-09</time><div><b>Contador de evaluaciones aclarado</b><p>La portada distingue la evaluación electoral de 2023 (CIS 3411), la evaluación metodológica y el 29N. El 29N sigue en 0; no hay una evaluación electoral del 29N.</p></div></div>
+    <div class="change"><time>2026-12-09</time><div><b>CIS 3574 · bases y ponderación</b><p>Se publica el total ponderado de la barrera de acceso (29,3 %, no el 28,7 % sin ponderar). Se declaran las bases de espera 484/512 de la nota técnica frente a 482/567 del microdato, y se sustituye “supera los 140 días” por 139,58 días. También se corrigen “mayoría relativa”, “familiaridad” y la lectura de P5A como confianza.</p></div></div>
+    <div class="change"><time>2026-12-09</time><div><b>Vivienda · presión, no desigualdad de acceso</b><p>El título y la sección territorial pasan a “presión territorial” y “El territorio no es plano”. Se fijan los cortes de lectura: alta ≥ 9 pp; media 6–8,9 pp; comparativamente menor &lt; 6 pp.</p></div></div>
+    <div class="change"><time>2026-12-09</time><div><b>RSS, cita y verificación de hashes</b><p>RSS visible en el pie; bloque “Cómo citar” con DOI de concepto y de versión; instrucciones para comprobar un SHA-256 con el documento oficial. La evaluación del 29N publica su criterio de salida, sin fecha comprometida.</p></div></div>
     <div class="change"><time>2026-12-09</time><div><b>Primera evaluación electoral · CIS 3411 / 23J</b><p>Comparación entre la estimación de voto del CIS y el resultado oficial de 2023. PP y PSOE dentro de rango; Sumar +4,1 pp; VOX −1,8 pp. Es una evaluación electoral real, no una estimación propia.</p></div></div>
-    <div class="change"><time>2026-12-09</time><div><b>Evaluación metodológica CIS 3574</b><p>Nueva evaluación de consistencia entre la tabla publicada y el recálculo con microdatos. Nueve diferencias documentadas, ninguna invierte la lectura. Es una evaluación metodológica, no electoral: el contador electoral sigue en 0.</p></div></div>
+    <div class="change"><time>2026-12-09</time><div><b>Evaluación metodológica CIS 3574</b><p>Nueva evaluación de consistencia entre la tabla publicada y el recálculo con microdatos. Nueve diferencias documentadas, ninguna invierte la lectura. Es una evaluación metodológica, no electoral: el contador del 29N sigue en 0, mientras que la evaluación electoral de 2023 ya está publicada.</p></div></div>
     <div class="change"><time>2026-12-08</time><div><b>v0.4.0 · Vivienda 2026</b><p>Nuevo análisis con el IPV del 3T 2026, vivienda nueva y usada, diferencias territoriales y comparación con la renta de los hogares y el coste salarial. No se mezcla con el alquiler ni se inventa una tasa de esfuerzo. Se añade aviso legal y política de privacidad.</p></div></div>
     <div class="change"><time>2026-12-08</time><div><b>Ajustes de interpretación</b><p>Se sustituyen lecturas que excedían los datos: seguro privado como posible estrategia sin motivación medida; experiencia declarada frente a capacidad objetiva; identidad aritmética de EPA sin trayectorias individuales; y uso de IA frente a brechas de habilidades, no confianza.</p></div></div>
     <div class="change"><time>2026-12-08</time><div><b>Datos v1 · JSON estático</b><p>Índice de estudios y datasets agregados en <code>/data/v1/</code>, con manifiesto de hashes. Sin API ni microdatos.</p></div></div>
@@ -1004,7 +1050,7 @@ def caso_29n_page() -> str:
   </div>
 </section>
 <section class="page-section">
-  <div class="note-box"><strong>Siguiente paso.</strong> Cuando estén los datos oficiales, se normalizan candidaturas y resultados, se cruzan con la estimación de 3584 y se calcula el error por partido. Hasta entonces, este caso es documentación provisional, no una evaluación.</div>
+  <div class="note-box"><strong>Criterio de salida.</strong> La evaluación se publicará cuando se cumplan cuatro condiciones: (1) escrutinio oficial definitivo; (2) candidaturas normalizadas; (3) encuestas pre-29N inventariadas y verificadas; (4) cálculo reproducible y tests superados. No hay fecha estimada. Cuando estén los datos, se cruzan con la estimación de 3584 y se calcula el error por partido. Hasta entonces, este caso es documentación provisional, no una evaluación.</div>
   <p class="source-line">Datos procesados: <a href="/data/v1/cis-3584-preelectoral-2026.csv" download>CSV 3584</a> · <a href="/data/v1/cis-3587-voto-directo-2026.csv" download>CSV 3587</a>. Originales no redistribuidos.</p>
 </section>
 </main>'''
@@ -1038,7 +1084,7 @@ def reproducibilidad_page() -> str:
         "Trazabilidad para intentar repetir el cálculo.",
         "No es una promesa de replicación perfecta: es la cadena mínima entre fuente, variable, base, ponderación, fórmula y redondeo. Los microdatos y originales de terceros no se redistribuyen.",
         'Inicio <span>/</span> Cómo se obtuvo',
-    ) + '<section class="page-section"><div class="note-box"><strong>Límite.</strong> Esta página documenta el procedimiento, pero no sustituye una auditoría externa ni una réplica independiente. Cuando el análisis usa tablas oficiales y no microdatos, se dice expresamente.</div>' + ''.join(rows) + '</section></main>'
+    ) + '<section class="page-section"><div class="note-box"><strong>Límite.</strong> Esta página documenta el procedimiento, pero no sustituye una auditoría externa ni una réplica independiente. Cuando el análisis usa tablas oficiales y no microdatos, se dice expresamente.</div><div class="note-box" style="margin-top:14px"><strong>Cómo verificar un hash.</strong> Descarga el documento de la fuente oficial enlazada en la ficha y ejecuta <code>sha256sum archivo.pdf</code>. Compara el resultado con el SHA-256 publicado. Los originales no se alojan en OEIP; si la fuente cambia, el hash no coincidirá.</div>' + ''.join(rows) + '</section></main>'
     return layout("Cómo se obtuvo", "Trazabilidad metodológica de los cinco análisis OEIP: fuente, variable, base, ponderación, procedimiento y redondeo.", body, "/reproducibilidad.html")
 
 
@@ -1129,7 +1175,7 @@ def privacidad_page() -> str:
     <div class="panel"><h3>Contenido y licencias</h3><p class="small">El código de OEIP se publica bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a>. Los análisis, textos y visualizaciones propias se publican bajo <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, con atribución a Miguel Castillo / OEIP. Los datos de terceros (INE, CIS, Sanidad y otros) se rigen por su licencia y se citan en cada expediente.</p></div>
     <div class="panel"><h3>Responsabilidad</h3><p class="small">La información se publica con método y límites declarados, pero no constituye asesoramiento profesional ni una estimación electoral. No se garantiza la ausencia de errores; las correcciones se registran en <a href="/cambios.html">Cambios</a>. Los enlaces externos pertenecen a sus titulares.</p></div>
   </div>
-  <p class="source-line">Legislación aplicable: española. Para cualquier controversia sobre el sitio, serán competentes los juzgados y tribunales que correspondan conforme a derecho. Última actualización: 2026-12-08 · v{VERSION}.</p>
+  <p class="source-line">Legislación aplicable: española. Para cualquier controversia sobre el sitio, serán competentes los juzgados y tribunales que correspondan conforme a derecho. Política publicada con la versión 0.4.0 (2026-12-08); página generada el {BUILD_STAMP} · v{VERSION}.</p>
 </section>
 </main>'''
     return layout("Privacidad y aviso legal", "Privacidad y aviso legal de OEIP: sin cookies de seguimiento; aviso opcional de nuevos estudios con doble confirmación; derechos y licencias.", body, "/privacidad.html")
@@ -1210,7 +1256,7 @@ def glosario_page() -> str:
 def rss_page() -> str:
     items = [
         (
-            "Vivienda en España 2026: precios, renta y desigualdad territorial",
+            "Vivienda en España 2026: precios, renta y presión territorial",
             "https://oeip.pruebapublica.com/estudios/vivienda-2026.html",
             "IPV 3T 2026, vivienda nueva y usada, diferencias territoriales y comparación con renta y coste salarial. Sin confundirlo con el alquiler.",
             "Tue, 08 Dec 2026 12:00:00 +0100",
@@ -1293,6 +1339,7 @@ def main() -> int:
     (WEB / "evaluaciones.html").write_text(evaluaciones_page(), encoding="utf-8")
     (WEB / "metodologia.html").write_text(metodologia_page(), encoding="utf-8")
     (WEB / "datos.html").write_text(datos_page(), encoding="utf-8")
+    (WEB / "tarjetas.html").write_text(tarjetas_page(), encoding="utf-8")
     (WEB / "cambios.html").write_text(cambios_page(), encoding="utf-8")
     (WEB / "sobre.html").write_text(sobre_page(), encoding="utf-8")
     (WEB / "glosario.html").write_text(glosario_page(), encoding="utf-8")

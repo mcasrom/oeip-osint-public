@@ -20,3 +20,7 @@ keywords:
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25003070
+    description: "DOI de concepto: apunta a la última versión"
+  - type: doi
+    value: 10.5281/zenodo.25003072
+    description: "DOI de la versión 0.4.0"

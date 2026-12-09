@@ -294,6 +294,7 @@ def build_ficha() -> str:
       <tr><td>Mismo día o siguiente (P5C)</td><td class="num">21,0 %</td><td class="num">21,5 %</td><td>Se publica la nota técnica; la base difiere.</td></tr>
       <tr><td>Sin cita antes / cita no conveniente (P5C)</td><td class="num">72,0 % / 4,7 %</td><td class="num">73,7 % / 4,8 %</td><td>Se publica la nota técnica; la base difiere.</td></tr>
       <tr><td>Espera media hasta especialista (P7A_0)</td><td class="num">139,58 días · 19,9 % &gt;6 m</td><td class="num">141,25 días · 20,7 %</td><td>Se publica la nota técnica; la base y los casos válidos difieren.</td></tr>
+      <tr><td>Base de espera (P7A_0 / P7B_0)</td><td class="num">484 / 512 nota técnica</td><td class="num">482 / 567 microdatos</td><td>Se publica la base de la nota técnica; el recálculo se declara como alternativa.</td></tr>
       <tr><td>“Totalmente incómodo” con IA (P23_1–4)</td><td class="num">44,9 / 30,4 / 27,1 / 38,2 %</td><td class="num">45,2 / 31,2 / 27,6 / 39,0 %</td><td>Se publica sobre 2.644 con N.S./N.C.; el recálculo usa solo respuestas válidas.</td></tr>
     </tbody>
   </table></div>
@@ -424,7 +425,7 @@ def build_body(layout, pagehero) -> str:
   {source_line("P1", "2.644 entrevistas; categorías 1–4; N.S./N.C. incluidos en el denominador", "PESO (conjunto)")}
   <div class="analysis-grid" style="margin-top:22px">
     <div class="panel"><h3>Lo que sí puede afirmarse</h3><p class="small">El <strong>{fmt(p1["positiva"])} %</strong> valora positivamente, pero solo el <strong>{fmt(p1["bastante_bien"])} %</strong> dice que funciona bastante bien. El <strong>{fmt(p1["negativa"])} %</strong> se sitúa en las dos categorías negativas. La valoración media es <strong>{fmt(m["p2_mean"], 2)}/10</strong>.</p>{source_line("P2", f"{m['p2_n']} casos válidos en escala 1–10", "PESO (conjunto)")}</div>
-    <div class="panel"><h3>Lo que no puede afirmarse</h3><p class="small">Que “la mayoría está satisfecha”. La mayoría relativa aprueba con exigencias de cambio; el apoyo sin reservas es minoritario. Tampoco puede convertirse esta distribución en una serie temporal: es una sola oleada.</p></div>
+    <div class="panel"><h3>Lo que no puede afirmarse</h3><p class="small">Que “la mayoría está satisfecha”. El <strong>52,7 %</strong> valora positivamente, pero solo el <strong>13,0 %</strong> considera que funciona bastante bien; el apoyo sin reservas es minoritario. Tampoco puede convertirse esta distribución en una serie temporal: es una sola oleada.</p></div>
   </div>
 </section>
 
@@ -442,7 +443,7 @@ def build_body(layout, pagehero) -> str:
   <div class="analysis-grid" style="margin-top:20px">
     <div class="panel"><h3>Espera declarada</h3><p class="small">El <strong>{fmt(p5c["mas_de_un_dia_sin_cita"])} %</strong> de quienes pidieron cita no la obtuvo para antes; un <strong>{fmt(p5c["mas_de_un_dia_cita_incomoda"])} %</strong> adicional tuvo una cita que no le venía bien. La espera media fue de <strong>{fmt(m["p5c_mean"], 2)} días</strong>; el <strong>{fmt(p5c["mismo_o_siguiente"])} %</strong> fue atendido el mismo día o el siguiente.</p>{source_line("P5C / P5C_01", "P5C se pregunta a quienes tuvieron una consulta con medicina de familia en la sanidad pública en los últimos 12 meses; base oficial 2.020. Para la media de días: 1.417 casos válidos en la nota técnica y 1.462 en el recálculo; esos 1.417/1.462 no son la base de los porcentajes. Mismo/siguiente: 21,5 % en el recálculo", "PESO (conjunto)")}
       <p class="section-note">Se usa la nota técnica: 21,0 % mismo/siguiente, 72,0 % sin cita antes y 4,7 % con cita no conveniente. El recálculo del microdato da 21,5 %, 73,7 % y 4,8 %; las diferencias son de base y tratamiento de casos.</p></div>
-    <div class="panel"><h3>Especialista</h3><p class="small">La espera media desde primaria hasta el especialista fue de <strong>{fmt(m["p7a_mean"], 2)} días</strong>; el <strong>{fmt(m["p7a_over_6m"])} %</strong> esperó más de seis meses. En el seguimiento del mismo especialista, la media fue de <strong>{fmt(m["p7b_mean"], 2)} días</strong> y el <strong>{fmt(m["p7b_over_6m"])} %</strong> superó seis meses.</p>{source_line("P7A_0 / P7B_0", f"{m['p7a_n']} y {m['p7b_n']} casos con días válidos", "PESO (conjunto)")}</div>
+    <div class="panel"><h3>Especialista</h3><p class="small">La espera media desde primaria hasta el especialista fue de <strong>{fmt(m["p7a_mean"], 2)} días</strong>; el <strong>{fmt(m["p7a_over_6m"])} %</strong> esperó más de seis meses. En el seguimiento del mismo especialista, la media fue de <strong>{fmt(m["p7b_mean"], 2)} días</strong> y el <strong>{fmt(m["p7b_over_6m"])} %</strong> superó seis meses.</p>{source_line("P7A_0 / P7B_0", "484 y 512 casos con días válidos en la nota técnica; 482 y 567 en el recálculo con microdatos", "PESO (conjunto)")}</div>
   </div>
   <p class="pull">La lista de espera no aparece solo como un número: aparece como una experiencia que cambia el circuito asistencial.</p>
 </section>
@@ -453,7 +454,7 @@ def build_body(layout, pagehero) -> str:
     <div class="panel"><h3>Uso y valoración</h3><p class="small">El <strong>82,2 %</strong> acudió a un médico de familia en los últimos doce meses. Entre quienes acudieron, el <strong>{fmt(p5f["positiva"])} %</strong> valora la atención como muy buena o buena.</p>{source_line("P5 / P5F", f"P5: 2.644; P5F: {p5f['n']} casos válidos; nota técnica: 2.020 usuarios de la pública", "PESO (conjunto)")}</div>
     <div class="panel"><h3>Barrera de acceso</h3><p class="small">El <strong>{fmt(p5a["no_consulto"])} %</strong> necesitó consultar y no lo consiguió. Entre quienes necesitaron consultar, el <strong>{fmt(p5a["no_consulto_entre_quienes_necesitaron"])} %</strong> no lo logró. El motivo principal fue no obtener cita: <strong>{fmt(p5a["motivo_sin_cita"])} %</strong> de quienes no pudieron. El <strong>{fmt(p5a["urgencias"])} %</strong> de esos casos acudió a urgencias.</p>{source_line("P5A / P5A_01 / P5A_02", "P5A: 2.644; P5A_01 y P5A_02: 617 personas que no pudieron consultar", "PESO (conjunto)")}</div>
   </div>
-  <p class="pull">No es un problema de confianza en el médico: es un problema de conseguir que el médico esté disponible.</p>
+  <p class="pull">P5A no mide confianza en el médico: mide haber necesitado una consulta y no haber podido conseguirla. El problema es de acceso, no de confianza.</p>
 </section>
 
 <section class="page-section" id="especializada">
@@ -461,7 +462,7 @@ def build_body(layout, pagehero) -> str:
   <div class="analysis-grid">
     <div class="panel"><h3>Acceso y valoración</h3><p class="small">El <strong>{fmt(p7["consulta"])} %</strong> acudió al especialista. De ellos, <strong>{fmt(p7["solo_publica"])} %</strong> fue solo a la pública, <strong>{fmt(p7["solo_privada"])} %</strong> solo a la privada y <strong>{fmt(p7["ambas"])} %</strong> a ambas. La atención recibida se valora como buena o muy buena por el <strong>{fmt(p7["positiva"])} %</strong>.</p>{source_line("P7 / P7_01 / P7E", f"P7: 2.644; P7E: {p7['base_oficial']} casos en la nota técnica; recálculo microdatos: {fmt(p7['positiva_micro'])} % sobre {len([r for r in ROWS if r.get('P7E') in {'1','2','3','4','5'}])}", "PESO (conjunto)")}
       <p class="section-note"><strong>Contraste:</strong> Sanidad publica 78,5 % (base 1.138). El recálculo con los P7E válidos del microdato (1.180) da 79,3 %; la diferencia es de base/tratamiento de categorías. En el titular se usa la cifra oficial.</p></div>
-    <div class="panel"><h3>La espera no es un detalle</h3><p class="small">El <strong>{fmt(m["p7a_over_6m"])} %</strong> esperó más de seis meses desde primaria; en el seguimiento, el <strong>{fmt(m["p7b_over_6m"])} %</strong> esperó más de seis meses. La media supera los <strong>{fmt(m["p7a_mean"], 0)} días</strong> en la primera cita y los <strong>{fmt(m["p7b_mean"], 0)} días</strong> en el seguimiento.</p>{source_line("P7A_0 / P7B_0", f"{m['p7a_n']} y {m['p7b_n']} casos con días válidos", "PESO (conjunto)")}</div>
+    <div class="panel"><h3>La espera no es un detalle</h3><p class="small">El <strong>{fmt(m["p7a_over_6m"])} %</strong> esperó más de seis meses desde primaria; en el seguimiento, el <strong>{fmt(m["p7b_over_6m"])} %</strong> esperó más de seis meses. La media es de <strong>{fmt(m["p7a_mean"], 2)} días</strong> en la primera cita y <strong>{fmt(m["p7b_mean"], 2)} días</strong> en el seguimiento.</p>{source_line("P7A_0 / P7B_0", "484 y 512 casos con días válidos en la nota técnica; 482 y 567 en el recálculo con microdatos", "PESO (conjunto)")}</div>
   </div>
 </section>
 
@@ -476,7 +477,7 @@ def build_body(layout, pagehero) -> str:
 </section>
 
 <section class="page-section" id="ia">
-  <div class="sectionhead"><div><p class="eyebrow">06 · IA sanitaria</p><h2>Apoyo diagnóstico, no sustitución de la relación clínica.</h2></div><p class="lede">La familiaridad con la IA es mayoritaria, pero la comodidad es baja. La tecnología se tolera mejor cuando interpreta una prueba que cuando ocupa el lugar de la conversación con el médico.</p></div>
+  <div class="sectionhead"><div><p class="eyebrow">06 · IA sanitaria</p><h2>Apoyo diagnóstico, no sustitución de la relación clínica.</h2></div><p class="lede">El conocimiento declarado de la IA es mayoritario, pero la comodidad es baja; “haber oído hablar” no equivale a familiaridad de uso. La tecnología se tolera mejor cuando interpreta una prueba que cuando ocupa el lugar de la conversación con el médico.</p></div>
   <div class="viz">{ai_chart}<div class="viz-caption">Comodidad media (1 = totalmente incómodo; 10 = totalmente cómodo) con cuatro usos de IA en salud.</div></div>
   {source_line("P23_1–P23_4", "2.644 entrevistas; N válido entre 2.571 y 2.626; escala 1–10", "PESO (conjunto)")}
   <p class="section-note"><strong>Criterio:</strong> los porcentajes de “totalmente incómodo” usan el total de 2.644, con N.S./N.C. en el denominador; las medias usan solo respuestas válidas (2.571–2.626).</p>
@@ -501,7 +502,7 @@ def build_body(layout, pagehero) -> str:
   <div class="table-wrap"><table class="data-table">
     <thead><tr><th>Grupo</th><th class="num">n</th><th class="num">No pudo consultar</th><th class="num">IC 95 % aprox.</th></tr></thead>
     <tbody>
-      <tr><td><strong>Total</strong></td><td class="num">2.153</td><td class="num">28,7 %</td><td class="num">26,9–30,5</td></tr>
+      <tr><td><strong>Total</strong></td><td class="num">2.153</td><td class="num">29,3 %</td><td class="num">27,4–31,2</td></tr>
       <tr><td>Edad 18–34</td><td class="num">392</td><td class="num">31,0 %</td><td class="num">26,4–35,6</td></tr>
       <tr><td>Edad 35–49</td><td class="num">538</td><td class="num">36,1 %</td><td class="num">32,0–40,2</td></tr>
       <tr><td>Edad 50–64</td><td class="num">722</td><td class="num">31,1 %</td><td class="num">27,7–34,5</td></tr>
@@ -530,6 +531,7 @@ def build_body(layout, pagehero) -> str:
     <div class="panel"><h3>Pregunta pendiente</h3><p class="small">¿La barrera de 35–49 años se mantiene al controlar situación laboral, hijos a cargo, territorio y uso previo de urgencias? Responderlo exige un modelo y bases por subgrupo, no otra tabla descriptiva sin control.</p></div>
   </div>
   <p class="source-line"><b>Pregunta:</b> P5A · <b>Base:</b> 2.153 personas que necesitaron consultar (excluye “no ha necesitado”, mutualidad, N.S./N.C.) · <b>Ponderación:</b> PESO · <b>Procedencia:</b> CIS 3574, microdatos MD3574.</p>
+  <p class="section-note"><strong>Bases:</strong> el total ponderado es 29,3 %; el 28,7 % anterior era el recuento sin ponderar. La tabla usa PESO. Los bloques de estudios, ingresos y clase social no suman 2.153 porque tienen no respuesta; no se imputa.</p>
 </section>
 
 <section class="page-section" id="modelo">
@@ -572,7 +574,7 @@ def build_body(layout, pagehero) -> str:
       <tr><td>Valoración general</td><td>P1 / P2</td><td>2.644 / 2.633 válidos</td><td>PESO</td><td>CIS 3574; PDF y microdatos</td></tr>
       <tr><td>Listas de espera</td><td>P14</td><td>2.644</td><td>PESO</td><td>CIS 3574; PDF y microdatos</td></tr>
       <tr><td>Acceso a primaria</td><td>P5 / P5A / P5C</td><td>2.644 / 617 / 2.020</td><td>PESO</td><td>CIS 3574; PDF y microdatos</td></tr>
-      <tr><td>Especializada</td><td>P7 / P7A_0 / P7B_0</td><td>2.644 / 482 / 567</td><td>PESO</td><td>CIS 3574; PDF y microdatos</td></tr>
+      <tr><td>Especializada</td><td>P7 / P7A_0 / P7B_0</td><td>2.644 / 484 / 512</td><td>PESO</td><td>CIS 3574; nota técnica y microdatos; recálculo 482/567</td></tr>
       <tr><td>Público/privado</td><td>P3 / P12</td><td>2.644</td><td>PESO</td><td>CIS 3574; PDF y microdatos</td></tr>
       <tr><td>IA sanitaria</td><td>P22 / P23</td><td>2.644 / 2.571–2.626</td><td>PESO</td><td>CIS 3574; PDF y microdatos</td></tr>
     </tbody>
