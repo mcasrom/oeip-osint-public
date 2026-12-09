@@ -235,15 +235,17 @@ def index_page() -> str:
         <p class="kicker">Investigación independiente · análisis público</p>
         <h1>Vivienda, encuestas e indicadores públicos, <em>leídos con método.</em></h1>
         <p>Analizo vivienda, encuestas, indicadores y estadísticas públicas sin convertirlos en pronósticos. Separo lo que una fuente declara, lo que un organismo estima y lo que finalmente ocurre. Primero el expediente documental; después, si procede, la evaluación.</p>
-        <div class="meta"><span><b>5</b> análisis publicados</span><span><b>2</b> en preparación</span><span><b>0</b> evaluaciones</span></div>
+        <div class="meta"><span><b>5</b> análisis publicados</span><span><b>2</b> en preparación</span><span><b>1</b> evaluación metodológica</span><span><b>0</b> electorales</span></div>
         <div class="hero-actions"><a class="btn primary" href="/estudios/vivienda-2026.html">Abrir vivienda 2026</a><a class="btn ghost" href="/estudios/cis-3574.html">Ver análisis 3574</a><a class="btn ghost" href="/glosario.html">Glosario</a></div>
       </div>
       <aside class="signal" aria-label="Datos publicados">
         <div class="row"><span class="label"><a href="/estudios/epa-3t-2026.html">EPA · tasa de paro</a></span><span class="value">10,18 %</span></div>
         <div class="row"><span class="label"><a href="/estudios/tic-ia-2026.html">TIC · uso de IA</a></span><span class="value">54,8 %</span></div>
         <div class="row"><span class="label"><a href="/estudios/cis-3586.html">CIS 3586 · interés político</a></span><span class="value">63,3 %</span></div>
+        <div class="row"><span class="label"><a href="/evaluaciones/metodologica-cis-3574.html">Evaluación metodológica</a></span><span class="value">1</span></div>
+        <div class="row"><span class="label">Evaluaciones electorales</span><span class="value amber">0</span></div>
         <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="note"><a href="/estudios.html">Ver los 5 análisis</a> · Evaluación electoral pendiente.</p>
+        <p class="note"><a href="/evaluaciones.html">1 metodológica · 0 electorales</a> · <a href="/estudios.html">5 análisis</a>.</p>
       </aside>
     </div>
   </div>
@@ -358,7 +360,7 @@ def estudios_page(rows: list[dict]) -> str:
 </a>'''
     body = pagehero("01 · Estudios", "Expedientes documentales.", "Cada ficha conserva la fuente original, el campo, la muestra, los documentos y sus hashes. Un expediente verificado como contexto no es un estudio evaluable.", 'Inicio <span>/</span> Estudios') + f'''
 <section class="page-section">
-  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Estado de la colección</strong><span>5 expedientes documentales · 0 estudios electorales listos para evaluación.</span></div></div>
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Estado de la colección</strong><span>5 expedientes documentales · 1 evaluación metodológica · 0 evaluaciones electorales.</span></div></div>
   <p class="source-line" style="margin-bottom:12px"><a href="/fichas.html">Ver la ficha técnica comparada</a> · universo, muestra, campo, modo, error, ponderación y no respuesta.</p>
   {doc}
   <div class="note-box"><strong>Lectura correcta:</strong> «Documental verified» significa que el documento y sus hashes están comprobados. No significa que el estudio sea una estimación electoral válida ni que pueda evaluarse.</div>
@@ -513,13 +515,72 @@ def dossier_page(row: dict, manifest: dict) -> str:
     return layout("CIS 3586 · expediente documental y análisis", "Análisis independiente del CIS 3586: contexto preelectoral, resultados sociales, tablas y límites. No es estimación electoral.", body, "/estudios.html", canonical="/estudios/cis-3586.html", og_image="/assets/og/cis-3586.png")
 
 
-def evaluaciones_page() -> str:
-    body = pagehero("03 · Evaluaciones", "Evaluación pendiente.", "El 29N ya se celebró. Faltan el escrutinio oficial normalizado y las candidaturas para poder calcular una evaluación.", 'Inicio <span>/</span> Evaluaciones') + '''
+def evaluacion_metodologica_page() -> str:
+    rows = [
+        ("Especialista: valoración positiva", "78,5 %", "79,3 %", "1.138 (nota) / 1.180 (microdato)", "Base distinta; no cambia la lectura."),
+        ("Primaria: valoración positiva", "82,1 %", "82,0 %", "2.020 usuarias / 2.042 válidos", "Coincide al redondear."),
+        ("Atendido el mismo día o el siguiente", "21,0 %", "21,5 %", "2.020 (P5C)", "Diferencia de cálculo; misma base."),
+        ("Sin cita antes", "72,0 %", "73,7 %", "2.020 (P5C)", "Diferencia de cálculo; misma base."),
+        ("Cita no conveniente", "4,7 %", "4,8 %", "2.020 (P5C)", "Coincide al redondear."),
+        ("IA: incomodidad total", "44,9 / 30,4 / 27,1 / 38,2 %", "45,2 / 31,2 / 27,6 / 39,0 %", "2.644", "N.S./N.C. incluidos en el denominador."),
+        ("Espera media hasta especialista", "139,58 días", "141,25 días", "1.417 / 1.462 válidos", "Diferencia por casos válidos."),
+        ("Espera > 6 meses", "19,9 %", "20,7 %", "1.417 / 1.462 válidos", "Misma dirección; no cambia la conclusión."),
+        ("Seguimiento: espera > 6 meses", "30,8 %", "31,4 %", "484 / 512 válidos", "Diferencia pequeña, misma lectura."),
+    ]
+    body = pagehero(
+        "Evaluación metodológica · CIS 3574",
+        "Reproducir la tabla, no acertar unas elecciones.",
+        "Esta evaluación comprueba si los porcentajes publicados por el CIS se reproducen con sus microdatos, con la misma base y ponderación. No evalúa intención de voto ni acierto electoral.",
+        'Inicio <span>/</span> <a href="/evaluaciones.html">Evaluaciones</a> <span>/</span> CIS 3574',
+    ) + f'''
 <section class="page-section">
-  <div class="empty-large"><div class="ring">◌</div><strong>Evaluación pendiente</strong><span>No se ha calculado ningún error ni comparación con resultados. El CIS 3586 está analizado como contexto, no como estudio electoral.</span></div>
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>1 evaluación metodológica · 0 evaluaciones electorales</strong><span>El contador sube a 1 porque hay una comprobación reproducible. No se presenta como evaluación electoral.</span></div></div>
+  <div class="kpi-grid">
+    <div class="kpi"><span class="kpi-label">Diferencias documentadas</span><strong>9</strong><span class="kpi-note">PDF/nota frente a microdato</span></div>
+    <div class="kpi"><span class="kpi-label">Cambios de sentido</span><strong>0</strong><span class="kpi-note">Ninguna conclusión se invierte</span></div>
+    <div class="kpi"><span class="kpi-label">Muestra</span><strong>2.644</strong><span class="kpi-note">CIS 3574 · CATI</span></div>
+    <div class="kpi"><span class="kpi-label">Error</span><strong>±1,9 %</strong><span class="kpi-note">95,5 %, p=q, MAS</span></div>
+  </div>
 </section>
 <section class="page-section">
-  <div class="sectionhead"><div><p class="eyebrow">Prerrequisitos</p><h2>Los cuatro tienen que cumplirse.</h2></div><p class="lede">El 3586 no satisface el primero: está verificado como contexto, no como estudio electoral evaluable.</p></div>
+  <div class="sectionhead"><div><p class="eyebrow">01 · Resultado</p><h2>Las diferencias están en la base, no en el sentido.</h2></div><p class="lede">La tabla publicada y el recálculo con microdatos coinciden en la dirección de todas las lecturas. Las diferencias aparecen al cambiar la base, el tratamiento de N.S./N.C. o los casos válidos para una media.</p></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Indicador</th><th>PDF / nota</th><th>Microdato</th><th>Base</th><th>Lectura</th></tr></thead>
+    <tbody>{''.join(f'<tr><td>{esc(a)}</td><td class="num">{esc(b)}</td><td class="num">{esc(c)}</td><td>{esc(d)}</td><td>{esc(e)}</td></tr>' for a,b,c,d,e in rows)}</tbody>
+  </table></div>
+  <p class="source-line">Fuente: CIS 3574, PDF de resultados, nota técnica de Sanidad y microdatos MD3574. Ponderación PESO. Los hashes y la ficha técnica están en <a href="/fichas.html">Fichas técnicas</a>.</p>
+</section>
+<section class="page-section">
+  <div class="two-col">
+    <div class="panel dark"><h3>Qué se puede concluir</h3><p class="small">La tabla es reproducible con salvedades. Las diferencias son pequeñas, están localizadas y no cambian el signo de la lectura. No hay indicio de manipulación en los casos revisados.</p></div>
+    <div class="panel"><h3>Qué no se puede concluir</h3><p class="small">No es una evaluación de acierto electoral, no mide intención de voto, no compara con el 29N y no convierte el CIS 3574 en una estimación. Es una evaluación de consistencia interna y reproducibilidad.</p></div>
+  </div>
+</section>
+<section class="page-section">
+  <div class="panel"><p class="eyebrow">Método</p><h3>PDF oficial ↔ microdato, con la misma pregunta.</h3><p class="small">Se recalcula cada indicador con el fichero de microdatos, aplicando PESO y respetando la base publicada. Cuando la base oficial y la del microdato difieren, se declara la diferencia y no se fuerza la coincidencia. N.S./N.C. se mantienen en el denominador cuando la nota técnica lo hace.</p><p class="source-line">Límite: una evaluación de consistencia no sustituye una auditoría externa ni una evaluación electoral.</p></div>
+</section>
+</main>'''
+    return layout("Evaluación metodológica CIS 3574", "Evaluación de consistencia del CIS 3574: comparación entre la tabla publicada y el recálculo con microdatos. No es una evaluación electoral.", body, "/evaluaciones/metodologica-cis-3574.html")
+
+
+def evaluaciones_page() -> str:
+    body = pagehero(
+        "03 · Evaluaciones",
+        "Una evaluación metodológica. Cero electorales.",
+        "La evaluación metodológica comprueba si una tabla publicada se reproduce con los microdatos. La evaluación electoral exige resultado oficial normalizado y candidaturas.",
+        'Inicio <span>/</span> Evaluaciones',
+    ) + '''
+<section class="page-section">
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>1 evaluación metodológica · 0 evaluaciones electorales</strong><span>El contador de evaluaciones sube a 1. No se presenta como acierto electoral.</span></div></div>
+  <a class="doc-row" href="/evaluaciones/metodologica-cis-3574.html" style="border:1px solid var(--line)">
+    <span><span class="doc-title">CIS 3574 · reproducibilidad PDF ↔ microdatos</span><span class="doc-sub">9 diferencias documentadas · ninguna invierte la lectura · no es evaluación electoral</span></span>
+    <span class="doc-meta"><span class="badge ok">Metodológica</span></span>
+    <span class="doc-meta">CIS / Sanidad · 2026</span>
+    <span class="doc-type">Ver evaluación →</span>
+  </a>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">Evaluación electoral</p><h2>Los cuatro prerrequisitos siguen pendientes.</h2></div><p class="lede">El 3586 no satisface el primero: está verificado como contexto, no como estudio electoral evaluable.</p></div>
   <ul class="prereq">
     <li><span class="num">01</span><span>Estudio electoral verificado para evaluación</span><span class="state">Pendiente</span></li>
     <li><span class="num">02</span><span>Resultado oficial normalizado</span><span class="state">Pendiente</span></li>
@@ -534,7 +595,7 @@ def evaluaciones_page() -> str:
   </div>
 </section>
 </main>'''
-    return layout("Evaluaciones", "Evaluación electoral no disponible: faltan estudio electoral verificado, resultados oficiales normalizados y tests.", body, "/evaluaciones.html")
+    return layout("Evaluaciones", "Evaluaciones OEIP: 1 evaluación metodológica de CIS 3574 y 0 evaluaciones electorales. La evaluación electoral sigue pendiente de resultados oficiales.", body, "/evaluaciones.html")
 
 
 def metodologia_page() -> str:
@@ -651,6 +712,7 @@ def cambios_page() -> str:
 </section>
 <section class="page-section">
   <div class="changelog">
+    <div class="change"><time>2026-12-09</time><div><b>Evaluación metodológica CIS 3574</b><p>Nueva evaluación de consistencia entre la tabla publicada y el recálculo con microdatos. Nueve diferencias documentadas, ninguna invierte la lectura. Es una evaluación metodológica, no electoral: el contador electoral sigue en 0.</p></div></div>
     <div class="change"><time>2026-12-08</time><div><b>v0.4.0 · Vivienda 2026</b><p>Nuevo análisis con el IPV del 3T 2026, vivienda nueva y usada, diferencias territoriales y comparación con la renta de los hogares y el coste salarial. No se mezcla con el alquiler ni se inventa una tasa de esfuerzo. Se añade aviso legal y política de privacidad.</p></div></div>
     <div class="change"><time>2026-12-08</time><div><b>Ajustes de interpretación</b><p>Se sustituyen lecturas que excedían los datos: seguro privado como posible estrategia sin motivación medida; experiencia declarada frente a capacidad objetiva; identidad aritmética de EPA sin trayectorias individuales; y uso de IA frente a brechas de habilidades, no confianza.</p></div></div>
     <div class="change"><time>2026-12-08</time><div><b>Datos v1 · JSON estático</b><p>Índice de estudios y datasets agregados en <code>/data/v1/</code>, con manifiesto de hashes. Sin API ni microdatos.</p></div></div>
@@ -807,7 +869,7 @@ def privacidad_page() -> str:
   <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Sin cookies de seguimiento ni perfilado</strong><span>No se usan Google Analytics, píxeles publicitarios ni herramientas de grabación de sesión. La web solo tiene el formulario opcional de aviso de nuevos estudios; no hay área de usuario.</span></div></div>
   <div class="two-col">
     <div class="panel"><h3>Titular</h3><p class="small"><strong>Miguel Castillo</strong>, responsable del proyecto OEIP / Prueba Pública.</p><p class="small">Contacto para privacidad, correcciones o ejercicio de derechos: <!--email_off--><a href="mailto:info@pruebapublica.com?subject=Privacidad%20OEIP">info@pruebapublica.com</a><!--/email_off-->.</p></div>
-    <div class="panel"><h3>Naturaleza del sitio</h3><p class="small">Publicación independiente de análisis de encuestas, indicadores y estadísticas públicas. No es un observatorio electoral oficial, no evalúa encuestas en esta fase y no presta asesoramiento jurídico, financiero o electoral.</p></div>
+    <div class="panel"><h3>Naturaleza del sitio</h3><p class="small">Publicación independiente de análisis de encuestas, indicadores y estadísticas públicas. No es un observatorio electoral oficial, no calcula acierto electoral y no presta asesoramiento jurídico, financiero o electoral. La evaluación metodológica se publica separada.</p></div>
   </div>
 </section>
 <section class="page-section">
@@ -1005,9 +1067,11 @@ def main() -> int:
     (WEB / "suscribirse.html").write_text(suscribirse_page(), encoding="utf-8")
     (WEB / "investigaciones.html").write_text(investigaciones_page(), encoding="utf-8")
     (WEB / "fichas.html").write_text(fichas_page(), encoding="utf-8")
+    (WEB / "evaluaciones").mkdir(exist_ok=True)
+    (WEB / "evaluaciones" / "metodologica-cis-3574.html").write_text(evaluacion_metodologica_page(), encoding="utf-8")
     (WEB / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     (WEB / "rss.xml").write_text(rss_page(), encoding="utf-8")
-    print(f"web OEIP v{VERSION}: {len(rows)} filas · 12 páginas + 5 expedientes")
+    print(f"web OEIP v{VERSION}: {len(rows)} filas · 13 páginas + 5 expedientes")
     return 0
 
 
