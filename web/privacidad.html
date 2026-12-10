@@ -344,6 +344,16 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 .subscribe-form input[type="email"]{min-width:0;flex:1 1 220px;min-height:42px;padding:0 12px;border:1px solid var(--line);background:var(--white);color:var(--graphite);font:inherit;font-size:13px}
 .subscribe-form input[type="email"]:focus{outline:2px solid var(--amber);outline-offset:1px}
 @media(max-width:700px){.cta{grid-template-columns:1fr}.subscribe-form{justify-content:flex-start}.subscribe-form .btn{width:100%}}
+
+.recent-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.recent-list{list-style:none;margin:0;padding:0}
+.recent-item{display:grid;grid-template-columns:74px 1fr;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
+.recent-item:last-child{border-bottom:0}
+.recent-item time{font:600 10px/1.4 ui-monospace,monospace;color:var(--muted)}
+.recent-item a{font-size:13px;font-weight:650;text-decoration:none;line-height:1.35}
+.recent-item a:hover{text-decoration:underline}
+.recent-meta{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.4}
+@media(max-width:760px){.recent-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -358,15 +368,15 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       </a>
       <details class="mobilemenu">
         <summary>Menú</summary>
-        <div class="menupanel"><a href="/">Inicio</a><a href="/estudios.html">Análisis</a><a href="/investigaciones.html">Investigaciones</a><a href="/metodologia.html">Método</a><a href="/datos.html">Datos</a><a href="/sobre.html">Sobre</a></div>
+        <div class="menupanel"><a href="/">Inicio</a><a href="/estudios.html">Análisis</a><a href="/recientes.html">Recientes</a><a href="/investigaciones.html">Investigaciones</a><a href="/metodologia.html">Método</a><a href="/datos.html">Datos</a><a href="/sobre.html">Sobre</a></div>
       </details>
       <div class="navlinks" aria-label="Principal">
-        <a class="" href="/">Inicio</a><a class="" href="/estudios.html">Análisis</a><a class="" href="/investigaciones.html">Investigaciones</a><a class="" href="/metodologia.html">Método</a><a class="" href="/datos.html">Datos</a><a class="" href="/sobre.html">Sobre</a>
+        <a class="" href="/">Inicio</a><a class="" href="/estudios.html">Análisis</a><a class="" href="/recientes.html">Recientes</a><a class="" href="/investigaciones.html">Investigaciones</a><a class="" href="/metodologia.html">Método</a><a class="" href="/datos.html">Datos</a><a class="" href="/sobre.html">Sobre</a>
       </div>
     </nav>
     <div class="header-meta">
       <span class="mockbadge">Investigación abierta · v0.4.0</span>
-      <time class="headerstamp" datetime="2026-12-10T15:47:32Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-10 · 15:47 UTC</span><span class="stampshort">10/12 · 15:47 UTC</span></time>
+      <time class="headerstamp" datetime="2026-12-10T16:30:09Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-10 · 16:30 UTC</span><span class="stampshort">10/12 · 16:30 UTC</span></time>
     </div>
   </div>
 </header>
@@ -404,7 +414,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
     <div class="panel"><h3>Contenido y licencias</h3><p class="small">El código de OEIP se publica bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a>. Los análisis, textos y visualizaciones propias se publican bajo <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, con atribución a Miguel Castillo / OEIP. Los datos de terceros (INE, CIS, Sanidad y otros) se rigen por su licencia y se citan en cada expediente.</p></div>
     <div class="panel"><h3>Responsabilidad</h3><p class="small">La información se publica con método y límites declarados, pero no constituye asesoramiento profesional ni una estimación electoral. No se garantiza la ausencia de errores; las correcciones se registran en <a href="/cambios.html">Cambios</a>. Los enlaces externos pertenecen a sus titulares.</p></div>
   </div>
-  <p class="source-line">Legislación aplicable: española. Para cualquier controversia sobre el sitio, serán competentes los juzgados y tribunales que correspondan conforme a derecho. Política publicada con la versión 0.4.0 (2026-12-08); página generada el 2026-12-10 · 15:47 UTC · v0.4.0.</p>
+  <p class="source-line">Legislación aplicable: española. Para cualquier controversia sobre el sitio, serán competentes los juzgados y tribunales que correspondan conforme a derecho. Política publicada con la versión 0.4.0 (2026-12-08); página generada el 2026-12-10 · 16:30 UTC · v0.4.0.</p>
 </section>
 </main>
 

@@ -69,6 +69,18 @@ def audit() -> list[str]:
         errors.append("README no recoge SP573 y su validación")
     if "trazabilidad-sp573.csv" not in repro:
         errors.append("reproducibilidad.html no enlaza el registro de trazabilidad SP573")
+    recent = WEB / "recientes.html"
+    recent_json = WEB / "data" / "v1" / "recientes.json"
+    if not recent.exists() or "Últimos 10 Eurobarómetros" not in recent.read_text(encoding="utf-8"):
+        errors.append("recientes.html no existe o no incluye la lista")
+    if "recientes.html" not in data:
+        errors.append("datos.html no enlaza recientes.html")
+    try:
+        recent_data = json.loads(recent_json.read_text(encoding="utf-8"))
+        if len(recent_data.get("eurobarometros", [])) != 10 or len(recent_data.get("cis", [])) != 10:
+            errors.append("recientes.json no contiene 10 Eurobarómetros y 10 CIS")
+    except Exception as exc:
+        errors.append(f"no se puede leer recientes.json: {exc}")
     if "Mapa de trazabilidad" not in repro:
         errors.append("reproducibilidad.html no incluye el mapa de trazabilidad")
     epa = text(WEB / "estudios" / "epa-3t-2026.html")

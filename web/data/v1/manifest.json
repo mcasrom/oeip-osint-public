@@ -46,6 +46,10 @@
       "bytes": 2613,
       "sha256": "7b1a3224ac7c036b1143ec0665d70d47ce8874a34ec35b8f46d14796df919e62"
     },
+    "recientes.json": {
+      "bytes": 5763,
+      "sha256": "070ef820dbc481f5091259d79cbeac7f54ec393692a12c0388b6e5cf902d7f7f"
+    },
     "sp573-paises-dimensiones.csv": {
       "bytes": 2446,
       "sha256": "a4cd0e8a5d6c33c49b679d44e4d1b5353db293837bad6d17510f5343fe2655e6"

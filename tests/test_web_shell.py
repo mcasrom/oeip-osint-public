@@ -300,7 +300,7 @@ class WebShellTest(unittest.TestCase):
 
     def test_no_electoral_json_is_served(self) -> None:
         served = [p for p in WEB.rglob("*") if p.is_file() and p.suffix == ".json"]
-        allowed = {WEB / "data" / "v1" / name for name in ("estudios.json", "manifest.json", "diccionario.json", "cis-3574.json", "tic-2026.json", "epa-3t-2026.json", "vivienda-2026.json", "eurobarometer-573.json")}
+        allowed = {WEB / "data" / "v1" / name for name in ("estudios.json", "manifest.json", "diccionario.json", "cis-3574.json", "tic-2026.json", "epa-3t-2026.json", "vivienda-2026.json", "eurobarometer-573.json", "recientes.json")}
         for version in ("0.3.0", "0.4.0"):
             release = WEB / "data" / "releases" / version
             if release.exists():

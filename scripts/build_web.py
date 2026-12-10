@@ -55,6 +55,7 @@ def nav(active: str) -> str:
     items = [
         ("/", "Inicio"),
         ("/estudios.html", "Análisis"),
+        ("/recientes.html", "Recientes"),
         ("/investigaciones.html", "Investigaciones"),
         ("/metodologia.html", "Método"),
         ("/datos.html", "Datos"),
@@ -798,6 +799,42 @@ def metodologia_page() -> str:
     return layout("Metodología", "Metodología OEIP: estados documentales independientes, denominadores explícitos y sin nota global.", body, "/metodologia.html")
 
 
+def recientes_page() -> str:
+    import json
+    path = DATA / "processed" / "recientes.json"
+    payload = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"updated": "", "eurobarometros": [], "cis": []}
+
+    def items(rows: list[dict], kind: str) -> str:
+        out = []
+        for row in rows[:10]:
+            meta = row.get("institucion", "") if kind == "eb" else f"Estudio {row.get('estudio', row.get('id', ''))}"
+            out.append(
+                f'<li class="recent-item"><time datetime="{esc(row.get("fecha", ""))}">{esc(row.get("fecha", ""))}</time>'
+                f'<div><a href="{esc(row.get("url", ""))}" target="_blank" rel="noopener">{esc(row.get("titulo", ""))}</a>'
+                f'<span class="recent-meta">{esc(row.get("tema", "Sin clasificar"))} · {esc(meta)}</span></div></li>'
+            )
+        return "".join(out)
+
+    body = pagehero(
+        "Actualidad · fuentes oficiales",
+        "Últimos 10 Eurobarómetros y últimos 10 estudios CIS.",
+        "Una lista rotatoria: se mantienen los diez más recientes de cada fuente. Cada entrada enlaza a la ficha oficial. Si una fuente no responde, se conserva la última lista buena y se registra el fallo.",
+        'Inicio <span>/</span> Recientes',
+    ) + f'''
+<section class="page-section">
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Actualizado: <span id="recent-updated">{esc(payload.get("updated", "sin fecha"))}</span></strong><span>Rotación automática diaria. Esta página muestra 10 Eurobarómetros y 10 estudios del CIS; un nuevo registro desplaza al más antiguo.</span></div></div>
+  <div class="recent-grid">
+    <section class="panel"><p class="eyebrow">Eurobarómetro</p><h2>Últimos 10</h2><ol class="recent-list" id="eb-recent">{items(payload.get("eurobarometros", []), "eb")}</ol></section>
+    <section class="panel"><p class="eyebrow">CIS</p><h2>Últimos 10</h2><ol class="recent-list" id="cis-recent">{items(payload.get("cis", []), "cis")}</ol></section>
+  </div>
+  <p class="source-line">Fuentes: <a href="https://europa.eu/eurobarometer/surveys/browse/all" target="_blank" rel="noopener">Eurobarómetro</a> y <a href="https://www.cis.es/estudios/catalogo?catalogo=estudio&amp;sort=createDateBDE-&amp;t=0" target="_blank" rel="noopener">catálogo del CIS</a>. Fecha, título y enlace son los de la fuente; el tema es una etiqueta de orientación, no una clasificación oficial. El catálogo del CIS es dinámico: el comprobador usa un lector de página y conserva la última lista válida si falla. Actualización diaria.</p>
+  <p class="source-line"><a href="/data/v1/recientes.json" download>JSON de la lista</a> · <a href="/datos.html">Datos y método</a>.</p>
+</section>
+<script src="/assets/recientes.js" defer></script>
+</main>'''
+    return layout("Últimos Eurobarómetros y estudios CIS", "Lista rotatoria de los últimos 10 Eurobarómetros y los últimos 10 estudios del CIS, con fecha, tema y enlace oficial.", body, "/recientes.html", og_title="Últimos Eurobarómetros y estudios CIS · OEIP")
+
+
 def datos_page() -> str:
     body = pagehero("05 · Datos y descargas", "Lo que se publica y lo que se conserva.", "Publico agregados reproducibles de los análisis y conservo fuera de la web los PDF, Excel y microdatos originales. Un CSV agregado no es un microdato: no contiene filas individuales.", 'Inicio <span>/</span> Datos y descargas') + '''
 <section class="page-section">
@@ -814,6 +851,7 @@ def datos_page() -> str:
       <tr><td><strong>EPA 3T 2026 · agregados</strong><br><span class="badge ok">publicado</span></td><td>Ocupación, paro, actividad, sectores, hogares y tasas por CCAA.</td><td><a href="/data/v1/ine-epa-3t-2026-agregados.csv" download>CSV</a> · <a href="/data/v1/epa-3t-2026.json">JSON</a></td><td>Público</td></tr>
       <tr><td><strong>Eurobarómetro SP573 · agregados</strong><br><span class="badge ok">publicado</span></td><td>Percepción, afectación personal, experiencia reciente e instituciones en España y UE-27; base y pregunta por fila.</td><td><a href="/data/v1/eurobarometer-573-2026.csv" download>CSV</a> · <a href="/data/v1/eurobarometer-573.json">JSON</a></td><td>Público</td></tr>
       <tr><td><strong>Eurobarómetro SP573 · contraste</strong><br><span class="badge ok">publicado</span></td><td>30/30 filas cotejadas con factsheet y anexo; una incidencia corregida en QC8.</td><td><a href="/data/v1/sp573-validacion-externa.csv" download>CSV</a></td><td>Público</td></tr>
+      <tr><td><strong>Lista de recientes</strong><br><span class="badge ok">actualización diaria</span></td><td>Últimos 10 Eurobarómetros y 10 estudios del CIS, con fecha, tema y enlace.</td><td><a href="/recientes.html">Página</a> · <a href="/data/v1/recientes.json">JSON</a></td><td>Público</td></tr>
       <tr><td><strong>CIS 3586 · contexto</strong><br><span class="badge context">sin dataset</span></td><td>Resultados analizados en el expediente; no se publica como CSV mientras no se cierre su ficha de datos.</td><td>—</td><td>Expediente</td></tr>
       <tr><td><strong>Originales y microdatos</strong><br><span class="badge blocked">no servidos</span></td><td>PDF, Excel, ZIP y microdatos de CIS/Sanidad.</td><td>—</td><td>Fuente oficial / archivo interno</td></tr>
     </tbody>
@@ -1418,6 +1456,13 @@ def main() -> int:
     (WEB / "evaluaciones.html").write_text(evaluaciones_page(), encoding="utf-8")
     (WEB / "metodologia.html").write_text(metodologia_page(), encoding="utf-8")
     (WEB / "datos.html").write_text(datos_page(), encoding="utf-8")
+    (WEB / "recientes.html").write_text(recientes_page(), encoding="utf-8")
+    recientes_src = DATA / "processed" / "recientes.json"
+    recientes_dst = WEB / "data" / "v1" / "recientes.json"
+    if recientes_src.exists():
+        import shutil
+        recientes_dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(recientes_src, recientes_dst)
     (WEB / "tarjetas.html").write_text(tarjetas_page(), encoding="utf-8")
     (WEB / "cambios.html").write_text(cambios_page(), encoding="utf-8")
     (WEB / "sobre.html").write_text(sobre_page(), encoding="utf-8")

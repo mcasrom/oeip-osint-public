@@ -344,6 +344,16 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 .subscribe-form input[type="email"]{min-width:0;flex:1 1 220px;min-height:42px;padding:0 12px;border:1px solid var(--line);background:var(--white);color:var(--graphite);font:inherit;font-size:13px}
 .subscribe-form input[type="email"]:focus{outline:2px solid var(--amber);outline-offset:1px}
 @media(max-width:700px){.cta{grid-template-columns:1fr}.subscribe-form{justify-content:flex-start}.subscribe-form .btn{width:100%}}
+
+.recent-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.recent-list{list-style:none;margin:0;padding:0}
+.recent-item{display:grid;grid-template-columns:74px 1fr;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
+.recent-item:last-child{border-bottom:0}
+.recent-item time{font:600 10px/1.4 ui-monospace,monospace;color:var(--muted)}
+.recent-item a{font-size:13px;font-weight:650;text-decoration:none;line-height:1.35}
+.recent-item a:hover{text-decoration:underline}
+.recent-meta{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.4}
+@media(max-width:760px){.recent-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -358,15 +368,15 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       </a>
       <details class="mobilemenu">
         <summary>Menú</summary>
-        <div class="menupanel"><a href="/">Inicio</a><a href="/estudios.html">Análisis</a><a href="/investigaciones.html">Investigaciones</a><a href="/metodologia.html">Método</a><a href="/datos.html">Datos</a><a href="/sobre.html">Sobre</a></div>
+        <div class="menupanel"><a href="/">Inicio</a><a href="/estudios.html">Análisis</a><a href="/recientes.html">Recientes</a><a href="/investigaciones.html">Investigaciones</a><a href="/metodologia.html">Método</a><a href="/datos.html">Datos</a><a href="/sobre.html">Sobre</a></div>
       </details>
       <div class="navlinks" aria-label="Principal">
-        <a class="active" href="/">Inicio</a><a class="" href="/estudios.html">Análisis</a><a class="" href="/investigaciones.html">Investigaciones</a><a class="" href="/metodologia.html">Método</a><a class="" href="/datos.html">Datos</a><a class="" href="/sobre.html">Sobre</a>
+        <a class="active" href="/">Inicio</a><a class="" href="/estudios.html">Análisis</a><a class="" href="/recientes.html">Recientes</a><a class="" href="/investigaciones.html">Investigaciones</a><a class="" href="/metodologia.html">Método</a><a class="" href="/datos.html">Datos</a><a class="" href="/sobre.html">Sobre</a>
       </div>
     </nav>
     <div class="header-meta">
       <span class="mockbadge">Investigación abierta · v0.4.0</span>
-      <time class="headerstamp" datetime="2026-12-10T15:47:32Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-10 · 15:47 UTC</span><span class="stampshort">10/12 · 15:47 UTC</span></time>
+      <time class="headerstamp" datetime="2026-12-10T16:30:09Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-10 · 16:30 UTC</span><span class="stampshort">10/12 · 16:30 UTC</span></time>
     </div>
   </div>
 </header>

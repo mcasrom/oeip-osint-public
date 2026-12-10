@@ -313,3 +313,13 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 .subscribe-form input[type="email"]{min-width:0;flex:1 1 220px;min-height:42px;padding:0 12px;border:1px solid var(--line);background:var(--white);color:var(--graphite);font:inherit;font-size:13px}
 .subscribe-form input[type="email"]:focus{outline:2px solid var(--amber);outline-offset:1px}
 @media(max-width:700px){.cta{grid-template-columns:1fr}.subscribe-form{justify-content:flex-start}.subscribe-form .btn{width:100%}}
+
+.recent-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.recent-list{list-style:none;margin:0;padding:0}
+.recent-item{display:grid;grid-template-columns:74px 1fr;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
+.recent-item:last-child{border-bottom:0}
+.recent-item time{font:600 10px/1.4 ui-monospace,monospace;color:var(--muted)}
+.recent-item a{font-size:13px;font-weight:650;text-decoration:none;line-height:1.35}
+.recent-item a:hover{text-decoration:underline}
+.recent-meta{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.4}
+@media(max-width:760px){.recent-grid{grid-template-columns:1fr}}
