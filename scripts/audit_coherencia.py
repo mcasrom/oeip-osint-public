@@ -67,6 +67,11 @@ def audit() -> list[str]:
         errors.append("datos.html no declara el recuento seis expedientes / cinco datasets")
     if "Eurobarómetro SP573" not in readme or "sp573-validacion-externa" not in readme:
         errors.append("README no recoge SP573 y su validación")
+    if "Mapa de trazabilidad" not in repro:
+        errors.append("reproducibilidad.html no incluye el mapa de trazabilidad")
+    epa = text(WEB / "estudios" / "epa-3t-2026.html")
+    if "no incorpora el efecto de diseño" not in epa:
+        errors.append("EPA no declara que la aproximación no incorpora el efecto de diseño")
     if "cuatro expedientes" in studies or "cuatro estudios" in data or "cinco expedientes" in studies:
         errors.append("quedan recuentos antiguos en catálogo o datos")
 

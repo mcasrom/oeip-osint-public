@@ -252,7 +252,7 @@ def epa_page(layout, pagehero) -> str:
   </tbody></table></div>
   {source("EPA 3T 2026, nota de prensa y tabla 1", "Población en viviendas familiares", "diseño EPA; cifras oficiales")}
   <p class="source-line">Coeficientes de variación oficiales: <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=65529&L=0" target="_blank" rel="noopener">tabla 65529 del INE</a> (parados 1,77 %; activos 0,24 %; 3T 2026).</p>
-  <div class="note-box"><strong>Precisión.</strong> El INE no publica en la nota de prensa un margen de error para la tasa, pero sí los coeficientes de variación de sus componentes: parados <strong>1,77 %</strong> y activos <strong>0,24 %</strong> (tabla 65529, 3T 2026). Combinando ambos sin covarianza —una aproximación conservadora— el CV de la tasa sería ≈1,79 % y el margen al 95 % ≈<strong>±0,36 pp</strong>. No es un intervalo oficial de la tasa; el INE no lo publica en la nota.</div>
+  <div class="note-box"><strong>Precisión.</strong> El INE no publica un margen de error oficial para la tasa. Los coeficientes de variación de sus componentes son parados <strong>1,77 %</strong> y activos <strong>0,24 %</strong> (tabla 65529, 3T 2026). Una combinación sin covarianza daría un orden de magnitud de ≈<strong>±0,36 pp</strong>, pero <strong>no incorpora el efecto de diseño</strong> y no se usa para comparar CCAA ni para declarar significación. Se mantiene solo como aproximación, no como intervalo.</div>
   <p class="pull">Ocupación y paro pueden crecer a la vez: la población activa aumentó en 169.500 personas.</p>
 </section>
 
