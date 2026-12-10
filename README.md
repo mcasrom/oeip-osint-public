@@ -24,8 +24,9 @@ Además, dos evaluaciones: la electoral de 2023 (CIS 3411) y la metodológica de
 - **30/30 filas** cotejadas contra la factsheet y el anexo oficiales.
 - Una incidencia corregida: agencia anticorrupción y Defensor del Pueblo estaban intercambiados en QC8.
 - **5 visualizaciones** publicadas.
-- **54 tests** superados, incluida la auditoría de coherencia entre catálogo, datos y estudios.
+- **55 tests** superados, incluida la auditoría de coherencia y el registro de trazabilidad SP573.
 - Validación externa: `data/processed/sp573-validacion-externa.csv` y `docs/sp573-validacion-externa.md`.
+- Trazabilidad por indicador: `data/processed/trazabilidad-sp573.csv` (30 filas).
 - No hay evaluación del 29N: faltan escrutinio oficial y candidaturas.
 
 ## Qué no es

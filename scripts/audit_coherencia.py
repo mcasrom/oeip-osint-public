@@ -67,6 +67,8 @@ def audit() -> list[str]:
         errors.append("datos.html no declara el recuento seis expedientes / cinco datasets")
     if "Eurobarómetro SP573" not in readme or "sp573-validacion-externa" not in readme:
         errors.append("README no recoge SP573 y su validación")
+    if "trazabilidad-sp573.csv" not in repro:
+        errors.append("reproducibilidad.html no enlaza el registro de trazabilidad SP573")
     if "Mapa de trazabilidad" not in repro:
         errors.append("reproducibilidad.html no incluye el mapa de trazabilidad")
     epa = text(WEB / "estudios" / "epa-3t-2026.html")

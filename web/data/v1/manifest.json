@@ -62,6 +62,10 @@
       "bytes": 7938,
       "sha256": "b379a7059b507bb306708b2f93dbca4a3c5d2dee95e6b20cd98b0a4b69d80ef6"
     },
+    "trazabilidad-sp573.csv": {
+      "bytes": 9234,
+      "sha256": "92c353351ead267f8358e5e30aab395b275e05c73b93b8faacdff0ead5f1b1eb"
+    },
     "vivienda-2026-agregados.csv": {
       "bytes": 9849,
       "sha256": "8dcc208cd18bfd5027a6c29ea990a6018df7dc3779c432a1d050d04a8f3fd0de"

@@ -43,7 +43,7 @@ def write_csv(path: Path) -> None:
         writer.writeheader()
         for row in reader:
             writer.writerow({field: row.get(field, "") for field in fields})
-    for name in ("sp573-paises-qc2.csv", "sp573-paises-dimensiones.csv", "sp573-validacion-externa.csv"):
+    for name in ("sp573-paises-qc2.csv", "sp573-paises-dimensiones.csv", "sp573-validacion-externa.csv", "trazabilidad-sp573.csv"):
         src = ROOT / "data" / "processed" / name
         (path.parent / name).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
 
@@ -221,7 +221,7 @@ def page(layout, pagehero) -> str:
 <section class="page-section">
   <div class="sectionhead"><div><p class="eyebrow">07 · Fuente y límites</p><h2>Un dato oficial, tres capas que no se mezclan.</h2></div></div>
   <div class="note-box"><strong>Fuente primaria.</strong> <a href="{SOURCE}" target="_blank" rel="noopener">Ficha oficial SP573</a> · <a href="{FACTSHEET_ES}" target="_blank" rel="noopener">Factsheet España (ES/EN)</a> · <a href="{REPORT}" target="_blank" rel="noopener">Informe EN</a> · DOI <code>{DOI}</code>. Los PDF originales no se redistribuyen; se conservan fuera de la web con su hash.</div>
-  <p class="source-line"><strong>Contraste externo:</strong> <a href="/data/v1/sp573-validacion-externa.csv" download>CSV de validación</a> · 30/30 filas cotejadas; 1 incidencia corregida. No es una auditoría independiente ni una réplica con microdatos.</p>
+  <p class="source-line"><strong>Contraste externo:</strong> <a href="/data/v1/sp573-validacion-externa.csv" download>CSV de validación</a> · <a href="/data/v1/trazabilidad-sp573.csv" download>registro de trazabilidad</a> · 30/30 filas cotejadas; 1 incidencia corregida. No es una auditoría independiente ni una réplica con microdatos.</p>
 </section>
 </main>'''
     return layout("Corrupción en España: percepción, afectación y experiencia", "Tres capas del Eurobarómetro SP573: corrupción percibida (92 %), afectación personal (53 %) y experiencia o testimonio reciente (4 %) en España, frente a la UE-27. No es una evaluación electoral.", body, "/estudios.html", canonical=CANONICAL, og_image="/assets/og/eurobarometer-573.jpg", date_published="2026-12-10", date_modified="2026-12-10")
