@@ -121,6 +121,50 @@ CIS_ROBOTS = [("Robots aumentarán el paro", 58.2), ("Robots crearán empleo", 9
 CIS_ROBOTS_TREND = [("2024", 52.4), ("2025", 55.1), ("2026", 58.2)]
 
 
+def miles(value: float) -> str:
+    return f"{value:,.1f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def epa_summary_svg() -> str:
+    """Niveles y composición del aumento trimestral de la EPA."""
+    levels = [("Activos", 25443.8, "#123c46"), ("Ocupados", 22852.6, "#2f7d62"), ("Parados", 2591.2, "#d99532")]
+    width, height = 760, 430
+    left, bar_w, max_v = 150, 545, 26000
+    parts = [
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-labelledby="epa-summary-title epa-summary-desc">',
+        '<title id="epa-summary-title">EPA 3T 2026: niveles y aumento trimestral de activos</title>',
+        '<desc id="epa-summary-desc">Panel superior: niveles de activos, ocupados y parados en miles. Panel inferior: el aumento trimestral de activos se descompone en ocupados y parados.</desc>',
+        '<rect width="100%" height="100%" fill="#fffdf8"/>',
+        '<g font-family="Inter,system-ui,sans-serif">',
+        '<text x="8" y="20" font-size="10" font-weight="800" fill="#123c46" letter-spacing=".08em">NIVELES · MILES</text>',
+    ]
+    for i, (label, value, color) in enumerate(levels):
+        y = 42 + i * 46
+        length = bar_w * value / max_v
+        parts.append(f'<text x="8" y="{y+17}" font-size="11.5" fill="#1e292d">{esc(label)}</text>')
+        parts.append(f'<rect x="{left}" y="{y}" width="{bar_w}" height="26" rx="3" fill="#f1eadf"/>')
+        parts.append(f'<rect x="{left}" y="{y}" width="{length:.1f}" height="26" rx="3" fill="{color}"/>')
+        parts.append(f'<text x="{left+length+7:.1f}" y="{y+17}" font-size="10.5" font-weight="800" fill="{color}">{miles(value)}</text>')
+    parts.append('<line x1="8" y1="205" x2="752" y2="205" stroke="#e7dfd1"/>')
+    parts.append('<text x="8" y="232" font-size="10" font-weight="800" fill="#123c46" letter-spacing=".08em">AUMENTO TRIMESTRAL · MILES</text>')
+    total, occupied, unemployed = 169.5, 73.6, 95.9
+    x0 = left
+    x1 = x0 + bar_w * occupied / total
+    x2 = x0 + bar_w
+    y = 258
+    parts.append(f'<text x="{x0}" y="{y-10}" font-size="10" fill="#69777a">0</text>')
+    parts.append(f'<text x="{x2}" y="{y-10}" text-anchor="end" font-size="10" fill="#69777a">+{miles(total)}</text>')
+    parts.append(f'<rect x="{x0}" y="{y}" width="{bar_w}" height="34" rx="4" fill="#f1eadf"/>')
+    parts.append(f'<rect x="{x0}" y="{y}" width="{x1-x0:.1f}" height="34" rx="4" fill="#2f7d62"/>')
+    parts.append(f'<rect x="{x1:.1f}" y="{y}" width="{x2-x1:.1f}" height="34" rx="4" fill="#d99532"/>')
+    parts.append(f'<text x="{(x0+x1)/2:.1f}" y="{y+22}" text-anchor="middle" font-size="10" font-weight="800" fill="#fffdf8">Ocupados +{miles(occupied)}</text>')
+    parts.append(f'<text x="{(x1+x2)/2:.1f}" y="{y+22}" text-anchor="middle" font-size="10" font-weight="800" fill="#fffdf8">Parados +{miles(unemployed)}</text>')
+    parts.append(f'<text x="{x2}" y="{y+62}" text-anchor="end" font-size="11" font-weight="800" fill="#123c46">Total activos +{miles(total)}</text>')
+    parts.append(f'<text x="{x0}" y="{y+62}" font-size="10" fill="#69777a">+{miles(occupied)} + {miles(unemployed)} = +{miles(total)}</text>')
+    parts.append('</g></svg>')
+    return "".join(parts)
+
+
 def tic_page(layout, pagehero) -> str:
     body = pagehero(
         "Análisis · INE TIC 2026 + CIS 3586",
@@ -252,6 +296,7 @@ def epa_page(layout, pagehero) -> str:
   </tbody></table></div>
   {source("EPA 3T 2026, nota de prensa y tabla 1", "Población en viviendas familiares", "diseño EPA; cifras oficiales")}
   <p class="source-line">Coeficientes de variación oficiales: <a href="https://www.ine.es/jaxiT3/Tabla.htm?t=65529&L=0" target="_blank" rel="noopener">tabla 65529 del INE</a> (parados 1,77 %; activos 0,24 %; 3T 2026).</p>
+  <div class="viz">{epa_summary_svg()}<div class="viz-caption">Arriba, niveles; abajo, de dónde sale el aumento de activos: +73.600 ocupados y +95.900 parados. Las tres magnitudes están en miles. La tasa de paro sube porque el paro crece más que la ocupación en términos relativos.</div></div>
   <div class="note-box"><strong>Precisión.</strong> El INE no publica un margen de error oficial para la tasa. Los coeficientes de variación de sus componentes son parados <strong>1,77 %</strong> y activos <strong>0,24 %</strong> (tabla 65529, 3T 2026). Una combinación sin covarianza daría un orden de magnitud de ≈<strong>±0,36 pp</strong>, pero <strong>no incorpora el efecto de diseño</strong> y no se usa para comparar CCAA ni para declarar significación. Se mantiene solo como aproximación, no como intervalo.</div>
   <p class="pull">Ocupación y paro pueden crecer a la vez: la población activa aumentó en 169.500 personas.</p>
 </section>
