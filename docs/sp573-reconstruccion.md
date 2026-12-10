@@ -17,7 +17,7 @@
 - Matriz de **30 indicadores**.
 - **Ranking QC2 de 27 países** en `data/processed/sp573-paises-qc2.csv` y `/data/v1/sp573-paises-qc2.csv`; España **4.ª de 27** (92 %), tras Grecia (99 %), Chipre (95 %) y Portugal (94 %).
 - Página con top 5, España y cola de 5; Δ 2025–2026 visible.
-- **Dos visualizaciones SVG**: mapa de países (percepción QC2 × afectación personal QC12a.4) y barras emparejadas España/UE para los seis indicadores. Sin JavaScript, con texto alternativo y tooltips nativos.
+- **Tres visualizaciones SVG**: mapa de países (percepción QC2 × afectación personal QC12a.4), barras emparejadas España/UE para los seis indicadores y dumbbell de barreras para denunciar (QC11, España vs UE-27). Sin JavaScript, con texto alternativo y tooltips nativos.
 - **Seis indicadores de país** (`data/processed/sp573-paises-dimensiones.csv`): afectación personal (España 53 %, 6.ª de 27), instituciones locales (85 %, 6.ª, empatada con Italia), instituciones nacionales (90 %, 2.ª, empatada con Portugal), partidos políticos (75 %, 2.ª), tolerancia —inaceptable— (77 %, 2.ª, tras Portugal 81 %) y confianza en la justicia (33 %, 5.ª, tras Suecia 63 %, Dinamarca 41 %, Países Bajos 35 % y Grecia 34 %). Ranking con empates por competición (mismo valor, mismo puesto).
 
 ## Siguiente fase

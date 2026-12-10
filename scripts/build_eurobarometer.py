@@ -121,6 +121,7 @@ def page(layout, pagehero) -> str:
     ])
     scatter = scatter_svg()
     paired = paired_bars_svg()
+    denuncia = denuncia_svg()
     body = pagehero(
         "Estudio · Eurobarómetro SP573",
         "Corrupción percibida y sufrida: España frente a la UE.",
@@ -128,7 +129,7 @@ def page(layout, pagehero) -> str:
         'Inicio <span>/</span> <a href="/estudios.html">Estudios</a> <span>/</span> Eurobarómetro 573',
     ) + f'''
 <section class="page-section">
-  <div class="note-box" style="margin-top:0"><strong>Versión de trabajo · reconstrucción en curso.</strong> Esta ficha resume cinco indicadores y seis rankings de país del SP573. No es el estudio completo: la matriz de <strong>30 indicadores</strong> ya está extraída; el análisis por dimensiones está en curso y ya hay dos visualizaciones publicadas; el resto se incorporará en esta misma URL.</div>
+  <div class="note-box" style="margin-top:0"><strong>Versión de trabajo · reconstrucción en curso.</strong> Esta ficha resume cinco indicadores y seis rankings de país del SP573. No es el estudio completo: la matriz de <strong>30 indicadores</strong> ya está extraída; el análisis por dimensiones está en curso y ya hay tres visualizaciones publicadas; el resto se incorporará en esta misma URL.</div>
   <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Ficha preliminar · no evaluación electoral</strong><span>Datos agregados del Eurobarómetro SP573 (Comisión Europea). No se comparan con el CIS, con el CPI ni con delitos registrados.</span></div></div>
   <div class="kpi-grid">{cards}</div>
   <div class="study-actions">
@@ -178,14 +179,22 @@ def page(layout, pagehero) -> str:
   <p class="source-line">Ranking completo en <a href="/data/v1/sp573-paises-dimensiones.csv" download>CSV</a>. Afectación personal: QC12a.4 («totalmente + tiende a estar de acuerdo»). Instituciones: QC12a.1 local/regional y QC12a.2 nacional («totalmente + tiende a estar de acuerdo» con que hay corrupción). Puestos con empates: local, España e Italia comparten el 6.º; nacional, España y Portugal comparten el 2.º. En partidos España es 2.ª (75 %, Grecia 78 %); en tolerancia, 2.ª en «inaceptable» (77 %, Portugal 81 %); en confianza en la justicia, 5.ª (33 %, Suecia 63 %). Tolerancia: QC1T, porcentaje que considera inaceptable dar dinero, regalos o favores; confianza: QC8, confianza en la justicia para denunciar. Δ = 2026 − 2025; 2025 derivado de la variación publicada.</p>
 </section>
 <section class="page-section">
-  <div class="sectionhead"><div><p class="eyebrow">04 · Reconstrucción en curso</p><h2>Treinta indicadores, cuatro dimensiones y una pregunta.</h2></div><p class="lede">La matriz de extracción ya cubre percepción, experiencia, instituciones, política y economía, tolerancia, denuncia y confianza. La página publicará el análisis completo cuando esté validado.</p></div>
+  <div class="sectionhead"><div><p class="eyebrow">04 · Denunciar</p><h2>El coste de denunciar no es el mismo.</h2></div><p class="lede">La barrera más citada en España es demostrar los hechos (36 %), pero queda 8 pp por debajo de la UE-27 (44 %). España destaca en miedo a problemas con la policía (25 % vs 20 %) y en «no merece la pena» (24 % vs 18 %). La menor es «nadie quiere traicionar» (8 % vs 19 %).</p></div>
+  <div class="viz">{denuncia}<div class="viz-caption">Pregunta QC11, respuesta múltiple: porcentaje que considera cada motivo entre los más importantes para no denunciar. Punto ámbar: España; punto petróleo: UE-27. La línea no es una escala de gravedad: cada barrera es independiente y las respuestas no suman 100 %.</div></div>
   <div class="two-col">
-    <div class="panel"><h3>Ya extraído</h3><ul class="small"><li>Percepción y evolución (QC2).</li><li>Afectación personal, experiencia y conocimiento indirecto.</li><li>Instituciones y partidos (QC4, QC12a).</li><li>Política y economía (QC12a).</li><li>Tolerancia (QC1T).</li><li>Denuncia (QC11).</li><li>Confianza institucional (QC8).</li></ul></div>
-    <div class="panel"><h3>Pendiente</h3><ul class="small"><li>Validación final de la matriz contra el informe.</li><li>Comparación 2025–2026 por país y por dimensión.</li><li>Ranking de denuncia y barreras para denunciar.</li><li>Análisis por dimensiones y redacción.</li><li>Diez visualizaciones propias.</li><li>Sustitución de la ficha por el estudio completo.</li></ul></div>
+    <div class="panel"><h3>Lo que más pesa</h3><p class="small">Demostrar los hechos (36 %), la falta de protección (32 %) y la impunidad percibida (32 %) concentran las respuestas en España. La UE-27 prioriza más la dificultad de prueba (44 %).</p></div>
+    <div class="panel"><h3>Lo que menos</h3><p class="small">Solo el 8 % cita «nadie quiere traicionar», 11 pp menos que la UE-27. El miedo a problemas con la policía o las autoridades sube 5 pp respecto a 2025 y queda 5 pp por encima de la UE-27.</p></div>
   </div>
 </section>
 <section class="page-section">
-  <div class="sectionhead"><div><p class="eyebrow">03 · Fuente y límites</p><h2>Un dato oficial, tres capas que no se mezclan.</h2></div></div>
+  <div class="sectionhead"><div><p class="eyebrow">05 · Reconstrucción en curso</p><h2>Treinta indicadores, cuatro dimensiones y una pregunta.</h2></div><p class="lede">La matriz de extracción ya cubre percepción, experiencia, instituciones, política y economía, tolerancia, denuncia y confianza. La página publicará el análisis completo cuando esté validado.</p></div>
+  <div class="two-col">
+    <div class="panel"><h3>Ya extraído</h3><ul class="small"><li>Percepción y evolución (QC2).</li><li>Afectación personal, experiencia y conocimiento indirecto.</li><li>Instituciones y partidos (QC4, QC12a).</li><li>Política y economía (QC12a).</li><li>Tolerancia (QC1T).</li><li>Denuncia (QC11).</li><li>Confianza institucional (QC8).</li></ul></div>
+    <div class="panel"><h3>Pendiente</h3><ul class="small"><li>Validación final de la matriz contra el informe.</li><li>Comparación 2025–2026 por país y por dimensión.</li><li>Análisis por dimensiones y redacción.</li><li>Diez visualizaciones propias.</li><li>Sustitución de la ficha por el estudio completo.</li></ul></div>
+  </div>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">06 · Fuente y límites</p><h2>Un dato oficial, tres capas que no se mezclan.</h2></div></div>
   <div class="note-box"><strong>Fuente primaria.</strong> <a href="{SOURCE}" target="_blank" rel="noopener">Ficha oficial SP573</a> · <a href="{FACTSHEET_ES}" target="_blank" rel="noopener">Factsheet España (ES/EN)</a> · <a href="{REPORT}" target="_blank" rel="noopener">Informe EN</a> · DOI <code>{DOI}</code>. Los PDF originales no se redistribuyen; se conservan fuera de la web con su hash.</div>
 </section>
 </main>'''
@@ -297,5 +306,52 @@ def paired_bars_svg() -> str:
         parts.append(f'<text x="{left+bar_w+8}" y="{y0+31}" font-size="9.5" fill="#69777a">{ue_v} %</text>')
     parts.append(f'<text x="{left}" y="{height-10}" font-size="9" fill="#69777a">0 %</text>')
     parts.append(f'<text x="{left+bar_w}" y="{height-10}" text-anchor="end" font-size="9" fill="#69777a">100 %</text>')
+    parts.append("</g></svg>")
+    return "".join(parts)
+
+
+def denuncia_svg() -> str:
+    """Dumbbell de barreras para denunciar, España frente a UE-27."""
+    labels = {
+        "SP573-16": "Difícil demostrar los hechos",
+        "SP573-17": "Falta de protección",
+        "SP573-18": "No se castiga a los responsables",
+        "SP573-19": "No sabe dónde denunciar",
+        "SP573-20": "Miedo a problemas con la policía",
+        "SP573-21": "Todos lo saben y nadie denuncia",
+        "SP573-22": "Nadie quiere traicionar",
+        "SP573-23": "No merece la pena el esfuerzo",
+    }
+    with (ROOT / "data" / "processed" / "sp573-matriz.csv").open(encoding="utf-8", newline="") as fh:
+        rows = [r for r in csv.DictReader(fh) if r["id"] in labels]
+    rows.sort(key=lambda r: int(r["espana_2026"]), reverse=True)
+    width, height = 780, 500
+    left, right, top, row_h = 230, 118, 54, 47
+    plot_w = width - left - right
+    def x(v: float) -> float:
+        return left + plot_w * v / 50
+    parts = [
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-labelledby="denuncia-title denuncia-desc">',
+        '<title id="denuncia-title">Barreras para denunciar corrupción, España y UE-27, 2026</title>',
+        '<desc id="denuncia-desc">Gráfico de puntos y líneas. Para cada barrera, el punto petróleo es la UE-27 y el punto ámbar España. La línea muestra la distancia entre ambos. España destaca en miedo a problemas con la policía y en «no merece la pena»; está por debajo en «nadie quiere traicionar».</desc>',
+        '<rect width="100%" height="100%" fill="#fffdf8"/>',
+        '<g font-family="Inter,system-ui,sans-serif">',
+        '<rect x="630" y="14" width="9" height="9" fill="#d99532"/><text x="644" y="22" font-size="9" fill="#69777a">España</text>',
+        '<rect x="694" y="14" width="9" height="9" fill="#123c46"/><text x="708" y="22" font-size="9" fill="#69777a">UE-27</text>',
+    ]
+    for tick in range(0, 51, 10):
+        xx = x(tick)
+        parts.append(f'<line x1="{xx:.1f}" y1="{top-5}" x2="{xx:.1f}" y2="{height-42}" stroke="#e7dfd1" stroke-width="1"/>')
+        parts.append(f'<text x="{xx:.1f}" y="{height-25}" text-anchor="middle" font-size="9" fill="#69777a">{tick} %</text>')
+    for i, row in enumerate(rows):
+        y = top + i * row_h
+        es_v, ue_v = int(row["espana_2026"]), int(row["ue27_2026"])
+        parts.append(f'<text x="4" y="{y+4}" font-size="10.5" fill="#1e292d">{esc(labels[row["id"]])}</text>')
+        parts.append(f'<line x1="{x(ue_v):.1f}" y1="{y:.1f}" x2="{x(es_v):.1f}" y2="{y:.1f}" stroke="#c9bfae" stroke-width="2"/>')
+        parts.append(f'<circle cx="{x(ue_v):.1f}" cy="{y:.1f}" r="4" fill="#123c46"><title>UE-27: {ue_v} %</title></circle>')
+        parts.append(f'<circle cx="{x(es_v):.1f}" cy="{y:.1f}" r="5.5" fill="#d99532" stroke="#fffdf8" stroke-width="1"><title>España: {es_v} %</title></circle>')
+        parts.append(f'<text x="{width-right+8}" y="{y+4}" font-size="10.5" font-weight="800" fill="#8a5a12">{es_v} %</text>')
+        parts.append(f'<text x="{width-right+52}" y="{y+4}" font-size="10" fill="#69777a">{ue_v} %</text>')
+    parts.append(f'<text x="{left}" y="20" font-size="10" font-weight="800" fill="#123c46" letter-spacing=".08em">BARRERAS PARA DENUNCIAR</text>')
     parts.append("</g></svg>")
     return "".join(parts)
