@@ -1,6 +1,6 @@
 {
   "version": "v0.4.0",
-  "updated": "2026-12-08",
+  "updated": "2026-12-10",
   "license": {
     "code": "AGPL-3.0",
     "analysis": "CC BY 4.0"
@@ -198,6 +198,32 @@
         "json": "/data/v1/vivienda-2026.json",
         "rows": 110
       }
+    },
+    {
+      "id": "eurobarometer-573",
+      "title": "Eurobarómetro SP573 · corrupción 2026",
+      "kind": "context",
+      "page": "/estudios/eurobarometer-573.html",
+      "source": "Comisión Europea",
+      "hashes": {
+        "SP573_factsheet_ES_en.pdf": {
+          "bytes": 1138041,
+          "sha256": "b741028ca8d5653df31e76192aa2dc55724e60463eb8ad0caa73d7af2fe168db",
+          "url": "https://europa.eu/eurobarometer/surveys/detail/3693"
+        },
+        "SP573_data_annex_EN.pdf": {
+          "bytes": 924435,
+          "sha256": "9026f5cceb3f577e0f3efa784f4b698b127733e37fa09ecf3c231529549ab003",
+          "url": "https://europa.eu/eurobarometer/surveys/detail/3693"
+        }
+      },
+      "dataset": {
+        "title": "Eurobarómetro SP573 · corrupción 2026",
+        "source": "Comisión Europea",
+        "csv": "/data/v1/eurobarometer-573-2026.csv",
+        "json": "/data/v1/eurobarometer-573.json",
+        "rows": 10
+      }
     }
   ],
   "datasets": {
@@ -228,6 +254,13 @@
       "csv": "/data/v1/vivienda-2026-agregados.csv",
       "json": "/data/v1/vivienda-2026.json",
       "rows": 110
+    },
+    "eurobarometer-573": {
+      "title": "Eurobarómetro SP573 · corrupción 2026",
+      "source": "Comisión Europea",
+      "csv": "/data/v1/eurobarometer-573-2026.csv",
+      "json": "/data/v1/eurobarometer-573.json",
+      "rows": 10
     }
   },
   "release": "/data/releases/0.4.0/estudios.json"

@@ -1,0 +1,119 @@
+{
+  "version": "v0.4.0",
+  "id": "eurobarometer-573",
+  "title": "Eurobarómetro SP573 · corrupción 2026",
+  "source": "Comisión Europea",
+  "updated": "2026-12-10",
+  "rows": [
+    {
+      "estudio": "SP573",
+      "pregunta": "QC2",
+      "indicador": "Corrupción extendida",
+      "categoria": "España",
+      "valor": "92",
+      "unidad": "%",
+      "base": "1017",
+      "ponderacion": "PESO UE27",
+      "procedencia": "Eurobarómetro SP573, feb–mar 2026"
+    },
+    {
+      "estudio": "SP573",
+      "pregunta": "QC2",
+      "indicador": "Corrupción extendida",
+      "categoria": "UE-27",
+      "valor": "71",
+      "unidad": "%",
+      "base": "26494",
+      "ponderacion": "PESO UE27",
+      "procedencia": "Eurobarómetro SP573, feb–mar 2026"
+    },
+    {
+      "estudio": "SP573",
+      "pregunta": "QC12a.4",
+      "indicador": "Afectación personal",
+      "categoria": "España",
+      "valor": "53",
+      "unidad": "%",
+      "base": "1017",
+      "ponderacion": "PESO UE27",
+      "procedencia": "Eurobarómetro SP573, feb–mar 2026"
+    },
+    {
+      "estudio": "SP573",
+      "pregunta": "QC12a.4",
+      "indicador": "Afectación personal",
+      "categoria": "UE-27",
+      "valor": "30",
+      "unidad": "%",
+      "base": "26494",
+      "ponderacion": "PESO UE27",
+      "procedencia": "Eurobarómetro SP573, feb–mar 2026"
+    },
+    {
+      "estudio": "SP573",
+      "pregunta": "QC12a",
+      "indicador": "Corrupción en instituciones nacionales",
+      "categoria": "España",
+      "valor": "90",
+      "unidad": "%",
+      "base": "1017",
+      "ponderacion": "PESO UE27",
+      "procedencia": "Eurobarómetro SP573, feb–mar 2026"
+    },
+    {
+      "estudio": "SP573",
+      "pregunta": "QC12a",
+      "indicador": "Corrupción en instituciones nacionales",
+      "categoria": "UE-27",
+      "valor": "76",
+      "unidad": "%",
+      "base": "26494",
+      "ponderacion": "PESO UE27",
+      "procedencia": "Eurobarómetro SP573, feb–mar 2026"
+    },
+    {
+      "estudio": "SP573",
+      "pregunta": "QC12a",
+      "indicador": "Corrupción en instituciones locales o regionales",
+      "categoria": "España",
+      "valor": "85",
+      "unidad": "%",
+      "base": "1017",
+      "ponderacion": "PESO UE27",
+      "procedencia": "Eurobarómetro SP573, feb–mar 2026"
+    },
+    {
+      "estudio": "SP573",
+      "pregunta": "QC12a",
+      "indicador": "Corrupción en instituciones locales o regionales",
+      "categoria": "UE-27",
+      "valor": "74",
+      "unidad": "%",
+      "base": "26494",
+      "ponderacion": "PESO UE27",
+      "procedencia": "Eurobarómetro SP573, feb–mar 2026"
+    },
+    {
+      "estudio": "SP573",
+      "pregunta": "QC4",
+      "indicador": "Sobornos y abuso entre partidos políticos",
+      "categoria": "España",
+      "valor": "75",
+      "unidad": "%",
+      "base": "1017",
+      "ponderacion": "PESO UE27",
+      "procedencia": "Eurobarómetro SP573, feb–mar 2026"
+    },
+    {
+      "estudio": "SP573",
+      "pregunta": "QC4",
+      "indicador": "Sobornos y abuso entre partidos políticos",
+      "categoria": "UE-27",
+      "valor": "53",
+      "unidad": "%",
+      "base": "26494",
+      "ponderacion": "PESO UE27",
+      "procedencia": "Eurobarómetro SP573, feb–mar 2026"
+    }
+  ]
+}

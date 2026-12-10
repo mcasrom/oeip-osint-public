@@ -14,6 +14,7 @@ PAGES = [
     "estudios/tic-ia-2026.html",
     "estudios/epa-3t-2026.html",
     "estudios/vivienda-2026.html",
+    "estudios/eurobarometer-573.html",
     "investigaciones.html",
     "fichas.html",
     "reproducibilidad.html",
@@ -49,12 +50,12 @@ class WebShellTest(unittest.TestCase):
             scripts = re.findall(r"<script\b[^>]*>", text, re.I)
             self.assertTrue(scripts, page)
             for tag in scripts:
-                self.assertTrue("application/ld+json" in tag or 'src="/pwa.js"' in tag, page)
+                self.assertTrue("application/ld+json" in tag or 'src="/pwa.js"' in tag or 'src="/assets/study-sort.js"' in tag, page)
             self.assertNotIn('<script src="http', text.lower(), page)
 
     def test_home_keeps_blocked_state(self) -> None:
         text = (WEB / "index.html").read_text(encoding="utf-8")
-        self.assertIn("5</b> análisis publicados", text)
+        self.assertIn("6</b> análisis publicados", text)
         self.assertIn("No hay evaluación electoral del 29N", text)
         self.assertIn("1</b> evaluación 2023", text)
         self.assertIn("1</b> metodológica", text)
@@ -202,7 +203,7 @@ class WebShellTest(unittest.TestCase):
         text = (WEB / "fichas.html").read_text(encoding="utf-8")
         for needle in ("Ficha técnica comparada", "Universo", "Muestra", "Campo", "Modo", "Error", "Ponderación", "No respuesta", "No consta"):
             self.assertIn(needle, text)
-        for page in ("vivienda-2026", "cis-3586", "cis-3574", "tic-ia-2026", "epa-3t-2026"):
+        for page in ("vivienda-2026", "cis-3586", "cis-3574", "tic-ia-2026", "epa-3t-2026", "eurobarometer-573"):
             self.assertIn(f"/estudios/{page}.html", text)
 
     def test_next_studies_are_bounded_and_sourced(self) -> None:
@@ -299,7 +300,7 @@ class WebShellTest(unittest.TestCase):
 
     def test_no_electoral_json_is_served(self) -> None:
         served = [p for p in WEB.rglob("*") if p.is_file() and p.suffix == ".json"]
-        allowed = {WEB / "data" / "v1" / name for name in ("estudios.json", "manifest.json", "diccionario.json", "cis-3574.json", "tic-2026.json", "epa-3t-2026.json", "vivienda-2026.json")}
+        allowed = {WEB / "data" / "v1" / name for name in ("estudios.json", "manifest.json", "diccionario.json", "cis-3574.json", "tic-2026.json", "epa-3t-2026.json", "vivienda-2026.json", "eurobarometer-573.json")}
         for version in ("0.3.0", "0.4.0"):
             release = WEB / "data" / "releases" / version
             if release.exists():
@@ -316,8 +317,8 @@ class WebShellTest(unittest.TestCase):
     def test_data_v1_index_is_present(self) -> None:
         import json
         payload = json.loads((WEB / "data/v1/estudios.json").read_text(encoding="utf-8"))
-        self.assertEqual(payload["updated"], "2026-12-08")
-        self.assertEqual(len(payload["studies"]), 5)
+        self.assertEqual(payload["updated"], "2026-12-10")
+        self.assertEqual(len(payload["studies"]), 6)
         self.assertIn("datasets", payload)
         self.assertEqual(payload["version"], "v0.4.0")
         for name in ("cis-3574", "tic-2026", "epa-3t-2026", "vivienda-2026"):
@@ -354,6 +355,13 @@ class WebShellTest(unittest.TestCase):
         self.assertIn('id="citar"', data)
         self.assertIn("10.5281/zenodo.25003072", data)
         self.assertIn("sha256sum", data)
+
+    def test_eurobarometer_573_is_context_not_evaluation(self) -> None:
+        text = (WEB / "estudios/eurobarometer-573.html").read_text(encoding="utf-8")
+        for needle in ("Eurobarómetro SP573", "92 %", "71 %", "53 %", "30 %", "1.017", "26.494", "10.2838/8867731", "no evaluación electoral"):
+            self.assertIn(needle, text)
+        self.assertIn("europa.eu/eurobarometer/surveys/detail/3693", text)
+        self.assertIn("/data/v1/eurobarometer-573-2026.csv", text)
 
     def test_social_preview_and_canonical(self) -> None:
         for page in PAGES:

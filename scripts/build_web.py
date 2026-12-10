@@ -239,7 +239,7 @@ def index_page() -> str:
         <p class="kicker">Investigación independiente · análisis público</p>
         <h1>Vivienda, encuestas e indicadores públicos, <em>leídos con método.</em></h1>
         <p>Analizo vivienda, encuestas, indicadores y estadísticas públicas sin convertirlos en pronósticos. Separo lo que una fuente declara, lo que un organismo estima y lo que finalmente ocurre. Primero el expediente documental; después, si procede, la evaluación.</p>
-        <div class="meta"><span><b>5</b> análisis publicados</span><span><b>2</b> en preparación</span><span><b>1</b> evaluación 2023</span><span><b>1</b> metodológica</span><span><b>0</b> del 29N</span></div>
+        <div class="meta"><span><b>6</b> análisis publicados</span><span><b>2</b> en preparación</span><span><b>1</b> evaluación 2023</span><span><b>1</b> metodológica</span><span><b>0</b> del 29N</span></div>
         <div class="hero-actions"><a class="btn primary" href="/estudios/vivienda-2026.html">Abrir vivienda 2026</a><a class="btn ghost" href="/estudios/cis-3574.html">Ver análisis 3574</a><a class="btn ghost" href="/casos/29n.html">Caso 29N</a><a class="btn ghost" href="/glosario.html">Glosario</a></div>
       </div>
       <aside class="signal" aria-label="Datos publicados">
@@ -249,7 +249,7 @@ def index_page() -> str:
         <div class="row"><span class="label"><a href="/evaluaciones/electoral-cis-3411-2023.html">Evaluación 2023 · CIS 3411</a></span><span class="value">1</span></div>
         <div class="row"><span class="label"><a href="/evaluaciones/metodologica-cis-3574.html">Evaluación metodológica</a></span><span class="value">1</span></div>
         <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="note"><a href="/evaluaciones.html">1 electoral de 2023 · 1 metodológica</a> · <a href="/estudios.html">5 análisis</a> · <strong>29N: 0</strong>.</p>
+        <p class="note"><a href="/evaluaciones.html">1 electoral de 2023 · 1 metodológica</a> · <a href="/estudios.html">6 análisis</a> · <strong>29N: 0</strong>.</p>
         <p class="note"><strong>Fuente y corte:</strong> EPA 3T 2026 (INE, 27-oct); TIC-H 2026 (INE, uso declarado de IA, 11-nov); CIS 3586 (interés político, campo 30-oct–11-nov). No son indicadores comparables entre sí.</p>
       </aside>
     </div>
@@ -260,38 +260,44 @@ def index_page() -> str:
 <main>
   <section class="page-section">
     <div class="wrap">
-      <div class="sectionhead"><div><p class="eyebrow">01 · Expedientes</p><h2>Cinco documentos reales, cinco lecturas.</h2></div><p class="lede">La vivienda analiza precios, renta y territorio; el 3586 es contexto documental; el 3574, salud pública con microdatos; el TIC 2026 se cruza con el 3586; y la EPA 3T 2026 analiza empleo.</p></div>
-      <a class="doc-row" href="/estudios/vivienda-2026.html" style="border:1px solid var(--line)">
+      <div class="sectionhead"><div><p class="eyebrow">01 · Expedientes</p><h2>Seis documentos reales, seis lecturas.</h2></div><p class="lede">La vivienda analiza precios, renta y territorio; el 3586 es contexto documental; el 3574, salud pública con microdatos; el TIC 2026 se cruza con el 3586; y la EPA 3T 2026 analiza empleo.</p></div>
+      <a class="doc-row" data-interest="1" data-publicado="2026-12-08" data-datos="2026-09-30" data-tipo="analisis" href="/estudios/vivienda-2026.html" style="border:1px solid var(--line)">
         <span><span class="doc-title">Vivienda 2026 · precios, renta y territorio</span><span class="doc-sub">IPV 3T 2026 · renta de los hogares · coste salarial</span></span>
         <span class="doc-meta"><span class="badge ok">Fuente verificada</span></span>
         <span class="doc-meta">INE · 4-dic-2026</span>
         <span class="doc-type">Ver vivienda →</span>
       </a>
-      <a class="doc-row" href="/estudios/cis-3586.html" style="border:1px solid var(--line)">
+      <a class="doc-row" data-interest="4" data-publicado="2026-12-03" data-datos="2026-11-11" data-tipo="contexto" href="/estudios/cis-3586.html" style="border:1px solid var(--line)">
         <span><span class="doc-title">CIS 3586 · Encuesta sobre tendencias sociales (VI)</span><span class="doc-sub">PDF y Excel originales · SHA-256 verificado</span></span>
         <span class="doc-meta"><span class="badge ok">Documental verificado</span></span>
         <span class="doc-meta">Campo 30-oct → 11-nov-2026</span>
         <span class="doc-type">Ver contexto 3586 →</span>
       </a>
-      <a class="doc-row" href="/estudios/cis-3574.html" style="border:1px solid var(--line)">
+      <a class="doc-row" data-interest="3" data-publicado="2026-07-26" data-datos="2026-07-24" data-tipo="analisis" href="/estudios/cis-3574.html" style="border:1px solid var(--line)">
         <span><span class="doc-title">CIS 3574 · Barómetro Sanitario 2026 (2.ª oleada)</span><span class="doc-sub">Análisis con microdatos · tablas y gráficos propios</span></span>
         <span class="doc-meta"><span class="badge ok">Documental verificado</span></span>
         <span class="doc-meta">Campo 21 → 24-jul-2026</span>
         <span class="doc-type">Ver análisis 3574 →</span>
       </a>
-      <a class="doc-row" href="/estudios/tic-ia-2026.html" style="border:1px solid var(--line)">
+      <a class="doc-row" data-interest="5" data-publicado="2026-12-08" data-datos="2026-11-11" data-tipo="analisis" href="/estudios/tic-ia-2026.html" style="border:1px solid var(--line)">
         <span><span class="doc-title">TIC 2026 + CIS 3586 · IA, uso y expectativas</span><span class="doc-sub">Uso declarado de IA generativa frente a expectativas sobre robots</span></span>
         <span class="doc-meta"><span class="badge ok">Fuente verificada</span></span>
         <span class="doc-meta">INE · 11-nov-2026</span>
         <span class="doc-type">Ver uso de IA →</span>
       </a>
-      <a class="doc-row" href="/estudios/epa-3t-2026.html" style="border:1px solid var(--line)">
+      <a class="doc-row" data-interest="6" data-publicado="2026-12-08" data-datos="2026-09-30" data-tipo="analisis" href="/estudios/epa-3t-2026.html" style="border:1px solid var(--line)">
         <span><span class="doc-title">EPA 3T 2026 · empleo, paro y hogares</span><span class="doc-sub">Ocupación, actividad, sectores, contratos y territorio</span></span>
         <span class="doc-meta"><span class="badge ok">Fuente verificada</span></span>
         <span class="doc-meta">INE · 27-oct-2026</span>
         <span class="doc-type">Ver paro por CCAA →</span>
       </a>
-      <p class="source-line" style="margin-top:14px">No hay evaluación electoral del 29N: faltan escrutinio oficial y candidaturas. La evaluación electoral publicada es la de 2023 (CIS 3411); no es una evaluación del 29N. Los cinco análisis ya están publicados; el CIS 3586 es contexto, no estimación.</p>
+      <a class="doc-row" data-interest="2" data-publicado="2026-12-10" data-datos="2026-03-01" data-tipo="contexto" href="/estudios/eurobarometer-573.html" style="border:1px solid var(--line)">
+        <span><span class="doc-title">Eurobarómetro SP573 · corrupción percibida y sufrida</span><span class="doc-sub">Comisión Europea · 26.494 entrevistas UE-27 · 1.017 en España</span></span>
+        <span class="doc-meta"><span class="badge ok">Documental verificado</span></span>
+        <span class="doc-meta">Campo feb–mar 2026</span>
+        <span class="doc-type">Ver Eurobarómetro →</span>
+      </a>
+      <p class="source-line" style="margin-top:14px">No hay evaluación electoral del 29N: faltan escrutinio oficial y candidaturas. La evaluación electoral publicada es la de 2023 (CIS 3411); no es una evaluación del 29N. Los seis análisis ya están publicados; el CIS 3586 es contexto, no estimación.</p>
     </div>
   </section>
   <section class="page-section">
@@ -333,42 +339,58 @@ def estudios_page(rows: list[dict]) -> str:
     doc = ""
     if row:
         doc = f'''
-<a class="doc-row" href="/estudios/vivienda-2026.html" style="border:1px solid var(--line)">
+<a class="doc-row" data-interest="1" data-publicado="2026-12-08" data-datos="2026-09-30" data-tipo="analisis" href="/estudios/vivienda-2026.html" style="border:1px solid var(--line)">
   <span><span class="doc-title">Vivienda en España 2026 · precios, renta y territorio</span><span class="doc-sub">INE · IPV 3T 2026 + ECV 2025 + ETCL 2025</span></span>
   <span class="doc-meta"><span class="badge ok">Fuente verificada</span></span>
   <span class="doc-meta"><span class="badge analysis">Análisis</span> <span class="badge">No evaluación electoral</span></span>
   <span class="doc-type">Ver vivienda →</span>
 </a>
-<a class="doc-row" href="/estudios/cis-3586.html" style="border:1px solid var(--line)">
+<a class="doc-row" data-interest="4" data-publicado="2026-12-03" data-datos="2026-11-11" data-tipo="contexto" href="/estudios/cis-3586.html" style="border:1px solid var(--line)">
   <span><span class="doc-title">{esc(row["titulo"])}</span><span class="doc-sub">Estudio {esc(row["estudio"])} · {esc(row["tipo"])} · {esc(row["ambito"])}</span></span>
   <span class="doc-meta"><span class="badge ok">Documental verified</span></span>
   <span class="doc-meta"><span class="badge context">Contexto</span> <span class="badge">Evaluación no aplica</span></span>
   <span class="doc-type">Ver contexto 3586 →</span>
 </a>
-<a class="doc-row" href="/estudios/cis-3574.html" style="border:1px solid var(--line)">
+<a class="doc-row" data-interest="3" data-publicado="2026-07-26" data-datos="2026-07-24" data-tipo="analisis" href="/estudios/cis-3574.html" style="border:1px solid var(--line)">
   <span><span class="doc-title">Barómetro Sanitario 2026 · segunda oleada</span><span class="doc-sub">Estudio 3574 · salud pública · análisis con microdatos</span></span>
   <span class="doc-meta"><span class="badge ok">Documental verified</span></span>
   <span class="doc-meta"><span class="badge analysis">Análisis</span> <span class="badge">Evaluación no aplica</span></span>
   <span class="doc-type">Ver análisis 3574 →</span>
 </a>
-<a class="doc-row" href="/estudios/tic-ia-2026.html" style="border:1px solid var(--line)">
+<a class="doc-row" data-interest="5" data-publicado="2026-12-08" data-datos="2026-11-11" data-tipo="analisis" href="/estudios/tic-ia-2026.html" style="border:1px solid var(--line)">
   <span><span class="doc-title">TIC 2026 + CIS 3586 · IA, uso y expectativas</span><span class="doc-sub">INE + CIS · comparación agregada de uso y expectativas</span></span>
   <span class="doc-meta"><span class="badge ok">Documental verified</span></span>
   <span class="doc-meta"><span class="badge analysis">Análisis</span> <span class="badge">No evaluación electoral</span></span>
   <span class="doc-type">Ver uso de IA →</span>
 </a>
-<a class="doc-row" href="/estudios/epa-3t-2026.html" style="border:1px solid var(--line)">
+<a class="doc-row" data-interest="6" data-publicado="2026-12-08" data-datos="2026-09-30" data-tipo="analisis" href="/estudios/epa-3t-2026.html" style="border:1px solid var(--line)">
   <span><span class="doc-title">EPA 3T 2026 · empleo, paro y hogares</span><span class="doc-sub">INE · encuesta trimestral · no registro administrativo</span></span>
   <span class="doc-meta"><span class="badge ok">Documental verified</span></span>
   <span class="doc-meta"><span class="badge analysis">Análisis</span> <span class="badge">No evaluación electoral</span></span>
   <span class="doc-type">Ver paro por CCAA →</span>
+</a>
+<a class="doc-row" data-interest="2" data-publicado="2026-12-10" data-datos="2026-03-01" data-tipo="contexto" href="/estudios/eurobarometer-573.html" style="border:1px solid var(--line)">
+  <span><span class="doc-title">Eurobarómetro SP573 · corrupción percibida y sufrida</span><span class="doc-sub">Comisión Europea · 26.494 entrevistas UE-27 · España 1.017</span></span>
+  <span class="doc-meta"><span class="badge ok">Documental verificado</span></span>
+  <span class="doc-meta"><span class="badge context">Contexto</span> <span class="badge">No evaluación</span></span>
+  <span class="doc-type">Ver Eurobarómetro →</span>
 </a>'''
     body = pagehero("01 · Estudios", "Expedientes documentales.", "Cada ficha conserva la fuente original, el campo, la muestra, los documentos y sus hashes. Un expediente verificado como contexto no es un estudio evaluable.", 'Inicio <span>/</span> Estudios') + f'''
 <section class="page-section">
-  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Estado de la colección</strong><span>5 expedientes documentales · 1 evaluación electoral · 1 evaluación metodológica.</span></div></div>
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Estado de la colección</strong><span>6 expedientes documentales · 1 evaluación electoral · 1 evaluación metodológica.</span></div></div>
   <p class="source-line" style="margin-bottom:12px"><a href="/fichas.html">Ver la ficha técnica comparada</a> · universo, muestra, campo, modo, error, ponderación y no respuesta. <a href="/reproducibilidad.html">Cómo se obtuvo cada cálculo</a>.</p>
-  {doc}
-  <a class="doc-row" href="/casos/29n.html" style="border:1px solid var(--line)">
+  <div class="study-sort" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0">
+    <label for="study-sort" class="small"><strong>Ordenar por:</strong></label>
+    <select id="study-sort" style="padding:8px 10px;border:1px solid var(--line);background:var(--white);font:inherit">
+      <option value="interes">Interés editorial</option>
+      <option value="publicado">Publicación · más reciente</option>
+      <option value="datos">Datos · más reciente</option>
+      <option value="tipo">Tipo</option>
+    </select>
+    <span class="small">Por defecto: interés editorial. «Más leído» no se incluye hasta tener analítica por estudio.</span>
+  </div>
+  <div class="doc-list" id="study-list">{doc}</div>
+  <a class="doc-row" data-interest="99" href="/casos/29n.html" style="border:1px solid var(--line)">
     <span><span class="doc-title">Caso 29N · preelectoral CIS 3584 y último barómetro</span><span class="doc-sub">Estimación, voto directo y agenda · caso provisional, sin evaluación</span></span>
     <span class="doc-meta"><span class="badge context">Provisional</span></span>
     <span class="doc-meta">CIS · 2026</span>
@@ -380,6 +402,7 @@ def estudios_page(rows: list[dict]) -> str:
   <div class="sectionhead"><div><p class="eyebrow">Estudios evaluables</p><h2>Ahora mismo: ninguno.</h2></div><p class="lede">Los estudios electorales de 2015–2023 siguen en estado provisional. No se convierten en evaluaciones por el hecho de existir en el inventario.</p></div>
   <div class="empty-large"><div class="ring">◌</div><strong>Sin estudios electorales verificados</strong><span>La colección se completará cuando cada estudio tenga fuente, campo, muestra, tipo y estado de evaluación documentados.</span></div>
 </section>
+<script src="/assets/study-sort.js" defer></script>
 </main>'''
     return layout("Estudios", "Expedientes documentales OEIP: Vivienda 2026, CIS 3586, CIS 3574, TIC 2026 + CIS 3586 y EPA 3T 2026; sin evaluación electoral.", body, "/estudios.html")
 
@@ -754,17 +777,18 @@ def metodologia_page() -> str:
 def datos_page() -> str:
     body = pagehero("05 · Datos y descargas", "Lo que se publica y lo que se conserva.", "Publico agregados reproducibles de los análisis y conservo fuera de la web los PDF, Excel y microdatos originales. Un CSV agregado no es un microdato: no contiene filas individuales.", 'Inicio <span>/</span> Datos y descargas') + '''
 <section class="page-section">
-  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Descarga pública · cinco estudios</strong><span>Los CSV y JSON contienen agregados que sostienen las tablas y los gráficos. No contienen respuestas individuales ni identificadores.</span></div></div>
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Descarga pública · seis estudios</strong><span>Los CSV y JSON contienen agregados que sostienen las tablas y los gráficos. No contienen respuestas individuales ni identificadores.</span></div></div>
   <div class="table-wrap"><table class="data-table">
     <thead><tr><th>Recurso</th><th>Contenido</th><th>Formato</th><th>Acceso</th></tr></thead>
     <tbody>
-      <tr><td><strong>Índice de datos</strong><br><span class="badge ok">v1</span></td><td>Metadatos de los cinco estudios, enlaces, estados y hashes.</td><td><a href="/data/v1/estudios.json">JSON</a> · <a href="/data/v1/manifest.json">Manifest</a></td><td>Público</td></tr>
+      <tr><td><strong>Índice de datos</strong><br><span class="badge ok">v1</span></td><td>Metadatos de los seis estudios, enlaces, estados y hashes.</td><td><a href="/data/v1/estudios.json">JSON</a> · <a href="/data/v1/manifest.json">Manifest</a></td><td>Público</td></tr>
       <tr><td><strong>Diccionario de variables</strong><br><span class="badge ok">v1</span></td><td>Columnas de los CSV, unidades y ponderación.</td><td><a href="/data/v1/diccionario.json">JSON</a></td><td>Público</td></tr>
       <tr><td><strong>Release 0.4.0</strong><br><span class="badge ok">recuperable</span></td><td>Copia congelada de los datos v1 y su manifiesto.</td><td><a href="/data/releases/0.4.0/estudios.json">JSON</a></td><td>Público</td></tr>
       <tr><td><strong>Vivienda 2026 · agregados</strong><br><span class="badge ok">publicado</span></td><td>IPV, tipos de vivienda, CCAA, renta de los hogares y coste salarial.</td><td><a href="/data/v1/vivienda-2026-agregados.csv" download>CSV</a> · <a href="/data/v1/vivienda-2026.json">JSON</a></td><td>Público</td></tr>
       <tr><td><strong>CIS 3574 · agregados</strong><br><span class="badge ok">publicado</span></td><td>Valoración, esperas, acceso, especializada, público/privado, IA y CCAA; base y ponderación por fila.</td><td><a href="/data/v1/cis-3574-agregados.csv" download>CSV</a> · <a href="/data/v1/cis-3574.json">JSON</a></td><td>Público</td></tr>
       <tr><td><strong>TIC 2026 + CIS 3586 · agregados</strong><br><span class="badge ok">publicado</span></td><td>Uso de IA, edad, estudios, habilidades y expectativas sobre robots.</td><td><a href="/data/v1/ine-tic-2026-agregados.csv" download>CSV</a> · <a href="/data/v1/tic-2026.json">JSON</a></td><td>Público</td></tr>
       <tr><td><strong>EPA 3T 2026 · agregados</strong><br><span class="badge ok">publicado</span></td><td>Ocupación, paro, actividad, sectores, hogares y tasas por CCAA.</td><td><a href="/data/v1/ine-epa-3t-2026-agregados.csv" download>CSV</a> · <a href="/data/v1/epa-3t-2026.json">JSON</a></td><td>Público</td></tr>
+      <tr><td><strong>Eurobarómetro SP573 · agregados</strong><br><span class="badge ok">publicado</span></td><td>Percepción, afectación personal e instituciones en España y UE-27; base y pregunta por fila.</td><td><a href="/data/v1/eurobarometer-573-2026.csv" download>CSV</a> · <a href="/data/v1/eurobarometer-573.json">JSON</a></td><td>Público</td></tr>
       <tr><td><strong>CIS 3586 · contexto</strong><br><span class="badge context">sin dataset</span></td><td>Resultados analizados en el expediente; no se publica como CSV mientras no se cierre su ficha de datos.</td><td>—</td><td>Expediente</td></tr>
       <tr><td><strong>Originales y microdatos</strong><br><span class="badge blocked">no servidos</span></td><td>PDF, Excel, ZIP y microdatos de CIS/Sanidad.</td><td>—</td><td>Fuente oficial / archivo interno</td></tr>
     </tbody>
@@ -806,6 +830,7 @@ def datos_page() -> str:
                 ("CIS 3574", "/data/v1/cis-3574-agregados.csv"),
                 ("TIC 2026 + CIS 3586", "/data/v1/ine-tic-2026-agregados.csv"),
                 ("EPA 3T 2026", "/data/v1/ine-epa-3t-2026-agregados.csv"),
+                ("Eurobarómetro SP573", "/data/v1/eurobarometer-573-2026.csv"),
             ]
         ],
     }
@@ -816,7 +841,7 @@ def datos_page() -> str:
 
 def tarjetas_page() -> str:
     cards = [
-        ("oeip.png", "OEIP · cinco análisis", "Portada del observatorio: análisis de vivienda, encuestas, TIC y EPA.", "/estudios.html", "Elaboración OEIP · CC BY 4.0"),
+        ("oeip.png", "OEIP · seis análisis", "Portada del observatorio: análisis de vivienda, encuestas, TIC y EPA.", "/estudios.html", "Elaboración OEIP · CC BY 4.0"),
         ("vivienda-2026.png", "Vivienda 2026", "IPV 11,9 % anual; segunda mano 12,1 %. Precios, renta y presión territorial.", "/estudios/vivienda-2026.html", "INE IPV 3T 2026 · ECV 2025 · ETCL"),
         ("cis-3574.png", "CIS 3574 · sanidad", "Valoración, listas de espera, acceso y IA con 2.644 entrevistas.", "/estudios/cis-3574.html", "CIS 3574 · campo 21–24 jul 2026"),
         ("cis-3586.png", "CIS 3586 · contexto", "Confianza, empleo y tecnología en una muestra de 8.044 personas.", "/estudios/cis-3586.html", "CIS 3586 · campo 30 oct–11 nov 2026"),
@@ -951,11 +976,12 @@ def fichas_page() -> str:
         ("CIS 3574", "/estudios/cis-3574.html", "Encuesta transversal", "18 años y más residentes", "2.644 · 2.600 diseñadas", "21–24 jul 2026", "CATI", "±1,9 %", "PESO / PESOCCAA", "No consta en la ficha", "CIS / Sanidad"),
         ("TIC 2026 + CIS 3586", "/estudios/tic-ia-2026.html", "Encuesta", "16–74 años", "26.858 viviendas teóricas", "2026", "Telefónica e Internet", "No consta", "Ponderación INE", "No consta", "INE / CIS"),
         ("EPA 3T 2026", "/estudios/epa-3t-2026.html", "Encuesta de hogares", "16 años y más en viviendas familiares", "≈49.000 viviendas · ≈117.500 personas", "3T 2026", "No consta en la nota", "No oficial para la tasa; CV parados 1,77 % · activos 0,24 %", "Diseño EPA", "No consta", "INE"),
+        ("Eurobarómetro SP573", "/estudios/eurobarometer-573.html", "Encuesta de opinión", "15 años y más; UE-27", "26.494 UE-27 · 1.017 España", "5 feb–1 mar 2026", "Presencial; CAVI en algunos países", "No consta en esta ficha", "Peso UE-27", "No consta en la ficha", "Comisión Europea"),
     ]
     body = pagehero(
         "Ficha técnica comparada",
         "Qué se mide, con qué muestra y qué no consta.",
-        "Una misma tabla para los cinco análisis. «No consta» significa que el dato no aparece en la documentación consultada: no se inventa ni se deduce.",
+        "Una misma tabla para los seis análisis. «No consta» significa que el dato no aparece en la documentación consultada: no se inventa ni se deduce.",
         'Inicio <span>/</span> Fichas técnicas',
     ) + f'''
 <section class="page-section">
@@ -974,7 +1000,7 @@ def fichas_page() -> str:
   </div>
 </section>
 </main>'''
-    return layout("Fichas técnicas", "Ficha técnica comparada de los cinco análisis OEIP: universo, muestra, campo, modo, error, ponderación y límites.", body, "/fichas.html")
+    return layout("Fichas técnicas", "Ficha técnica comparada de los seis análisis OEIP: universo, muestra, campo, modo, error, ponderación y límites.", body, "/fichas.html")
 
 
 def caso_29n_page() -> str:
@@ -1064,6 +1090,7 @@ def reproducibilidad_page() -> str:
         ("CIS 3574", "cis-3574", "CIS 3574 · PDF de resultados, nota técnica y microdatos MD3574", "P1/P2 valoración; P5C acceso; P7A/P7B esperas; P7E especialista; P23 IA.", "18 años y más residentes en España.", "2.644 entrevistas; bases parciales declaradas en cada tabla.", "PESO del CIS; PESOCCAA para comunidades.", "N.S./N.C. incluidos en el denominador cuando la nota técnica lo indica.", "Porcentajes ponderados; medias sobre casos válidos; recálculo con microdatos.", "1 decimal; las diferencias con la nota se documentan.", "scripts/build_cis_3574.py", "/estudios/cis-3574.html"),
         ("TIC 2026 + CIS 3586", "tic", "INE · TIC-H 2026 (TICH2026.xlsx) y CIS 3586", "Uso de IA generativa; habilidades digitales; expectativas sobre robots y empleo.", "TIC: 16–74 años; CIS: 18 años y más.", "TIC: 26.858 viviendas teóricas; CIS: 8.044 entrevistas.", "Ponderación INE y PESO del CIS, por separado.", "No se cruzan individuos: son encuestas distintas con universos distintos.", "Descripción agregada de cada fuente; no se estima una asociación individual.", "1 decimal.", "scripts/build_ine_studies.py", "/estudios/tic-ia-2026.html"),
         ("EPA 3T 2026", "epa", "INE · EPA 3T 2026, nota de prensa y tablas provinciales", "Ocupados, parados, activos, tasa de paro, contratos, jornada y hogares.", "Población de 16 años y más en viviendas familiares.", "≈49.000 viviendas; ≈117.500 personas de muestra efectiva.", "Diseño EPA; cifras oficiales.", "No se dispone de microdato en esta ficha; se usan tablas oficiales.", "Tasas y variaciones oficiales; no se recalcula la EPA.", "2 decimales en tasas; 1 decimal en variaciones.", "scripts/build_ine_studies.py", "/estudios/epa-3t-2026.html"),
+        ("Eurobarómetro SP573", "eb573", "Comisión Europea · Special Eurobarometer SP573", "QC2 corrupción extendida; QC12a.4 afectación personal; QC12a instituciones; QC4 partidos.", "15 años y más; UE-27.", "26.494 UE-27; 1.017 España.", "Peso UE-27.", "No consta en esta ficha.", "Porcentajes ponderados; no se recalcula desde microdatos.", "Enteros publicados por la Comisión.", "scripts/build_eurobarometer.py", "/estudios/eurobarometer-573.html"),
     ]
     rows = []
     for name, anchor, source, variables, universe, sample, weight, missing, formula, rounding, code, page in items:
@@ -1085,7 +1112,7 @@ def reproducibilidad_page() -> str:
         "No es una promesa de replicación perfecta: es la cadena mínima entre fuente, variable, base, ponderación, fórmula y redondeo. Los microdatos y originales de terceros no se redistribuyen.",
         'Inicio <span>/</span> Cómo se obtuvo',
     ) + '<section class="page-section"><div class="note-box"><strong>Límite.</strong> Esta página documenta el procedimiento, pero no sustituye una auditoría externa ni una réplica independiente. Cuando el análisis usa tablas oficiales y no microdatos, se dice expresamente.</div><div class="note-box" style="margin-top:14px"><strong>Cómo verificar un hash.</strong> Descarga el documento de la fuente oficial enlazada en la ficha y ejecuta <code>sha256sum archivo.pdf</code>. Compara el resultado con el SHA-256 publicado. Los originales no se alojan en OEIP; si la fuente cambia, el hash no coincidirá.</div>' + ''.join(rows) + '</section></main>'
-    return layout("Cómo se obtuvo", "Trazabilidad metodológica de los cinco análisis OEIP: fuente, variable, base, ponderación, procedimiento y redondeo.", body, "/reproducibilidad.html")
+    return layout("Cómo se obtuvo", "Trazabilidad metodológica de los seis análisis OEIP: fuente, variable, base, ponderación, procedimiento y redondeo.", body, "/reproducibilidad.html")
 
 
 def investigaciones_page() -> str:
@@ -1285,6 +1312,12 @@ def rss_page() -> str:
             "Ficha documental del CIS 3586: contexto preelectoral verificado, sin estimación electoral ni evaluación.",
             "Tue, 08 Dec 2026 09:00:00 +0100",
         ),
+        (
+            "Eurobarómetro SP573: corrupción percibida y sufrida en España y la UE",
+            "https://oeip.pruebapublica.com/estudios/eurobarometer-573.html",
+            "Percepción, afectación personal e instituciones en España y UE-27, con datos agregados de la Comisión Europea.",
+            "Thu, 10 Dec 2026 14:00:00 +0100",
+        ),
     ]
     rows = []
     for title, link, desc, date in items:
@@ -1327,6 +1360,9 @@ def main() -> int:
     from build_ine_studies import tic_page, epa_page
     (WEB / "estudios" / "tic-ia-2026.html").write_text(tic_page(layout, pagehero), encoding="utf-8")
     (WEB / "estudios" / "epa-3t-2026.html").write_text(epa_page(layout, pagehero), encoding="utf-8")
+    from build_eurobarometer import page as eb_page, write_csv as write_eb_csv
+    (WEB / "estudios" / "eurobarometer-573.html").write_text(eb_page(layout, pagehero), encoding="utf-8")
+    write_eb_csv(WEB / "data" / "v1" / "eurobarometer-573-2026.csv")
     from build_vivienda import page as vivienda_page, write_csv as write_vivienda_csv
     (WEB / "estudios" / "vivienda-2026.html").write_text(vivienda_page(layout, pagehero), encoding="utf-8")
     from build_ine_studies import write_aggregates
@@ -1355,7 +1391,7 @@ def main() -> int:
     (WEB / "evaluaciones" / "electoral-cis-3411-2023.html").write_text(evaluacion_electoral_3411_page(), encoding="utf-8")
     (WEB / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     (WEB / "rss.xml").write_text(rss_page(), encoding="utf-8")
-    print(f"web OEIP v{VERSION}: {len(rows)} filas · 16 páginas + 5 expedientes")
+    print(f"web OEIP v{VERSION}: {len(rows)} filas · 17 páginas + 6 expedientes")
     return 0
 
 

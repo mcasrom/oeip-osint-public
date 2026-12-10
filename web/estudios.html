@@ -363,7 +363,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
     </nav>
     <div class="header-meta">
       <span class="mockbadge">Investigación abierta · v0.4.0</span>
-      <time class="headerstamp" datetime="2026-12-09T20:33:05Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-09 · 20:33 UTC</span><span class="stampshort">09/12 · 20:33 UTC</span></time>
+      <time class="headerstamp" datetime="2026-12-10T13:42:30Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-10 · 13:42 UTC</span><span class="stampshort">10/12 · 13:42 UTC</span></time>
     </div>
   </div>
 </header>
@@ -371,40 +371,56 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 <div class="pagehero"><div class="crumbs">Inicio <span>/</span> Estudios</div><p class="kickerline">01 · Estudios</p><h1>Expedientes documentales.</h1><p class="lede">Cada ficha conserva la fuente original, el campo, la muestra, los documentos y sus hashes. Un expediente verificado como contexto no es un estudio evaluable.</p></div>
 
 <section class="page-section">
-  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Estado de la colección</strong><span>5 expedientes documentales · 1 evaluación electoral · 1 evaluación metodológica.</span></div></div>
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Estado de la colección</strong><span>6 expedientes documentales · 1 evaluación electoral · 1 evaluación metodológica.</span></div></div>
   <p class="source-line" style="margin-bottom:12px"><a href="/fichas.html">Ver la ficha técnica comparada</a> · universo, muestra, campo, modo, error, ponderación y no respuesta. <a href="/reproducibilidad.html">Cómo se obtuvo cada cálculo</a>.</p>
-  
-<a class="doc-row" href="/estudios/vivienda-2026.html" style="border:1px solid var(--line)">
+  <div class="study-sort" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0">
+    <label for="study-sort" class="small"><strong>Ordenar por:</strong></label>
+    <select id="study-sort" style="padding:8px 10px;border:1px solid var(--line);background:var(--white);font:inherit">
+      <option value="interes">Interés editorial</option>
+      <option value="publicado">Publicación · más reciente</option>
+      <option value="datos">Datos · más reciente</option>
+      <option value="tipo">Tipo</option>
+    </select>
+    <span class="small">Por defecto: interés editorial. «Más leído» no se incluye hasta tener analítica por estudio.</span>
+  </div>
+  <div class="doc-list" id="study-list">
+<a class="doc-row" data-interest="1" data-publicado="2026-12-08" data-datos="2026-09-30" data-tipo="analisis" href="/estudios/vivienda-2026.html" style="border:1px solid var(--line)">
   <span><span class="doc-title">Vivienda en España 2026 · precios, renta y territorio</span><span class="doc-sub">INE · IPV 3T 2026 + ECV 2025 + ETCL 2025</span></span>
   <span class="doc-meta"><span class="badge ok">Fuente verificada</span></span>
   <span class="doc-meta"><span class="badge analysis">Análisis</span> <span class="badge">No evaluación electoral</span></span>
   <span class="doc-type">Ver vivienda →</span>
 </a>
-<a class="doc-row" href="/estudios/cis-3586.html" style="border:1px solid var(--line)">
+<a class="doc-row" data-interest="4" data-publicado="2026-12-03" data-datos="2026-11-11" data-tipo="contexto" href="/estudios/cis-3586.html" style="border:1px solid var(--line)">
   <span><span class="doc-title">Encuesta sobre tendencias sociales (VI)</span><span class="doc-sub">Estudio 3586 · contexto · Nacional</span></span>
   <span class="doc-meta"><span class="badge ok">Documental verified</span></span>
   <span class="doc-meta"><span class="badge context">Contexto</span> <span class="badge">Evaluación no aplica</span></span>
   <span class="doc-type">Ver contexto 3586 →</span>
 </a>
-<a class="doc-row" href="/estudios/cis-3574.html" style="border:1px solid var(--line)">
+<a class="doc-row" data-interest="3" data-publicado="2026-07-26" data-datos="2026-07-24" data-tipo="analisis" href="/estudios/cis-3574.html" style="border:1px solid var(--line)">
   <span><span class="doc-title">Barómetro Sanitario 2026 · segunda oleada</span><span class="doc-sub">Estudio 3574 · salud pública · análisis con microdatos</span></span>
   <span class="doc-meta"><span class="badge ok">Documental verified</span></span>
   <span class="doc-meta"><span class="badge analysis">Análisis</span> <span class="badge">Evaluación no aplica</span></span>
   <span class="doc-type">Ver análisis 3574 →</span>
 </a>
-<a class="doc-row" href="/estudios/tic-ia-2026.html" style="border:1px solid var(--line)">
+<a class="doc-row" data-interest="5" data-publicado="2026-12-08" data-datos="2026-11-11" data-tipo="analisis" href="/estudios/tic-ia-2026.html" style="border:1px solid var(--line)">
   <span><span class="doc-title">TIC 2026 + CIS 3586 · IA, uso y expectativas</span><span class="doc-sub">INE + CIS · comparación agregada de uso y expectativas</span></span>
   <span class="doc-meta"><span class="badge ok">Documental verified</span></span>
   <span class="doc-meta"><span class="badge analysis">Análisis</span> <span class="badge">No evaluación electoral</span></span>
   <span class="doc-type">Ver uso de IA →</span>
 </a>
-<a class="doc-row" href="/estudios/epa-3t-2026.html" style="border:1px solid var(--line)">
+<a class="doc-row" data-interest="6" data-publicado="2026-12-08" data-datos="2026-09-30" data-tipo="analisis" href="/estudios/epa-3t-2026.html" style="border:1px solid var(--line)">
   <span><span class="doc-title">EPA 3T 2026 · empleo, paro y hogares</span><span class="doc-sub">INE · encuesta trimestral · no registro administrativo</span></span>
   <span class="doc-meta"><span class="badge ok">Documental verified</span></span>
   <span class="doc-meta"><span class="badge analysis">Análisis</span> <span class="badge">No evaluación electoral</span></span>
   <span class="doc-type">Ver paro por CCAA →</span>
 </a>
-  <a class="doc-row" href="/casos/29n.html" style="border:1px solid var(--line)">
+<a class="doc-row" data-interest="2" data-publicado="2026-12-10" data-datos="2026-03-01" data-tipo="contexto" href="/estudios/eurobarometer-573.html" style="border:1px solid var(--line)">
+  <span><span class="doc-title">Eurobarómetro SP573 · corrupción percibida y sufrida</span><span class="doc-sub">Comisión Europea · 26.494 entrevistas UE-27 · España 1.017</span></span>
+  <span class="doc-meta"><span class="badge ok">Documental verificado</span></span>
+  <span class="doc-meta"><span class="badge context">Contexto</span> <span class="badge">No evaluación</span></span>
+  <span class="doc-type">Ver Eurobarómetro →</span>
+</a></div>
+  <a class="doc-row" data-interest="99" href="/casos/29n.html" style="border:1px solid var(--line)">
     <span><span class="doc-title">Caso 29N · preelectoral CIS 3584 y último barómetro</span><span class="doc-sub">Estimación, voto directo y agenda · caso provisional, sin evaluación</span></span>
     <span class="doc-meta"><span class="badge context">Provisional</span></span>
     <span class="doc-meta">CIS · 2026</span>
@@ -416,6 +432,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
   <div class="sectionhead"><div><p class="eyebrow">Estudios evaluables</p><h2>Ahora mismo: ninguno.</h2></div><p class="lede">Los estudios electorales de 2015–2023 siguen en estado provisional. No se convierten en evaluaciones por el hecho de existir en el inventario.</p></div>
   <div class="empty-large"><div class="ring">◌</div><strong>Sin estudios electorales verificados</strong><span>La colección se completará cuando cada estudio tenga fuente, campo, muestra, tipo y estado de evaluación documentados.</span></div>
 </section>
+<script src="/assets/study-sort.js" defer></script>
 </main>
 
 <footer>
@@ -450,7 +467,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       </nav>
     </div>
   </div>
-  <div class="wrap footer-license">Código: <a href="https://github.com/mcasrom/oeip-osint-public" target="_blank" rel="noopener">AGPL-3.0</a> · Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Datos de terceros: licencia y atribución de su fuente · DOI: <a href="https://doi.org/10.5281/zenodo.25003070" target="_blank" rel="noopener">10.5281/zenodo.25003070</a> · <span class="mono">v0.4.0 · actualizado 2026-12-09</span></div>
+  <div class="wrap footer-license">Código: <a href="https://github.com/mcasrom/oeip-osint-public" target="_blank" rel="noopener">AGPL-3.0</a> · Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Datos de terceros: licencia y atribución de su fuente · DOI: <a href="https://doi.org/10.5281/zenodo.25003070" target="_blank" rel="noopener">10.5281/zenodo.25003070</a> · <span class="mono">v0.4.0 · actualizado 2026-12-10</span></div>
 </footer>
 <div class="note-mock"><div class="wrap"><span>OEIP · Investigación y análisis público</span><span>Datos verificables · Metodología abierta · v0.4.0</span></div></div>
 <script src="/pwa.js" defer></script>

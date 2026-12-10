@@ -1,0 +1,25 @@
+{
+  "study": "SP573",
+  "title": "Citizens' attitudes towards corruption in the EU in 2026",
+  "source": "European Commission, DG JUST / DG COMM",
+  "source_url": "https://europa.eu/eurobarometer/surveys/detail/3693",
+  "doi": "10.2838/8867731",
+  "fieldwork": "2026-02-05/2026-03-01",
+  "fieldwork_spain": "2026-02-05/2026-02-25",
+  "universe": "15 años y más; UE-27",
+  "sample": "26.494 UE-27; 1.017 España",
+  "method": "Presencial; CAVI en algunos países",
+  "license": "Reutilización de datos de la Comisión Europea con atribución; originales no redistribuidos",
+  "files": {
+    "SP573_factsheet_ES_en.pdf": {
+      "bytes": 1138041,
+      "sha256": "b741028ca8d5653df31e76192aa2dc55724e60463eb8ad0caa73d7af2fe168db",
+      "url": "https://europa.eu/eurobarometer/surveys/detail/3693"
+    },
+    "SP573_data_annex_EN.pdf": {
+      "bytes": 924435,
+      "sha256": "9026f5cceb3f577e0f3efa784f4b698b127733e37fa09ecf3c231529549ab003",
+      "url": "https://europa.eu/eurobarometer/surveys/detail/3693"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "version": "v0.4.0",
-  "updated": "2026-12-08",
+  "updated": "2026-12-10",
   "files": {
     "cis-3574-agregados.csv": {
       "bytes": 8635,
@@ -8,7 +8,7 @@
     },
     "cis-3574.json": {
       "bytes": 27231,
-      "sha256": "29037a229ad3811f91404d61f1faaac037222f7c0f5509f7bc8b9cb501b69987"
+      "sha256": "c69e19a2150d80650391f1736aacf093594761fafae05826292b449d08bf6808"
     },
     "cis-3584-preelectoral-2026.csv": {
       "bytes": 331,
@@ -20,15 +20,23 @@
     },
     "diccionario.json": {
       "bytes": 645,
-      "sha256": "155c2be9b657fb91668a99a13ef961fdfb751b5fa66863e1cf70ef6535f6bfc4"
+      "sha256": "8297b944c2f2023a6ab95a5354ee5cf72cb3e9879c44dd554001af8888841590"
     },
     "epa-3t-2026.json": {
       "bytes": 11803,
-      "sha256": "ec28d3a079087ed80bcd4b8f0e78dc7d52bde8db9d687401b221868aea8986eb"
+      "sha256": "d6b1b855705f0592df1f69e16aa30da165ed9175d82fac881c98acdacfb3ac60"
     },
     "estudios.json": {
-      "bytes": 8630,
-      "sha256": "e87055c56b7b7ef97f6889e8df7e9369501aa0cdb2df12a301b58d1d8d983a25"
+      "bytes": 9843,
+      "sha256": "dee6213a1bdc1372910fd9d19bf9315358eb34406551e99422b06a35d515a6ed"
+    },
+    "eurobarometer-573-2026.csv": {
+      "bytes": 1212,
+      "sha256": "4cd172e23697eb60ce5150c4dfff288013b2253eca131bc6f9e785a80733bb90"
+    },
+    "eurobarometer-573.json": {
+      "bytes": 3289,
+      "sha256": "9701e2fbfb1707a09aaf82414e61f6f40f49adef7a4c2d2dc1d9f072c9264ac8"
     },
     "ine-epa-3t-2026-agregados.csv": {
       "bytes": 4547,
@@ -40,7 +48,7 @@
     },
     "tic-2026.json": {
       "bytes": 7938,
-      "sha256": "036a45e0fd6fda5b55e915c827bc02b2a0c52ed90315b93d9178582f1d39f53e"
+      "sha256": "b379a7059b507bb306708b2f93dbca4a3c5d2dee95e6b20cd98b0a4b69d80ef6"
     },
     "vivienda-2026-agregados.csv": {
       "bytes": 9849,
@@ -48,7 +56,7 @@
     },
     "vivienda-2026.json": {
       "bytes": 31612,
-      "sha256": "18053577381bea8489ee3dd85177effcff42e2e34b3f3638471bdbd6bc1aa28a"
+      "sha256": "5eed2cc32da0b536b90b1cc59d8a63898bfc08cb4b7af678592dafdc6daad0fe"
     }
   }
 }
