@@ -5,7 +5,7 @@
     <link>https://oeip.pruebapublica.com/</link>
     <description>Análisis independientes de encuestas y estadísticas públicas, con método y límites declarados.</description>
     <language>es-ES</language>
-    <lastBuildDate>Thu, 10 Dec 2026 14:35:35 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 15:07:32 +0000</lastBuildDate>
     <atom:link href="https://oeip.pruebapublica.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Vivienda en España 2026: precios, renta y presión territorial</title>
@@ -43,11 +43,11 @@
       <description>Ficha documental del CIS 3586: contexto preelectoral verificado, sin estimación electoral ni evaluación.</description>
     </item>
     <item>
-      <title>Eurobarómetro SP573: corrupción percibida y sufrida en España y la UE</title>
+      <title>Corrupción en España: percepción, afectación y experiencia (Eurobarómetro SP573)</title>
       <link>https://oeip.pruebapublica.com/estudios/eurobarometer-573.html</link>
       <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/eurobarometer-573.html</guid>
       <pubDate>Thu, 10 Dec 2026 14:00:00 +0100</pubDate>
-      <description>Percepción, afectación personal e instituciones en España y UE-27, con datos agregados de la Comisión Europea.</description>
+      <description>Tres capas: corrupción percibida, afectación personal y experiencia o testimonio reciente en España y la UE-27.</description>
     </item>
   </channel>
 </rss>

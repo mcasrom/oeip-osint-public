@@ -201,7 +201,7 @@
     },
     {
       "id": "eurobarometer-573",
-      "title": "Eurobarómetro SP573 · corrupción 2026",
+      "title": "Eurobarómetro SP573 · percepción, afectación y experiencia 2026",
       "kind": "context",
       "page": "/estudios/eurobarometer-573.html",
       "source": "Comisión Europea",
@@ -218,7 +218,7 @@
         }
       },
       "dataset": {
-        "title": "Eurobarómetro SP573 · corrupción 2026",
+        "title": "Eurobarómetro SP573 · percepción, afectación y experiencia 2026",
         "source": "Comisión Europea",
         "csv": "/data/v1/eurobarometer-573-2026.csv",
         "json": "/data/v1/eurobarometer-573.json",
@@ -256,7 +256,7 @@
       "rows": 110
     },
     "eurobarometer-573": {
-      "title": "Eurobarómetro SP573 · corrupción 2026",
+      "title": "Eurobarómetro SP573 · percepción, afectación y experiencia 2026",
       "source": "Comisión Europea",
       "csv": "/data/v1/eurobarometer-573-2026.csv",
       "json": "/data/v1/eurobarometer-573.json",

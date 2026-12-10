@@ -43,7 +43,7 @@ def write_csv(path: Path) -> None:
         writer.writeheader()
         for row in reader:
             writer.writerow({field: row.get(field, "") for field in fields})
-    for name in ("sp573-paises-qc2.csv", "sp573-paises-dimensiones.csv"):
+    for name in ("sp573-paises-qc2.csv", "sp573-paises-dimensiones.csv", "sp573-validacion-externa.csv"):
         src = ROOT / "data" / "processed" / name
         (path.parent / name).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
 
@@ -63,9 +63,9 @@ def dimension_rows() -> list[dict[str, str]]:
 def page(layout, pagehero) -> str:
     kpis = [
         ("Corrupción extendida", "92 %", "71 %", "percepción ciudadana"),
-        ("Afectación personal", "53 %", "30 %", "experiencia declarada"),
+        ("Afectación personal", "53 %", "30 %", "se siente afectado"),
+        ("Experiencia reciente", "4 %", "5 %", "experimentado o presenciado · 12 meses"),
         ("Instituciones nacionales", "90 %", "76 %", "corrupción percibida"),
-        ("Instituciones locales", "85 %", "74 %", "corrupción percibida"),
     ]
     cards = "".join(
         f'<div class="kpi"><span class="kpi-label">{esc(label)}</span><strong>{esc(es)}</strong><span class="kpi-note">España · UE-27 {esc(ue)} · {esc(note)}</span></div>'
@@ -76,6 +76,7 @@ def page(layout, pagehero) -> str:
         for ind, es, ue, q in [
             ("Corrupción extendida", 92, 71, "QC2"),
             ("Afectación personal", 53, 30, "QC12a.4"),
+            ("Experiencia o testimonio reciente", 4, 5, "QC9a"),
             ("Corrupción en instituciones nacionales", 90, 76, "QC12a"),
             ("Corrupción en instituciones locales/regionales", 85, 74, "QC12a"),
             ("Sobornos entre partidos políticos", 75, 53, "QC4"),
@@ -122,26 +123,35 @@ def page(layout, pagehero) -> str:
     scatter = scatter_svg()
     paired = paired_bars_svg()
     denuncia = denuncia_svg()
+    delta = delta_svg()
+    politica = politica_svg()
+    politica_table = "".join(
+        f'<tr><td>{esc(r["label_corto"])}</td><td class="num">{r["espana_2026"]} %</td>'
+        f'<td class="num">{r["ue27_2026"]} %</td><td class="num">{int(r["diferencia_es_ue"]):+d} pp</td>'
+        f'<td class="num">{r["espana_2025"]} %</td><td class="num">{r["ue27_2025"]} %</td></tr>'
+        for r in politica_rows()
+    )
     body = pagehero(
         "Estudio · Eurobarómetro SP573",
-        "Corrupción percibida y sufrida: España frente a la UE.",
-        "El 92 % de los españoles cree que la corrupción está extendida, frente al 71 % de la UE-27. El 53 % se siente personalmente afectado, frente al 30 % europeo. Son dos capas distintas: percepción y experiencia declarada.",
+        "Corrupción en España: percepción, afectación y experiencia.",
+        "El 92 % cree que la corrupción está extendida (UE-27: 71 %). El 53 % se siente personalmente afectado (30 %). Solo el 4 % declara haberla experimentado o presenciado en los últimos 12 meses (5 %). Son tres preguntas distintas: no se suman ni miden lo mismo.",
         'Inicio <span>/</span> <a href="/estudios.html">Estudios</a> <span>/</span> Eurobarómetro 573',
     ) + f'''
 <section class="page-section">
-  <div class="note-box" style="margin-top:0"><strong>Versión de trabajo · reconstrucción en curso.</strong> Esta ficha resume cinco indicadores y seis rankings de país del SP573. No es el estudio completo: la matriz de <strong>30 indicadores</strong> ya está extraída; el análisis por dimensiones está en curso y ya hay tres visualizaciones publicadas; el resto se incorporará en esta misma URL.</div>
+  <div class="note-box" style="margin-top:0"><strong>Versión de trabajo · reconstrucción en curso.</strong> Esta ficha resume seis indicadores y seis rankings de país del SP573. No es el estudio completo: la matriz de <strong>30 indicadores</strong> ya está extraída; el análisis por dimensiones está en curso y ya hay cinco visualizaciones publicadas; el resto se incorporará en esta misma URL.</div>
   <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Ficha preliminar · no evaluación electoral</strong><span>Datos agregados del Eurobarómetro SP573 (Comisión Europea). No se comparan con el CIS, con el CPI ni con delitos registrados.</span></div></div>
   <div class="kpi-grid">{cards}</div>
+  <div class="note-box"><strong>53 % no es 4 %.</strong> El 53 % se siente personalmente afectado por la corrupción en su vida diaria; el 4 % declara haber experimentado o presenciado un caso en los últimos doce meses. Son preguntas distintas y no hay contradicción: la afectación puede incluir preocupación, conversación pública o percepción de riesgo sin experiencia directa.</div>
   <div class="study-actions">
     <a class="btn primary" href="/data/v1/eurobarometer-573-2026.csv" download>Descargar datos (CSV)</a>
     <a class="btn ghost" href="/datos.html">Ver datos y método</a>
     <a class="btn ghost" href="{SOURCE}" target="_blank" rel="noopener">Ficha oficial ↗</a>
     <span class="next"><a href="/fichas.html">Ficha técnica</a> · <a href="/reproducibilidad.html">Cómo se obtuvo</a></span>
   </div>
-  <details><summary>Citar</summary><p>Castillo, M. (2026). «Eurobarómetro 573: corrupción percibida y sufrida en España y la UE». OEIP. {BASE}{CANONICAL} · Fuente: Comisión Europea, Special Eurobarometer SP573 (2026), DOI {DOI}.</p></details>
+  <details><summary>Citar</summary><p>Castillo, M. (2026). «Corrupción en España: percepción, afectación y experiencia. Eurobarómetro SP573». OEIP. {BASE}{CANONICAL} · Fuente: Comisión Europea, Special Eurobarometer SP573 (2026), DOI {DOI}.</p></details>
 </section>
 <section class="page-section">
-  <div class="sectionhead"><div><p class="eyebrow">01 · España y UE</p><h2>Mucha percepción, menos experiencia declarada.</h2></div><p class="lede">Porcentajes ponderados. La diferencia es descriptiva; no implica causalidad ni una medida única de corrupción.</p></div>
+  <div class="sectionhead"><div><p class="eyebrow">01 · España y UE</p><h2>Tres preguntas, tres cifras, ninguna suma.</h2></div><p class="lede">Percepción, afectación subjetiva y experiencia reciente no son la misma cosa. Las tres se publican por separado; la diferencia entre ellas es descriptiva y no implica causalidad.</p></div>
   <div class="table-wrap"><table class="data-table">
     <thead><tr><th>Indicador</th><th class="num">España</th><th class="num">UE-27</th><th class="num">Diferencia</th><th>Pregunta</th></tr></thead>
     <tbody>{table}</tbody>
@@ -158,12 +168,12 @@ def page(layout, pagehero) -> str:
   <p class="source-line">Ranking completo de 27 países en <a href="/data/v1/sp573-paises-qc2.csv" download>CSV</a>. Pregunta QC2, «corrupción bastante o muy extendida». Δ = 2026 − 2025; los valores de 2025 se derivan de la variación publicada en el anexo. España sube 3 pp (89 → 92). Los empates comparten puesto (Estonia y Suecia, 23.º; Dinamarca y Finlandia, 26.º).</p>
   <div class="two-col">
     <div class="panel"><h3>Lo que cambia</h3><p class="small">La media UE sube 2 pp (69 → 71). Bélgica (+10) y Francia (+9) registran las subidas mayores; Hungría (−5), Croacia (−4), Luxemburgo (−4) y Rumanía (−4), las bajadas mayores. Son cambios de opinión, no de corrupción observada.</p></div>
-    <div class="panel"><h3>Lectura</h3><p class="small">España ya estaba en el grupo alto en 2025; el ascenso de 3 pp la mantiene cuarta. La distancia con la UE (21 pp) es estable y mayor que la de Francia (15 pp) o Alemania (34 pp).</p></div>
+    <div class="panel"><h3>Lectura</h3><p class="small">España ya estaba en el grupo alto en 2025; el ascenso de 3 pp la mantiene cuarta. España supera en 21 pp la media europea; también supera a Francia en 15 pp y a Alemania en 34 pp.</p></div>
   </div>
 </section>
 <section class="page-section">
   <div class="two-col">
-    <div class="panel"><h3>Qué mide</h3><p class="small">Percepción de extensión de la corrupción, afectación personal declarada y percepción de corrupción en instituciones y partidos. Son opiniones, no expedientes ni condenas.</p></div>
+    <div class="panel"><h3>Qué mide</h3><p class="small">Percepción de extensión de la corrupción, afectación personal declarada, experiencia o testimonio reciente y percepción de corrupción en instituciones y partidos. Son opiniones, no expedientes ni condenas.</p></div>
     <div class="panel"><h3>Qué no mide</h3><p class="small">No mide corrupción real, no cuenta delitos, no sustituye al CPI y no permite comparar España con el CIS 3574/3586: universos, campos, modos y preguntas son distintos.</p></div>
     <div class="panel"><h3>Muestra</h3><p class="small">1.017 entrevistas en España; 26.494 en la UE-27. Entrevistas presenciales y CAVI en algunos países. La ficha no publica el error muestral de cada país en esta página; no se inventa.</p></div>
     <div class="panel"><h3>Lectura</h3><p class="small">La brecha entre percepción y experiencia es el dato más útil. Puede reflejar tanto corrupción no detectada como una conversación pública muy centrada en casos de alto nivel; la encuesta no resuelve esa disyuntiva.</p></div>
@@ -176,10 +186,24 @@ def page(layout, pagehero) -> str:
     <thead><tr><th>Indicador</th><th class="num">España 2026</th><th class="num">UE-27</th><th class="num">Puesto</th><th class="num">Δ 2025</th><th>Máximo</th></tr></thead>
     <tbody>{dim_table}</tbody>
   </table></div>
+  <h3 style="margin-top:26px">Cambio 2025 → 2026</h3>
+  <div class="viz">{delta}<div class="viz-caption">Cambio en puntos porcentuales. Ámbar: España; petróleo: UE-27. No es una escala de mejora: en tolerancia, bajar significa menos rechazo; en confianza, bajar significa menos confianza. La comparación es descriptiva.</div></div>
   <p class="source-line">Ranking completo en <a href="/data/v1/sp573-paises-dimensiones.csv" download>CSV</a>. Afectación personal: QC12a.4 («totalmente + tiende a estar de acuerdo»). Instituciones: QC12a.1 local/regional y QC12a.2 nacional («totalmente + tiende a estar de acuerdo» con que hay corrupción). Puestos con empates: local, España e Italia comparten el 6.º; nacional, España y Portugal comparten el 2.º. En partidos España es 2.ª (75 %, Grecia 78 %); en tolerancia, 2.ª en «inaceptable» (77 %, Portugal 81 %); en confianza en la justicia, 5.ª (33 %, Suecia 63 %). Tolerancia: QC1T, porcentaje que considera inaceptable dar dinero, regalos o favores; confianza: QC8, confianza en la justicia para denunciar. Δ = 2026 − 2025; 2025 derivado de la variación publicada.</p>
 </section>
 <section class="page-section">
-  <div class="sectionhead"><div><p class="eyebrow">04 · Denunciar</p><h2>El coste de denunciar no es el mismo.</h2></div><p class="lede">La barrera más citada en España es demostrar los hechos (36 %), pero queda 8 pp por debajo de la UE-27 (44 %). España destaca en miedo a problemas con la policía (25 % vs 20 %) y en «no merece la pena» (24 % vs 18 %). La menor es «nadie quiere traicionar» (8 % vs 19 %).</p></div>
+  <div class="sectionhead"><div><p class="eyebrow">04 · Política y economía</p><h2>La corrupción como problema de funcionamiento.</h2></div><p class="lede">Cuatro percepciones sobre cómo se relacionan política, empresas y control. No miden captura institucional ni casos probados; miden lo que los entrevistados creen que ocurre.</p></div>
+  <div class="viz">{politica}<div class="viz-caption">Barras emparejadas. Ámbar: España; petróleo: UE-27. Afirmaciones QC12a.12 a QC12a.15: relaciones empresas-política, impunidad de altos cargos, favoritismo/competencia y necesidad de conexiones.</div></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Indicador</th><th class="num">España 2026</th><th class="num">UE-27</th><th class="num">Diferencia</th><th class="num">España 2025</th><th class="num">UE-27 2025</th></tr></thead>
+    <tbody>{politica_table}</tbody>
+  </table></div>
+  <div class="two-col">
+    <div class="panel"><h3>Lo que destaca</h3><p class="small">El 83 % ve riesgo en las relaciones demasiado estrechas entre empresas y política (+4 pp sobre la UE-27). El 78 % cree que los casos de alto nivel no se persiguen suficientemente (+9 pp) y que el favoritismo obstaculiza la competencia (+11 pp).</p></div>
+    <div class="panel"><h3>Límite</h3><p class="small">Son opiniones sobre el entorno, no una prueba de captura, financiación irregular o impunidad. La única forma de prosperar con conexiones se queda en el 54 %, igual que la media europea.</p></div>
+  </div>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">05 · Denunciar</p><h2>El coste de denunciar no es el mismo.</h2></div><p class="lede">La barrera más citada en España es demostrar los hechos (36 %), pero queda 8 pp por debajo de la UE-27 (44 %). España destaca en miedo a problemas con la policía (25 % vs 20 %) y en «no merece la pena» (24 % vs 18 %). La menor es «nadie quiere traicionar» (8 % vs 19 %).</p></div>
   <div class="viz">{denuncia}<div class="viz-caption">Pregunta QC11, respuesta múltiple: porcentaje que considera cada motivo entre los más importantes para no denunciar. Punto ámbar: España; punto petróleo: UE-27. La línea no es una escala de gravedad: cada barrera es independiente y las respuestas no suman 100 %.</div></div>
   <div class="two-col">
     <div class="panel"><h3>Lo que más pesa</h3><p class="small">Demostrar los hechos (36 %), la falta de protección (32 %) y la impunidad percibida (32 %) concentran las respuestas en España. La UE-27 prioriza más la dificultad de prueba (44 %).</p></div>
@@ -187,18 +211,20 @@ def page(layout, pagehero) -> str:
   </div>
 </section>
 <section class="page-section">
-  <div class="sectionhead"><div><p class="eyebrow">05 · Reconstrucción en curso</p><h2>Treinta indicadores, cuatro dimensiones y una pregunta.</h2></div><p class="lede">La matriz de extracción ya cubre percepción, experiencia, instituciones, política y economía, tolerancia, denuncia y confianza. La página publicará el análisis completo cuando esté validado.</p></div>
+  <div class="sectionhead"><div><p class="eyebrow">06 · Reconstrucción en curso</p><h2>Treinta indicadores, cuatro dimensiones y una pregunta.</h2></div><p class="lede">La matriz de extracción ya cubre percepción, experiencia, instituciones, política y economía, tolerancia, denuncia y confianza. La página publicará el análisis completo cuando esté validado.</p></div>
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Matriz 30/30 · contraste con la fuente oficial</strong><span>30 filas cotejadas contra factsheet y anexo; 1 incidencia corregida (QC8: agencia anticorrupción y Defensor del Pueblo estaban invertidos). Es un contraste documental, no una auditoría independiente.</span></div></div>
   <div class="two-col">
     <div class="panel"><h3>Ya extraído</h3><ul class="small"><li>Percepción y evolución (QC2).</li><li>Afectación personal, experiencia y conocimiento indirecto.</li><li>Instituciones y partidos (QC4, QC12a).</li><li>Política y economía (QC12a).</li><li>Tolerancia (QC1T).</li><li>Denuncia (QC11).</li><li>Confianza institucional (QC8).</li></ul></div>
-    <div class="panel"><h3>Pendiente</h3><ul class="small"><li>Validación final de la matriz contra el informe.</li><li>Comparación 2025–2026 por país y por dimensión.</li><li>Análisis por dimensiones y redacción.</li><li>Diez visualizaciones propias.</li><li>Sustitución de la ficha por el estudio completo.</li></ul></div>
+    <div class="panel"><h3>Pendiente</h3><ul class="small"><li>Validación externa pregunta por pregunta contra el informe.</li><li>Comparación 2025–2026 por país y por dimensión.</li><li>Análisis por dimensiones y redacción.</li><li>Diez visualizaciones propias.</li><li>Sustitución de la ficha por el estudio completo.</li></ul></div>
   </div>
 </section>
 <section class="page-section">
-  <div class="sectionhead"><div><p class="eyebrow">06 · Fuente y límites</p><h2>Un dato oficial, tres capas que no se mezclan.</h2></div></div>
+  <div class="sectionhead"><div><p class="eyebrow">07 · Fuente y límites</p><h2>Un dato oficial, tres capas que no se mezclan.</h2></div></div>
   <div class="note-box"><strong>Fuente primaria.</strong> <a href="{SOURCE}" target="_blank" rel="noopener">Ficha oficial SP573</a> · <a href="{FACTSHEET_ES}" target="_blank" rel="noopener">Factsheet España (ES/EN)</a> · <a href="{REPORT}" target="_blank" rel="noopener">Informe EN</a> · DOI <code>{DOI}</code>. Los PDF originales no se redistribuyen; se conservan fuera de la web con su hash.</div>
+  <p class="source-line"><strong>Contraste externo:</strong> <a href="/data/v1/sp573-validacion-externa.csv" download>CSV de validación</a> · 30/30 filas cotejadas; 1 incidencia corregida. No es una auditoría independiente ni una réplica con microdatos.</p>
 </section>
 </main>'''
-    return layout("Eurobarómetro 573 · corrupción percibida y sufrida", "Análisis agregado del Eurobarómetro SP573: percepción, afectación personal e instituciones en España y la UE-27. No es una evaluación electoral.", body, "/estudios.html", canonical=CANONICAL, og_image="/assets/og/eurobarometer-573.jpg")
+    return layout("Corrupción en España: percepción, afectación y experiencia", "Tres capas del Eurobarómetro SP573: corrupción percibida (92 %), afectación personal (53 %) y experiencia o testimonio reciente (4 %) en España, frente a la UE-27. No es una evaluación electoral.", body, "/estudios.html", canonical=CANONICAL, og_image="/assets/og/eurobarometer-573.jpg", date_published="2026-12-10", date_modified="2026-12-10")
 
 
 def esc(value: object) -> str:
@@ -353,5 +379,105 @@ def denuncia_svg() -> str:
         parts.append(f'<text x="{width-right+8}" y="{y+4}" font-size="10.5" font-weight="800" fill="#8a5a12">{es_v} %</text>')
         parts.append(f'<text x="{width-right+52}" y="{y+4}" font-size="10" fill="#69777a">{ue_v} %</text>')
     parts.append(f'<text x="{left}" y="20" font-size="10" font-weight="800" fill="#123c46" letter-spacing=".08em">BARRERAS PARA DENUNCIAR</text>')
+    parts.append("</g></svg>")
+    return "".join(parts)
+
+
+def delta_svg() -> str:
+    """Cambio 2025→2026 por indicador, España y UE-27, en puntos porcentuales."""
+    dims = {r["codigo"]: r for r in dimension_rows()}
+    es, ue = dims["ES"], dims["EU27"]
+    rows = [
+        ("Afectación personal", "qc12a4"),
+        ("Instituciones locales", "qc12a1"),
+        ("Instituciones nacionales", "qc12a2"),
+        ("Partidos políticos", "qc4p"),
+        ("Tolerancia: inaceptable", "qc1t_unacc"),
+        ("Confianza en la justicia", "qc8j"),
+    ]
+    width, height = 780, 430
+    left, right, top, row_h = 218, 150, 52, 56
+    plot_w = width - left - right
+    center = left + plot_w / 2
+    half = plot_w / 2
+    def x(v: float) -> float:
+        return center + half * v / 8
+    def label(value: int) -> str:
+        return f"{value:+d}" if value else "0"
+    parts = [
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-labelledby="delta-title delta-desc">',
+        '<title id="delta-title">Cambio 2025-2026 en seis indicadores, España y UE-27</title>',
+        '<desc id="delta-desc">Barras divergentes centradas en cero. La barra ámbar es el cambio de España en puntos porcentuales; la barra petróleo, el de la UE-27. No implican mejora o empeoramiento por sí solos: cada indicador tiene una dirección normativa distinta.</desc>',
+        '<rect width="100%" height="100%" fill="#fffdf8"/>',
+        '<g font-family="Inter,system-ui,sans-serif">',
+        '<rect x="218" y="14" width="9" height="9" fill="#d99532"/><text x="232" y="22" font-size="9" fill="#69777a">España</text>',
+        '<rect x="284" y="14" width="9" height="9" fill="#123c46"/><text x="298" y="22" font-size="9" fill="#69777a">UE-27</text>',
+        '<text x="650" y="22" font-size="9" fill="#8a5a12" font-weight="700">ES</text>',
+        '<text x="710" y="22" font-size="9" fill="#123c46" font-weight="700">UE</text>',
+    ]
+    for tick in (-8, -4, 0, 4, 8):
+        xx = x(tick)
+        stroke = "#123c46" if tick == 0 else "#e7dfd1"
+        parts.append(f'<line x1="{xx:.1f}" y1="{top-8}" x2="{xx:.1f}" y2="{height-48}" stroke="{stroke}" stroke-width="{1.4 if tick == 0 else 1}"/>')
+        tick_label = f"{tick:+d}" if tick else "0"
+        parts.append(f'<text x="{xx:.1f}" y="{height-30}" text-anchor="middle" font-size="9" fill="#69777a">{tick_label}</text>')
+    for i, (label_text, key) in enumerate(rows):
+        y = top + i * row_h
+        es_d, ue_d = int(es[f"{key}_diff"]), int(ue[f"{key}_diff"])
+        parts.append(f'<text x="4" y="{y+25}" font-size="10.5" fill="#1e292d">{esc(label_text)}</text>')
+        for value, color, yy in ((es_d, "#d99532", y + 12), (ue_d, "#123c46", y + 26)):
+            x0, x1 = center, x(value)
+            left_x = min(x0, x1)
+            bar_len = max(2.0, abs(x1 - x0))
+            parts.append(f'<rect x="{left_x:.1f}" y="{yy}" width="{bar_len:.1f}" height="7" rx="3" fill="{color}"/>')
+        parts.append(f'<text x="650" y="{y+18}" font-size="10" font-weight="800" fill="#8a5a12">{label(es_d)}</text>')
+        parts.append(f'<text x="710" y="{y+18}" font-size="10" font-weight="700" fill="#123c46">{label(ue_d)}</text>')
+    parts.append(f'<text x="{center:.1f}" y="{height-8}" text-anchor="middle" font-size="9" fill="#69777a">PUNTOS PORCENTUALES</text>')
+    parts.append("</g></svg>")
+    return "".join(parts)
+
+
+def politica_rows() -> list[dict[str, str]]:
+    """Indicadores QC12a de política y economía (filas 12-15 de la matriz)."""
+    ids = {"SP573-12", "SP573-13", "SP573-14", "SP573-15"}
+    with (ROOT / "data" / "processed" / "sp573-matriz.csv").open(encoding="utf-8", newline="") as fh:
+        rows = [r for r in csv.DictReader(fh) if r["id"] in ids]
+    labels = {
+        "SP573-12": "Empresas y política",
+        "SP573-13": "Impunidad de altos cargos",
+        "SP573-14": "Favoritismo y competencia",
+        "SP573-15": "Solo con conexiones",
+    }
+    for row in rows:
+        row["label_corto"] = labels[row["id"]]
+    return sorted(rows, key=lambda r: r["id"])
+
+
+def politica_svg() -> str:
+    rows = politica_rows()
+    width, height = 780, 340
+    left, right, top, row_h = 258, 82, 46, 58
+    bar_w = width - left - right
+    parts = [
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-labelledby="politica-title politica-desc">',
+        '<title id="politica-title">Percepción de política y economía, España y UE-27, 2026</title>',
+        '<desc id="politica-desc">Barras emparejadas para cuatro afirmaciones: relaciones empresas-política, impunidad de altos cargos, favoritismo y competencia, y necesidad de conexiones. Barra ámbar: España; barra petróleo: UE-27.</desc>',
+        '<rect width="100%" height="100%" fill="#fffdf8"/>',
+        '<g font-family="Inter,system-ui,sans-serif">',
+        '<rect x="470" y="14" width="9" height="9" fill="#d99532"/><text x="484" y="22" font-size="9" fill="#69777a">España</text>',
+        '<rect x="550" y="14" width="9" height="9" fill="#123c46"/><text x="564" y="22" font-size="9" fill="#69777a">UE-27</text>',
+    ]
+    for i, row in enumerate(rows):
+        y = top + i * row_h
+        es_v, ue_v = int(row["espana_2026"]), int(row["ue27_2026"])
+        parts.append(f'<text x="4" y="{y+25}" font-size="11" fill="#1e292d">{esc(row["label_corto"])}</text>')
+        parts.append(f'<rect x="{left}" y="{y+10}" width="{bar_w}" height="26" rx="3" fill="#f1eadf"/>')
+        parts.append(f'<rect x="{left}" y="{y+12}" width="{bar_w*es_v/100:.1f}" height="9" rx="4" fill="#d99532"/>')
+        parts.append(f'<rect x="{left}" y="{y+24}" width="{bar_w*ue_v/100:.1f}" height="9" rx="4" fill="#123c46"/>')
+        parts.append(f'<text x="{left+bar_w+8}" y="{y+18}" font-size="10.5" font-weight="800" fill="#8a5a12">{es_v} %</text>')
+        parts.append(f'<text x="{left+bar_w+8}" y="{y+31}" font-size="9.5" fill="#69777a">{ue_v} %</text>')
+    parts.append(f'<text x="{left}" y="{height-12}" font-size="9" fill="#69777a">0 %</text>')
+    parts.append(f'<text x="{left+bar_w}" y="{height-12}" text-anchor="end" font-size="9" fill="#69777a">100 %</text>')
+    parts.append(f'<text x="4" y="18" font-size="10" font-weight="800" fill="#123c46" letter-spacing=".08em">POLÍTICA Y ECONOMÍA</text>')
     parts.append("</g></svg>")
     return "".join(parts)

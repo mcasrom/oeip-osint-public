@@ -127,7 +127,7 @@ def footer() -> str:
 <div class="note-mock"><div class="wrap"><span>OEIP · Investigación y análisis público</span><span>Datos verificables · Metodología abierta · v{VERSION}</span></div></div>'''
 
 
-def layout(title: str, description: str, body: str, active: str = "/", *, canonical: str = "", og_image: str = "/assets/og/oeip.png", og_title: str = "") -> str:
+def layout(title: str, description: str, body: str, active: str = "/", *, canonical: str = "", og_image: str = "/assets/og/oeip.png", og_title: str = "", date_published: str = "2026-12-08", date_modified: str = "2026-12-08") -> str:
     site = "https://oeip.pruebapublica.com"
     canonical_url = canonical or active
     if not canonical_url.startswith("http"):
@@ -156,8 +156,8 @@ def layout(title: str, description: str, body: str, active: str = "/", *, canoni
     }
     if is_article:
         schema["license"] = "https://creativecommons.org/licenses/by/4.0/"
-        schema["datePublished"] = "2026-12-08"
-        schema["dateModified"] = "2026-12-08"
+        schema["datePublished"] = date_published
+        schema["dateModified"] = date_modified
     schema_tag = '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False, separators=(",", ":")) + '</script>'
     return f'''<!doctype html>
 <html lang="es">
@@ -292,8 +292,8 @@ def index_page() -> str:
         <span class="doc-type">Ver paro por CCAA →</span>
       </a>
       <a class="doc-row" data-interest="2" data-publicado="2026-12-10" data-datos="2026-03-01" data-tipo="contexto" href="/estudios/eurobarometer-573.html" style="border:1px solid var(--line)">
-        <span><span class="doc-title">Eurobarómetro SP573 · corrupción percibida y sufrida</span><span class="doc-sub">Comisión Europea · 26.494 entrevistas UE-27 · 1.017 en España</span></span>
-        <span class="doc-meta"><span class="badge pending">En reconstrucción</span></span>
+        <span><span class="doc-title">Eurobarómetro SP573 · percepción, afectación y experiencia</span><span class="doc-sub">Comisión Europea · 26.494 entrevistas UE-27 · 1.017 en España</span></span>
+        <span class="doc-meta"><span class="badge pending">Investigación abierta</span></span>
         <span class="doc-meta">Campo feb–mar 2026</span>
         <span class="doc-type">Ver Eurobarómetro →</span>
       </a>
@@ -370,8 +370,8 @@ def estudios_page(rows: list[dict]) -> str:
   <span class="doc-type">Ver paro por CCAA →</span>
 </a>
 <a class="doc-row" data-interest="2" data-publicado="2026-12-10" data-datos="2026-03-01" data-tipo="contexto" href="/estudios/eurobarometer-573.html" style="border:1px solid var(--line)">
-  <span><span class="doc-title">Eurobarómetro SP573 · corrupción percibida y sufrida</span><span class="doc-sub">Comisión Europea · 26.494 entrevistas UE-27 · España 1.017</span></span>
-  <span class="doc-meta"><span class="badge pending">En reconstrucción</span></span>
+  <span><span class="doc-title">Eurobarómetro SP573 · percepción, afectación y experiencia</span><span class="doc-sub">Comisión Europea · 26.494 entrevistas UE-27 · España 1.017</span></span>
+  <span class="doc-meta"><span class="badge pending">Investigación abierta</span></span>
   <span class="doc-meta"><span class="badge context">Contexto</span> <span class="badge">No evaluación</span></span>
   <span class="doc-type">Ver Eurobarómetro →</span>
 </a>'''
@@ -788,7 +788,7 @@ def datos_page() -> str:
       <tr><td><strong>CIS 3574 · agregados</strong><br><span class="badge ok">publicado</span></td><td>Valoración, esperas, acceso, especializada, público/privado, IA y CCAA; base y ponderación por fila.</td><td><a href="/data/v1/cis-3574-agregados.csv" download>CSV</a> · <a href="/data/v1/cis-3574.json">JSON</a></td><td>Público</td></tr>
       <tr><td><strong>TIC 2026 + CIS 3586 · agregados</strong><br><span class="badge ok">publicado</span></td><td>Uso de IA, edad, estudios, habilidades y expectativas sobre robots.</td><td><a href="/data/v1/ine-tic-2026-agregados.csv" download>CSV</a> · <a href="/data/v1/tic-2026.json">JSON</a></td><td>Público</td></tr>
       <tr><td><strong>EPA 3T 2026 · agregados</strong><br><span class="badge ok">publicado</span></td><td>Ocupación, paro, actividad, sectores, hogares y tasas por CCAA.</td><td><a href="/data/v1/ine-epa-3t-2026-agregados.csv" download>CSV</a> · <a href="/data/v1/epa-3t-2026.json">JSON</a></td><td>Público</td></tr>
-      <tr><td><strong>Eurobarómetro SP573 · agregados</strong><br><span class="badge ok">publicado</span></td><td>Percepción, afectación personal e instituciones en España y UE-27; base y pregunta por fila.</td><td><a href="/data/v1/eurobarometer-573-2026.csv" download>CSV</a> · <a href="/data/v1/eurobarometer-573.json">JSON</a></td><td>Público</td></tr>
+      <tr><td><strong>Eurobarómetro SP573 · agregados</strong><br><span class="badge ok">publicado</span></td><td>Percepción, afectación personal, experiencia reciente e instituciones en España y UE-27; base y pregunta por fila.</td><td><a href="/data/v1/eurobarometer-573-2026.csv" download>CSV</a> · <a href="/data/v1/eurobarometer-573.json">JSON</a></td><td>Público</td></tr>
       <tr><td><strong>CIS 3586 · contexto</strong><br><span class="badge context">sin dataset</span></td><td>Resultados analizados en el expediente; no se publica como CSV mientras no se cierre su ficha de datos.</td><td>—</td><td>Expediente</td></tr>
       <tr><td><strong>Originales y microdatos</strong><br><span class="badge blocked">no servidos</span></td><td>PDF, Excel, ZIP y microdatos de CIS/Sanidad.</td><td>—</td><td>Fuente oficial / archivo interno</td></tr>
     </tbody>
@@ -1090,10 +1090,27 @@ def reproducibilidad_page() -> str:
         ("CIS 3574", "cis-3574", "CIS 3574 · PDF de resultados, nota técnica y microdatos MD3574", "P1/P2 valoración; P5C acceso; P7A/P7B esperas; P7E especialista; P23 IA.", "18 años y más residentes en España.", "2.644 entrevistas; bases parciales declaradas en cada tabla.", "PESO del CIS; PESOCCAA para comunidades.", "N.S./N.C. incluidos en el denominador cuando la nota técnica lo indica.", "Porcentajes ponderados; medias sobre casos válidos; recálculo con microdatos.", "1 decimal; las diferencias con la nota se documentan.", "scripts/build_cis_3574.py", "/estudios/cis-3574.html"),
         ("TIC 2026 + CIS 3586", "tic", "INE · TIC-H 2026 (TICH2026.xlsx) y CIS 3586", "Uso de IA generativa; habilidades digitales; expectativas sobre robots y empleo.", "TIC: 16–74 años; CIS: 18 años y más.", "TIC: 26.858 viviendas teóricas; CIS: 8.044 entrevistas.", "Ponderación INE y PESO del CIS, por separado.", "No se cruzan individuos: son encuestas distintas con universos distintos.", "Descripción agregada de cada fuente; no se estima una asociación individual.", "1 decimal.", "scripts/build_ine_studies.py", "/estudios/tic-ia-2026.html"),
         ("EPA 3T 2026", "epa", "INE · EPA 3T 2026, nota de prensa y tablas provinciales", "Ocupados, parados, activos, tasa de paro, contratos, jornada y hogares.", "Población de 16 años y más en viviendas familiares.", "≈49.000 viviendas; ≈117.500 personas de muestra efectiva.", "Diseño EPA; cifras oficiales.", "No se dispone de microdato en esta ficha; se usan tablas oficiales.", "Tasas y variaciones oficiales; no se recalcula la EPA.", "2 decimales en tasas; 1 decimal en variaciones.", "scripts/build_ine_studies.py", "/estudios/epa-3t-2026.html"),
-        ("Eurobarómetro SP573", "eb573", "Comisión Europea · Special Eurobarometer SP573", "QC2 corrupción extendida; QC12a.4 afectación personal; QC12a instituciones; QC4 partidos.", "15 años y más; UE-27.", "26.494 UE-27; 1.017 España.", "Peso UE-27.", "No consta en esta ficha.", "Porcentajes ponderados; no se recalcula desde microdatos.", "Enteros publicados por la Comisión.", "scripts/build_eurobarometer.py", "/estudios/eurobarometer-573.html"),
+        ("Eurobarómetro SP573", "eb573", "Comisión Europea · Special Eurobarometer SP573 (factsheet, data annex e informe; DOI 10.2838/8867731)", "QC2 percepción; QC9a experiencia/testimonio; QC12a.4 afectación; QC12a instituciones y política/economía; QC4 partidos; QC1T tolerancia; QC11 barreras; QC8 confianza.", "15 años y más; UE-27.", "26.494 UE-27; 1.017 España; base total salvo indicación.", "Peso UE-27; no se recalcula desde microdatos.", "Se usa el total publicado; NS/NC no se reasignan. El 'no sabe' se conserva en la tabla original y no se imputa.", "Porcentajes ponderados y categorías sumadas tal como los publica la Comisión; 2025 = 2026 − variación publicada. No se recalcula desde microdatos.", "Enteros publicados; 2025 derivado de la variación al entero.", "scripts/build_eurobarometer.py", "/estudios/eurobarometer-573.html"),
     ]
     rows = []
     for name, anchor, source, variables, universe, sample, weight, missing, formula, rounding, code, page in items:
+        extra = ""
+        if anchor == "eb573":
+            extra = """<div class="table-wrap" style="margin:12px 0"><table class="data-table">
+<thead><tr><th>Pregunta</th><th>Categorías sumadas</th><th>Base</th><th>Fuente</th></tr></thead>
+<tbody>
+<tr><td>QC2</td><td>Muy + bastante extendida</td><td>Todas las entrevistas</td><td>Factsheet España p. 1; anexo QC2</td></tr>
+<tr><td>QC9a</td><td>Sí, ha experimentado + sí, ha presenciado</td><td>Todas las entrevistas</td><td>Factsheet España p. 2; anexo QC9a</td></tr>
+<tr><td>QC12a.4</td><td>Totalmente + tiende a estar de acuerdo</td><td>Todas las entrevistas</td><td>Factsheet España p. 1; anexo QC12a.4</td></tr>
+<tr><td>QC12a.1 / .2</td><td>Totalmente + tiende a estar de acuerdo con que hay corrupción local/nacional</td><td>Todas las entrevistas</td><td>Anexo QC12a.1 y QC12a.2</td></tr>
+<tr><td>QC12a.12–.15</td><td>Totalmente + tiende a estar de acuerdo; cuatro afirmaciones de política y economía</td><td>Todas las entrevistas</td><td>Factsheet España p. 3; anexo QC12a.12–.15</td></tr>
+<tr><td>QC4</td><td>Partidos políticos: bastante + muy extendido</td><td>Todas las entrevistas</td><td>Factsheet España p. 1; anexo QC4</td></tr>
+<tr><td>QC1T</td><td>Índice de tolerancia: inaceptable</td><td>Todas las entrevistas</td><td>Anexo QC1T</td></tr>
+<tr><td>QC11</td><td>Motivos señalados como más importantes (multirrespuesta)</td><td>Todas las entrevistas</td><td>Factsheet España p. 4; anexo QC11</td></tr>
+<tr><td>QC8</td><td>Confiaría en la justicia para tramitar la denuncia</td><td>Todas las entrevistas</td><td>Anexo QC8</td></tr>
+</tbody></table></div>
+<p class="small"><strong>2025.</strong> No se ha reejecutado la encuesta: los valores de 2025 se derivan de la variación que publica la Comisión. Por eso se etiquetan como derivados y no como observados en una nueva ola.</p>
+<p class="small"><strong>Contraste externo.</strong> 30/30 filas cotejadas contra la factsheet y el anexo. Se corrigió una incidencia: la agencia anticorrupción y el Defensor del Pueblo tenían los valores intercambiados. El registro está en <a href="/data/v1/sp573-validacion-externa.csv" download>CSV de validación</a>. No es una auditoría independiente.</p>"""
         rows.append(
             f'<article class="panel" id="{anchor}" style="margin-bottom:18px">'
             f'<p class="eyebrow">{esc(name)}</p><h2>{esc(name)}</h2>'
@@ -1104,6 +1121,7 @@ def reproducibilidad_page() -> str:
             f'<p class="small"><strong>N.S./N.C. y perdidos.</strong> {esc(missing)}</p>'
             f'<p class="small"><strong>Procedimiento.</strong> {esc(formula)}</p>'
             f'<p class="small"><strong>Redondeo.</strong> {esc(rounding)}</p>'
+            f'{extra}'
             f'<p class="source-line">Código: <a href="https://github.com/mcasrom/oeip-osint-public/blob/main/{esc(code)}" target="_blank" rel="noopener">{esc(code)}</a> · <a href="{page}">Ver análisis</a></p></article>'
         )
     body = pagehero(
@@ -1313,9 +1331,9 @@ def rss_page() -> str:
             "Tue, 08 Dec 2026 09:00:00 +0100",
         ),
         (
-            "Eurobarómetro SP573: corrupción percibida y sufrida en España y la UE",
+            "Corrupción en España: percepción, afectación y experiencia (Eurobarómetro SP573)",
             "https://oeip.pruebapublica.com/estudios/eurobarometer-573.html",
-            "Percepción, afectación personal e instituciones en España y UE-27, con datos agregados de la Comisión Europea.",
+            "Tres capas: corrupción percibida, afectación personal y experiencia o testimonio reciente en España y la UE-27.",
             "Thu, 10 Dec 2026 14:00:00 +0100",
         ),
     ]

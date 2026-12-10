@@ -40,7 +40,7 @@ def main() -> None:
         "tic-2026": {"file": "ine-tic-2026-agregados.csv", "title": "TIC en los hogares 2026 + CIS 3586", "source": "INE / CIS"},
         "epa-3t-2026": {"file": "ine-epa-3t-2026-agregados.csv", "title": "EPA · tercer trimestre de 2026", "source": "INE"},
         "vivienda-2026": {"file": "vivienda-2026-agregados.csv", "title": "Vivienda 2026 · precios, renta y territorio", "source": "INE"},
-        "eurobarometer-573": {"file": "eurobarometer-573-2026.csv", "title": "Eurobarómetro SP573 · corrupción 2026", "source": "Comisión Europea"},
+        "eurobarometer-573": {"file": "eurobarometer-573-2026.csv", "title": "Eurobarómetro SP573 · percepción, afectación y experiencia 2026", "source": "Comisión Europea"},
     }
     index = {}
     for name, meta in datasets.items():
@@ -54,7 +54,7 @@ def main() -> None:
         {"id": "tic-2026-cis-3586", "title": "TIC 2026 + CIS 3586 · IA, uso y expectativas", "kind": "analysis", "page": "/estudios/tic-ia-2026.html", "source": "INE / CIS", "hashes": {**manifest_files("ine/tic-h-2026"), **manifest_files("cis/3586")}, "dataset": index["tic-2026"]},
         {"id": "epa-3t-2026", "title": "EPA 3T 2026 · empleo y paro", "kind": "analysis", "page": "/estudios/epa-3t-2026.html", "source": "INE", "hashes": manifest_files("ine/epa-3t-2026"), "dataset": index["epa-3t-2026"]},
         {"id": "vivienda-2026", "title": "Vivienda 2026 · precios, renta y territorio", "kind": "analysis", "page": "/estudios/vivienda-2026.html", "source": "INE", "hashes": manifest_files("ine/vivienda-2026"), "dataset": index["vivienda-2026"]},
-        {"id": "eurobarometer-573", "title": "Eurobarómetro SP573 · corrupción 2026", "kind": "context", "page": "/estudios/eurobarometer-573.html", "source": "Comisión Europea", "hashes": manifest_files("eurobarometer/573"), "dataset": index["eurobarometer-573"]},
+        {"id": "eurobarometer-573", "title": "Eurobarómetro SP573 · percepción, afectación y experiencia 2026", "kind": "context", "page": "/estudios/eurobarometer-573.html", "source": "Comisión Europea", "hashes": manifest_files("eurobarometer/573"), "dataset": index["eurobarometer-573"]},
     ]
     payload = {
         "version": f"v{VERSION}",

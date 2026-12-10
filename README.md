@@ -1,40 +1,79 @@
-# OEIP · código público
+# OEIP · Observatorio de Encuestas e Indicadores Públicos
 
-Código y páginas generadas del Observatorio de Encuestas, Indicadores y Estadísticas Públicas.
+Observatorio independiente de encuestas, estadísticas e indicadores públicos. Publica datos agregados, metodología y límites; no convierte encuestas en escaños ni atribuye fraude.
 
-- Web: https://oeip.pruebapublica.com
-- Autor: Miguel Castillo
-- DOI: 10.5281/zenodo.25003070
-- Código: AGPL-3.0
-- Análisis y visualizaciones propias: CC BY 4.0
-- Datos de terceros: condiciones de su fuente
+**Versión:** v0.4.0 · **Actualizado:** 10-dic-2026 · **Web:** https://oeip.pruebapublica.com
 
-## Qué incluye
+## Qué es
 
-- `scripts/`: generadores de la web, validaciones y utilidades.
-- `web/`: HTML, CSS, tarjetas OG y datos agregados publicados.
-- `tests/`: tests de contrato de la web.
-- `docs/`: metodología y notas editoriales.
-- `data/raw/*/manifest.json`: URL, tamaño, SHA-256 y fecha de consulta de los originales.
-- `data/raw/*/README.md`: condiciones de uso y alcance del archivo privado.
+Un servicio estático de investigación con seis expedientes documentales:
 
-El índice de estudios no es una nota global del CIS ni una evaluación agregada: cada cifra conserva fuente, base y límite. Los originales no se redistribuyen; se enlazan y se verifican por hash.
-- `data/*.csv` y `data/processed/`: inventario y datos derivados.
+- Vivienda 2026.
+- CIS 3586 · tendencias sociales (contexto).
+- CIS 3574 · salud pública.
+- TIC 2026 + CIS 3586 · IA, uso y expectativas.
+- EPA 3T 2026 · empleo y paro.
+- Eurobarómetro SP573 · corrupción percibida, afectación personal y experiencia.
 
-## Qué no incluye
+Además, dos evaluaciones: la electoral de 2023 (CIS 3411) y la metodológica del CIS 3574.
 
-No se redistribuyen los PDF, XLSX, ZIP ni microdatos originales de CIS/INE. Están fuera de este repositorio por tamaño y por las condiciones de sus fuentes. Los manifiestos permiten descargarlos y verificarlos.
+## Estado del SP573
+
+- **Investigación abierta**, no estudio definitivo.
+- Tres capas separadas: **percepción** (QC2), **afectación personal** (QC12a.4) y **experiencia o testimonio reciente** (QC9a).
+- **30/30 filas** cotejadas contra la factsheet y el anexo oficiales.
+- Una incidencia corregida: agencia anticorrupción y Defensor del Pueblo estaban intercambiados en QC8.
+- **5 visualizaciones** publicadas.
+- **53 tests** superados.
+- Validación externa: `data/processed/sp573-validacion-externa.csv` y `docs/sp573-validacion-externa.md`.
+- No hay evaluación del 29N: faltan escrutinio oficial y candidaturas.
+
+## Qué no es
+
+- No es una nota global del CIS.
+- No atribuye intención ni fraude.
+- No convierte encuestas en escaños.
+- No publica cifras sin fuente, fecha y base.
+- No mezcla CIS con la media congelada del 29N.
+- No publica microdatos ni PDF originales de terceros.
 
 ## Reproducir
 
-Requiere disponer de los originales en `data/raw/` con los nombres y hashes de los manifiestos. Después:
-
 ```bash
 python3 scripts/build_web.py
-python3 scripts/make_public_web.py
-python3 -m unittest discover -s tests -q
+python3 -m unittest discover -s tests
+python3 -m http.server 8080 --directory web
 ```
 
-## Citar
+La web pública se genera sin documentos internos:
 
-Usa `CITATION.cff` y cita el análisis concreto. No hay DOI todavía.
+```bash
+python3 scripts/make_public_web.py
+```
+
+## Estructura
+
+```text
+data/
+  processed/      agregados, matrices y validación
+  raw/            originales de trabajo, fuera de la web pública
+scripts/
+  build_web.py    generador principal
+  build_eurobarometer.py
+  make_public_web.py
+tests/
+  test_sp573.py
+  test_web_shell.py
+web/              salida privada de trabajo
+web_public/       salida pública lista para desplegar
+```
+
+## Publicación
+
+- Público: `https://oeip.pruebapublica.com`
+- Staging: `https://oeip-staging.pruebapublica.com` (Cloudflare Access)
+- GitHub: `mcasrom/oeip-osint` (privado) y `mcasrom/oeip-osint-public` (público).
+
+## Licencia
+
+AGPL-3.0 para el código. Análisis y visualizaciones propias: CC BY 4.0. Los datos de terceros conservan su licencia y atribución.
