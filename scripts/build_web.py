@@ -293,7 +293,7 @@ def index_page() -> str:
       </a>
       <a class="doc-row" data-interest="2" data-publicado="2026-12-10" data-datos="2026-03-01" data-tipo="contexto" href="/estudios/eurobarometer-573.html" style="border:1px solid var(--line)">
         <span><span class="doc-title">Eurobarómetro SP573 · corrupción percibida y sufrida</span><span class="doc-sub">Comisión Europea · 26.494 entrevistas UE-27 · 1.017 en España</span></span>
-        <span class="doc-meta"><span class="badge ok">Documental verificado</span></span>
+        <span class="doc-meta"><span class="badge pending">En reconstrucción</span></span>
         <span class="doc-meta">Campo feb–mar 2026</span>
         <span class="doc-type">Ver Eurobarómetro →</span>
       </a>
@@ -371,7 +371,7 @@ def estudios_page(rows: list[dict]) -> str:
 </a>
 <a class="doc-row" data-interest="2" data-publicado="2026-12-10" data-datos="2026-03-01" data-tipo="contexto" href="/estudios/eurobarometer-573.html" style="border:1px solid var(--line)">
   <span><span class="doc-title">Eurobarómetro SP573 · corrupción percibida y sufrida</span><span class="doc-sub">Comisión Europea · 26.494 entrevistas UE-27 · España 1.017</span></span>
-  <span class="doc-meta"><span class="badge ok">Documental verificado</span></span>
+  <span class="doc-meta"><span class="badge pending">En reconstrucción</span></span>
   <span class="doc-meta"><span class="badge context">Contexto</span> <span class="badge">No evaluación</span></span>
   <span class="doc-type">Ver Eurobarómetro →</span>
 </a>'''

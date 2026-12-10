@@ -230,7 +230,10 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 .data-table{width:100%;border-collapse:collapse;font-size:12px}
 .data-table th,.data-table td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
 .data-table th{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800}
-.data-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+.data-table td.num,.data-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+.ranking-table td:first-child{font-family:ui-monospace,monospace;color:var(--muted);font-size:11px}
+.ranking-table tr.is-current td{background:var(--amber-soft);font-weight:750;color:var(--petrol-deep)}
+.ranking-table tr.rank-gap td{text-align:center;color:var(--muted);border-bottom:0;padding:6px}
 .hash{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;word-break:break-all;color:#46595c}
 .note-box{border-left:3px solid var(--amber);background:#fbf5e9;padding:14px 16px;font-size:12px;color:#5d543f;margin:16px 0}
 .note-box.dark{border-left-color:var(--amber);background:var(--petrol);color:#dbe6e2}
@@ -363,7 +366,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
     </nav>
     <div class="header-meta">
       <span class="mockbadge">Investigación abierta · v0.4.0</span>
-      <time class="headerstamp" datetime="2026-12-10T13:42:30Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-10 · 13:42 UTC</span><span class="stampshort">10/12 · 13:42 UTC</span></time>
+      <time class="headerstamp" datetime="2026-12-10T14:29:50Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-10 · 14:29 UTC</span><span class="stampshort">10/12 · 14:29 UTC</span></time>
     </div>
   </div>
 </header>
@@ -429,7 +432,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       </a>
       <a class="doc-row" data-interest="2" data-publicado="2026-12-10" data-datos="2026-03-01" data-tipo="contexto" href="/estudios/eurobarometer-573.html" style="border:1px solid var(--line)">
         <span><span class="doc-title">Eurobarómetro SP573 · corrupción percibida y sufrida</span><span class="doc-sub">Comisión Europea · 26.494 entrevistas UE-27 · 1.017 en España</span></span>
-        <span class="doc-meta"><span class="badge ok">Documental verificado</span></span>
+        <span class="doc-meta"><span class="badge pending">En reconstrucción</span></span>
         <span class="doc-meta">Campo feb–mar 2026</span>
         <span class="doc-type">Ver Eurobarómetro →</span>
       </a>

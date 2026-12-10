@@ -28,15 +28,15 @@
     },
     "estudios.json": {
       "bytes": 9843,
-      "sha256": "dee6213a1bdc1372910fd9d19bf9315358eb34406551e99422b06a35d515a6ed"
+      "sha256": "dac04d395cab1c16330d46be78f40a54df6209ef3a98b96ed64bbb8f406042c4"
     },
     "eurobarometer-573-2026.csv": {
-      "bytes": 1212,
-      "sha256": "4cd172e23697eb60ce5150c4dfff288013b2253eca131bc6f9e785a80733bb90"
+      "bytes": 5017,
+      "sha256": "ecbd79fcbdf91852995170fca9ca464036282370ef3df852ca48fc4fdb307513"
     },
     "eurobarometer-573.json": {
-      "bytes": 3289,
-      "sha256": "9701e2fbfb1707a09aaf82414e61f6f40f49adef7a4c2d2dc1d9f072c9264ac8"
+      "bytes": 13893,
+      "sha256": "cc3dde4247b0c9a93666170e9d83dca79970b24ad6d62de6ec9cced1d64c47e0"
     },
     "ine-epa-3t-2026-agregados.csv": {
       "bytes": 4547,
@@ -45,6 +45,14 @@
     "ine-tic-2026-agregados.csv": {
       "bytes": 2613,
       "sha256": "7b1a3224ac7c036b1143ec0665d70d47ce8874a34ec35b8f46d14796df919e62"
+    },
+    "sp573-paises-dimensiones.csv": {
+      "bytes": 2446,
+      "sha256": "a4cd0e8a5d6c33c49b679d44e4d1b5353db293837bad6d17510f5343fe2655e6"
+    },
+    "sp573-paises-qc2.csv": {
+      "bytes": 682,
+      "sha256": "c0b06c9346eacb6205857fc53c7e4863289ef4d6da48facadf106a0607bbb79a"
     },
     "tic-2026.json": {
       "bytes": 7938,

@@ -33,11 +33,31 @@ ROWS = [
 
 
 def write_csv(path: Path) -> None:
+    """Publica la matriz agregada extraída; no microdatos."""
+    matrix = ROOT / "data" / "processed" / "sp573-matriz.csv"
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="") as fh:
-        writer = csv.writer(fh, lineterminator="\n")
-        writer.writerow(["estudio", "pregunta", "indicador", "categoria", "valor", "unidad", "base", "ponderacion", "procedencia"])
-        writer.writerows(ROWS)
+    with matrix.open(encoding="utf-8", newline="") as src, path.open("w", encoding="utf-8", newline="") as dst:
+        reader = csv.DictReader(src)
+        fields = ["id", "pregunta", "indicador", "bloque", "categoria", "espana_2026", "ue27_2026", "espana_2025", "ue27_2025", "diferencia_es_ue", "fuente_pagina", "estado", "nota"]
+        writer = csv.DictWriter(dst, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        for row in reader:
+            writer.writerow({field: row.get(field, "") for field in fields})
+    for name in ("sp573-paises-qc2.csv", "sp573-paises-dimensiones.csv"):
+        src = ROOT / "data" / "processed" / name
+        (path.parent / name).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+
+
+def country_rows() -> list[dict[str, str]]:
+    ranking = ROOT / "data" / "processed" / "sp573-paises-qc2.csv"
+    with ranking.open(encoding="utf-8", newline="") as fh:
+        return [r for r in csv.DictReader(fh) if r["codigo"] != "EU27"]
+
+
+def dimension_rows() -> list[dict[str, str]]:
+    src = ROOT / "data" / "processed" / "sp573-paises-dimensiones.csv"
+    with src.open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
 
 
 def page(layout, pagehero) -> str:
@@ -61,6 +81,46 @@ def page(layout, pagehero) -> str:
             ("Sobornos entre partidos políticos", 75, 53, "QC4"),
         ]
     )
+    countries = sorted(country_rows(), key=lambda r: int(r["rank_2026"]))
+    top = countries[:5]
+    spain = next(r for r in countries if r["codigo"] == "ES")
+    bottom = countries[-5:]
+    def rankrow(r: dict[str, str], kind: str = "") -> str:
+        diff = int(r["diff_2025"])
+        return (
+            f'<tr class="{kind}"><td class="num">{esc(r["rank_2026"])}</td>'
+            f'<td>{esc(r["pais"])}</td><td class="num">{esc(r["qc2_2026"])} %</td>'
+            f'<td class="num">{diff:+d} pp</td><td class="num">{esc(r["qc2_2025"])} %</td></tr>'
+        )
+    rank_table = "".join(rankrow(r, "is-current" if r["codigo"] == "ES" else "") for r in top)
+    if spain not in top:
+        rank_table += rankrow(spain, "is-current")
+    rank_table += '<tr class="rank-gap"><td colspan="5">…</td></tr>'
+    rank_table += "".join(rankrow(r) for r in bottom)
+    dims = {r["codigo"]: r for r in dimension_rows()}
+    es = dims["ES"]
+    ue = dims["EU27"]
+    max_country = {}
+    for key in ("qc12a4", "qc12a1", "qc12a2", "qc4p", "qc1t_unacc", "qc8j"):
+        max_country[key] = max((r for r in dims.values() if r["codigo"] != "EU27"), key=lambda r: int(r[f"{key}_2026"]))["pais"]
+    def dimrow(label: str, key: str, rank_key: str) -> str:
+        diff = int(es[f"{key}_diff"])
+        diff_label = f"{diff:+d}" if diff else "0"
+        return (
+            f'<tr><td>{esc(label)}</td><td class="num">{esc(es[f"{key}_2026"])} %</td>'
+            f'<td class="num">{esc(ue[f"{key}_2026"])} %</td><td class="num">{esc(es[rank_key])}/27</td>'
+            f'<td class="num">{diff_label} pp</td><td>{esc(max_country[key])}</td></tr>'
+        )
+    dim_table = ''.join([
+        dimrow("Afectación personal", "qc12a4", "qc12a4_rank"),
+        dimrow("Instituciones locales", "qc12a1", "qc12a1_rank"),
+        dimrow("Instituciones nacionales", "qc12a2", "qc12a2_rank"),
+        dimrow("Partidos políticos", "qc4p", "qc4p_rank"),
+        dimrow("Tolerancia (inaceptable)", "qc1t_unacc", "qc1t_unacc_rank"),
+        dimrow("Confianza en la justicia", "qc8j", "qc8j_rank"),
+    ])
+    scatter = scatter_svg()
+    paired = paired_bars_svg()
     body = pagehero(
         "Estudio · Eurobarómetro SP573",
         "Corrupción percibida y sufrida: España frente a la UE.",
@@ -68,7 +128,8 @@ def page(layout, pagehero) -> str:
         'Inicio <span>/</span> <a href="/estudios.html">Estudios</a> <span>/</span> Eurobarómetro 573',
     ) + f'''
 <section class="page-section">
-  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Análisis de opinión · no evaluación electoral</strong><span>Datos agregados del Eurobarómetro SP573 (Comisión Europea). No se comparan con el CIS, con el CPI ni con delitos registrados.</span></div></div>
+  <div class="note-box" style="margin-top:0"><strong>Versión de trabajo · reconstrucción en curso.</strong> Esta ficha resume cinco indicadores y seis rankings de país del SP573. No es el estudio completo: la matriz de <strong>30 indicadores</strong> ya está extraída; el análisis por dimensiones está en curso y ya hay dos visualizaciones publicadas; el resto se incorporará en esta misma URL.</div>
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Ficha preliminar · no evaluación electoral</strong><span>Datos agregados del Eurobarómetro SP573 (Comisión Europea). No se comparan con el CIS, con el CPI ni con delitos registrados.</span></div></div>
   <div class="kpi-grid">{cards}</div>
   <div class="study-actions">
     <a class="btn primary" href="/data/v1/eurobarometer-573-2026.csv" download>Descargar datos (CSV)</a>
@@ -84,7 +145,20 @@ def page(layout, pagehero) -> str:
     <thead><tr><th>Indicador</th><th class="num">España</th><th class="num">UE-27</th><th class="num">Diferencia</th><th>Pregunta</th></tr></thead>
     <tbody>{table}</tbody>
   </table></div>
-  <p class="source-line">Fuente: Comisión Europea, <a href="{SOURCE}" target="_blank" rel="noopener">Special Eurobarometer SP573</a> (feb–mar 2026; publicación junio 2026). España: 1.017 entrevistas. UE-27: 26.494. Entrevistas presenciales y CAVI en algunos países; población de 15 años y más; media UE ponderada.</p>
+  <p class="source-line">Fuente: Comisión Europea, <a href="{SOURCE}" target="_blank" rel="noopener">Special Eurobarometer 573</a> (feb–mar 2026; publicación junio 2026). España: 1.017 entrevistas. UE-27: 26.494. Entrevistas presenciales y CAVI en algunos países; población de 15 años y más; media UE ponderada.</p>
+  <div class="viz">{scatter}<div class="viz-caption">Cada punto es un país. El eje horizontal mide la percepción de corrupción extendida; el vertical, la afectación personal declarada. La cruz discontinua marca la media UE-27 (71 % / 30 %). España se sitúa en el extremo alto de ambos ejes; la relación es descriptiva y no implica causalidad.</div></div>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">02 · España en los 27</p><h2>Cuarta percepción más alta de la UE.</h2></div><p class="lede">Solo Grecia (99 %), Chipre (95 %) y Portugal (94 %) superan a España (92 %) en la percepción de que la corrupción está extendida. Finlandia y Dinamarca marcan el extremo bajo (25 %).</p></div>
+  <div class="table-wrap"><table class="data-table ranking-table">
+    <thead><tr><th class="num">Puesto</th><th>País</th><th class="num">2026</th><th class="num">Δ 2025</th><th class="num">2025</th></tr></thead>
+    <tbody>{rank_table}</tbody>
+  </table></div>
+  <p class="source-line">Ranking completo de 27 países en <a href="/data/v1/sp573-paises-qc2.csv" download>CSV</a>. Pregunta QC2, «corrupción bastante o muy extendida». Δ = 2026 − 2025; los valores de 2025 se derivan de la variación publicada en el anexo. España sube 3 pp (89 → 92). Los empates comparten puesto (Estonia y Suecia, 23.º; Dinamarca y Finlandia, 26.º).</p>
+  <div class="two-col">
+    <div class="panel"><h3>Lo que cambia</h3><p class="small">La media UE sube 2 pp (69 → 71). Bélgica (+10) y Francia (+9) registran las subidas mayores; Hungría (−5), Croacia (−4), Luxemburgo (−4) y Rumanía (−4), las bajadas mayores. Son cambios de opinión, no de corrupción observada.</p></div>
+    <div class="panel"><h3>Lectura</h3><p class="small">España ya estaba en el grupo alto en 2025; el ascenso de 3 pp la mantiene cuarta. La distancia con la UE (21 pp) es estable y mayor que la de Francia (15 pp) o Alemania (34 pp).</p></div>
+  </div>
 </section>
 <section class="page-section">
   <div class="two-col">
@@ -95,7 +169,23 @@ def page(layout, pagehero) -> str:
   </div>
 </section>
 <section class="page-section">
-  <div class="sectionhead"><div><p class="eyebrow">02 · Fuente y límites</p><h2>Un dato oficial, tres capas que no se mezclan.</h2></div></div>
+  <div class="sectionhead"><div><p class="eyebrow">03 · Afectación, instituciones y confianza</p><h2>Seis indicadores de país, puestos distintos.</h2></div><p class="lede">España es sexta en afectación personal, sexta en instituciones locales, segunda en instituciones nacionales, segunda en partidos, segunda en rechazo de la corrupción y quinta en confianza en la justicia. No es una escala única: cada fila mide una cosa.</p></div>
+  <div class="viz">{paired}<div class="viz-caption">España frente a la UE-27 en los seis indicadores. Ámbar: España; petróleo: UE-27. La tolerancia se muestra como porcentaje que considera inaceptable dar dinero, regalos o favores; la confianza, como porcentaje que confiaría en la justicia para denunciar.</div></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Indicador</th><th class="num">España 2026</th><th class="num">UE-27</th><th class="num">Puesto</th><th class="num">Δ 2025</th><th>Máximo</th></tr></thead>
+    <tbody>{dim_table}</tbody>
+  </table></div>
+  <p class="source-line">Ranking completo en <a href="/data/v1/sp573-paises-dimensiones.csv" download>CSV</a>. Afectación personal: QC12a.4 («totalmente + tiende a estar de acuerdo»). Instituciones: QC12a.1 local/regional y QC12a.2 nacional («totalmente + tiende a estar de acuerdo» con que hay corrupción). Puestos con empates: local, España e Italia comparten el 6.º; nacional, España y Portugal comparten el 2.º. En partidos España es 2.ª (75 %, Grecia 78 %); en tolerancia, 2.ª en «inaceptable» (77 %, Portugal 81 %); en confianza en la justicia, 5.ª (33 %, Suecia 63 %). Tolerancia: QC1T, porcentaje que considera inaceptable dar dinero, regalos o favores; confianza: QC8, confianza en la justicia para denunciar. Δ = 2026 − 2025; 2025 derivado de la variación publicada.</p>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">04 · Reconstrucción en curso</p><h2>Treinta indicadores, cuatro dimensiones y una pregunta.</h2></div><p class="lede">La matriz de extracción ya cubre percepción, experiencia, instituciones, política y economía, tolerancia, denuncia y confianza. La página publicará el análisis completo cuando esté validado.</p></div>
+  <div class="two-col">
+    <div class="panel"><h3>Ya extraído</h3><ul class="small"><li>Percepción y evolución (QC2).</li><li>Afectación personal, experiencia y conocimiento indirecto.</li><li>Instituciones y partidos (QC4, QC12a).</li><li>Política y economía (QC12a).</li><li>Tolerancia (QC1T).</li><li>Denuncia (QC11).</li><li>Confianza institucional (QC8).</li></ul></div>
+    <div class="panel"><h3>Pendiente</h3><ul class="small"><li>Validación final de la matriz contra el informe.</li><li>Comparación 2025–2026 por país y por dimensión.</li><li>Ranking de denuncia y barreras para denunciar.</li><li>Análisis por dimensiones y redacción.</li><li>Diez visualizaciones propias.</li><li>Sustitución de la ficha por el estudio completo.</li></ul></div>
+  </div>
+</section>
+<section class="page-section">
+  <div class="sectionhead"><div><p class="eyebrow">03 · Fuente y límites</p><h2>Un dato oficial, tres capas que no se mezclan.</h2></div></div>
   <div class="note-box"><strong>Fuente primaria.</strong> <a href="{SOURCE}" target="_blank" rel="noopener">Ficha oficial SP573</a> · <a href="{FACTSHEET_ES}" target="_blank" rel="noopener">Factsheet España (ES/EN)</a> · <a href="{REPORT}" target="_blank" rel="noopener">Informe EN</a> · DOI <code>{DOI}</code>. Los PDF originales no se redistribuyen; se conservan fuera de la web con su hash.</div>
 </section>
 </main>'''
@@ -105,3 +195,107 @@ def page(layout, pagehero) -> str:
 def esc(value: object) -> str:
     import html
     return html.escape(str(value), quote=True)
+
+
+def _fmt_int(value: object) -> str:
+    return f"{int(value)}"
+
+
+def scatter_svg() -> str:
+    """Mapa de países: percepción (QC2) frente a afectación personal (QC12a.4)."""
+    qc2 = {r["codigo"]: r for r in country_rows()}
+    dims = {r["codigo"]: r for r in dimension_rows()}
+    width, height = 780, 470
+    left, right, top, bottom = 58, 104, 54, 54
+    plot_w, plot_h = width - left - right, height - top - bottom
+    def x(v: float) -> float:
+        return left + plot_w * v / 100
+    def y(v: float) -> float:
+        return top + plot_h * (1 - v / 80)
+    parts = [
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-labelledby="scatter-title scatter-desc">',
+        '<title id="scatter-title">Percepción de corrupción y afectación personal por país, 2026</title>',
+        '<desc id="scatter-desc">Cada punto es un país. El eje horizontal mide el porcentaje que cree que la corrupción está extendida; el vertical, el porcentaje que se siente personalmente afectado. España está en el extremo alto de ambos ejes. La cruz discontinua marca la media UE-27.</desc>',
+        '<rect width="100%" height="100%" fill="#fffdf8"/>',
+        '<g font-family="Inter,system-ui,sans-serif">',
+    ]
+    for tick in (0, 20, 40, 60, 80, 100):
+        xx = x(tick)
+        parts.append(f'<line x1="{xx:.1f}" y1="{top}" x2="{xx:.1f}" y2="{height-bottom}" stroke="#e7dfd1" stroke-width="1"/>')
+        parts.append(f'<text x="{xx:.1f}" y="{height-bottom+18}" text-anchor="middle" font-size="10" fill="#69777a">{tick} %</text>')
+    for tick in (0, 20, 40, 60, 80):
+        yy = y(tick)
+        parts.append(f'<line x1="{left}" y1="{yy:.1f}" x2="{width-right}" y2="{yy:.1f}" stroke="#e7dfd1" stroke-width="1"/>')
+        parts.append(f'<text x="{left-9}" y="{yy+3:.1f}" text-anchor="end" font-size="10" fill="#69777a">{tick} %</text>')
+    # EU reference
+    eu_x, eu_y = x(71), y(30)
+    parts.append(f'<line x1="{eu_x:.1f}" y1="{top}" x2="{eu_x:.1f}" y2="{height-bottom}" stroke="#123c46" stroke-width="1" stroke-dasharray="4 4" opacity=".35"/>')
+    parts.append(f'<line x1="{left}" y1="{eu_y:.1f}" x2="{width-right}" y2="{eu_y:.1f}" stroke="#123c46" stroke-width="1" stroke-dasharray="4 4" opacity=".35"/>')
+    parts.append(f'<text x="{eu_x+5:.1f}" y="{top+14}" font-size="9" fill="#69777a">UE-27: 71 %</text>')
+    parts.append(f'<text x="{left+4}" y="{eu_y-6:.1f}" font-size="9" fill="#69777a">UE-27: 30 %</text>')
+    label_offsets = {
+        "ES": (10, -10), "EL": (7, -7), "CY": (-18, 16), "PT": (-25, -7),
+        "FI": (9, 3), "DK": (9, 12), "RO": (-25, 4), "MT": (-18, 16),
+    }
+    for code, row in sorted(qc2.items(), key=lambda item: int(item[1]["qc2_2026"])):
+        if code not in dims:
+            continue
+        xx, yy = x(int(row["qc2_2026"])), y(int(dims[code]["qc12a4_2026"]))
+        is_spain = code == "ES"
+        parts.append(
+            f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="{7 if is_spain else 4.2}" '
+            f'fill="{"#d99532" if is_spain else "#123c46"}" stroke="#fffdf8" stroke-width="1.5">'
+            f'<title>{esc(row["pais"])}: {row["qc2_2026"]} % percepción; {dims[code]["qc12a4_2026"]} % afectación</title></circle>'
+        )
+        if code in label_offsets:
+            dx, dy = label_offsets[code]
+            parts.append(
+                f'<text x="{xx+dx:.1f}" y="{yy+dy:.1f}" font-size="9.5" font-weight="{"800" if is_spain else "600"}" '
+                f'fill="{"#8a5a12" if is_spain else "#1e292d"}">{esc(row["pais"])}</text>'
+            )
+    # EU marker
+    parts.append(f'<path d="M {eu_x:.1f} {eu_y-5:.1f} L {eu_x+5:.1f} {eu_y:.1f} L {eu_x:.1f} {eu_y+5:.1f} L {eu_x-5:.1f} {eu_y:.1f} Z" fill="#fffdf8" stroke="#123c46" stroke-width="1.5"/>')
+    parts.append(f'<text x="{eu_x+10:.1f}" y="{eu_y+3:.1f}" font-size="9" fill="#123c46">UE-27</text>')
+    parts.append(f'<text x="{left}" y="20" font-size="10" font-weight="800" fill="#123c46" letter-spacing=".08em">AFECTACIÓN PERSONAL ↗</text>')
+    parts.append(f'<text x="{width-right}" y="{height-12}" text-anchor="end" font-size="10" font-weight="800" fill="#123c46" letter-spacing=".08em">PERCEPCIÓN DE CORRUPCIÓN →</text>')
+    parts.append("</g></svg>")
+    return "".join(parts)
+
+
+def paired_bars_svg() -> str:
+    """Barras emparejadas España/UE para los seis indicadores de país."""
+    dims = {r["codigo"]: r for r in dimension_rows()}
+    es, ue = dims["ES"], dims["EU27"]
+    rows = [
+        ("Afectación personal", "qc12a4"),
+        ("Instituciones locales", "qc12a1"),
+        ("Instituciones nacionales", "qc12a2"),
+        ("Partidos políticos", "qc4p"),
+        ("Tolerancia: inaceptable", "qc1t_unacc"),
+        ("Confianza en la justicia", "qc8j"),
+    ]
+    width, height = 780, 430
+    left, right, top, row_h = 218, 78, 44, 54
+    bar_w = width - left - right
+    parts = [
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-labelledby="paired-title paired-desc">',
+        '<title id="paired-title">España y UE-27 en seis indicadores del Eurobarómetro 573</title>',
+        '<desc id="paired-desc">Barras emparejadas. La barra ámbar es España; la barra petróleo, la media UE-27. Cada fila usa la misma escala de 0 a 100.</desc>',
+        '<rect width="100%" height="100%" fill="#fffdf8"/>',
+        '<g font-family="Inter,system-ui,sans-serif">',
+        '<rect x="480" y="14" width="9" height="9" fill="#d99532"/><text x="494" y="22" font-size="9" fill="#69777a">España</text>',
+        '<rect x="550" y="14" width="9" height="9" fill="#123c46"/><text x="564" y="22" font-size="9" fill="#69777a">UE-27</text>',
+    ]
+    for i, (label, key) in enumerate(rows):
+        y0 = top + i * row_h
+        es_v, ue_v = int(es[f"{key}_2026"]), int(ue[f"{key}_2026"])
+        parts.append(f'<text x="4" y="{y0+25}" font-size="11.5" fill="#1e292d">{esc(label)}</text>')
+        parts.append(f'<rect x="{left}" y="{y0+10}" width="{bar_w}" height="26" rx="3" fill="#f1eadf"/>')
+        parts.append(f'<rect x="{left}" y="{y0+12}" width="{bar_w*es_v/100:.1f}" height="9" rx="4" fill="#d99532"/>')
+        parts.append(f'<rect x="{left}" y="{y0+24}" width="{bar_w*ue_v/100:.1f}" height="9" rx="4" fill="#123c46"/>')
+        parts.append(f'<text x="{left+bar_w+8}" y="{y0+18}" font-size="10.5" font-weight="800" fill="#8a5a12">{es_v} %</text>')
+        parts.append(f'<text x="{left+bar_w+8}" y="{y0+31}" font-size="9.5" fill="#69777a">{ue_v} %</text>')
+    parts.append(f'<text x="{left}" y="{height-10}" font-size="9" fill="#69777a">0 %</text>')
+    parts.append(f'<text x="{left+bar_w}" y="{height-10}" text-anchor="end" font-size="9" fill="#69777a">100 %</text>')
+    parts.append("</g></svg>")
+    return "".join(parts)

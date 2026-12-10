@@ -1,0 +1,31 @@
+id,pregunta,indicador,bloque,categoria,espana_2026,ue27_2026,espana_2025,ue27_2025,diferencia_es_ue,fuente_pagina,estado,nota
+SP573-01,QC2,Corrupción considerada extendida,percepcion,Total,92,71,89,69,21,Factsheet España p.1; informe SP573,extraido,Percepción; no experiencia personal
+SP573-02,QC12a.4,Se siente personalmente afectado por la corrupción,experiencia,Total,53,30,51,30,23,Factsheet España p.2,extraido,No equivale a haber sufrido un soborno
+SP573-03,QC9a,Ha experimentado o presenciado corrupción en los últimos 12 meses,experiencia,Total,4,5,4,5,-1,Factsheet España p.2,extraido,Experiencia o testimonio reciente
+SP573-04,QC12a,Corrupción en instituciones públicas nacionales,instituciones,Total,90,76,87,73,14,Factsheet España p.1,extraido,Percepción institucional
+SP573-05,QC12a,Corrupción en instituciones locales o regionales,instituciones,Total,85,74,85,70,11,Factsheet España p.1,extraido,Percepción institucional
+SP573-06,QC4,Sobornos y abuso de poder entre partidos políticos,instituciones,Total,75,53,79,51,22,Factsheet España p.1,extraido,Percepción de ámbito político
+SP573-07,QC4,Sobornos y abuso entre políticos nacionales/regionales/locales,instituciones,Total,67,49,66,46,18,Factsheet España p.1,extraido,Percepción de ámbito político
+SP573-08,QC4,Sobornos y abuso entre funcionarios que adjudican contratos públicos,instituciones,Total,59,39,53,38,20,Factsheet España p.1,extraido,Percepción de contratación pública
+SP573-09,QC4,Sobornos y abuso entre empresas privadas,instituciones,Total,31,31,31,31,0,Factsheet España p.1,extraido,Percepción de ámbito económico
+SP573-10,QC1T,Prácticas corruptas inaceptables,tolerancia,Total,77,60,81,64,17,Factsheet España p.2,extraido,2025 calculado desde la variación publicada
+SP573-11,QC5,Conoce personalmente a alguien que acepta o ha aceptado sobornos,experiencia,Sí,7,10,7,9,-3,Factsheet España p.3,extraido,Conocimiento indirecto; no experiencia propia
+SP573-12,QC12a,Relaciones demasiado estrechas entre empresas y política llevan a corrupción,politica_economia,De acuerdo,83,79,83,77,4,Factsheet España p.3,extraido,Percepción de captura política
+SP573-13,QC12a,Los casos de corrupción de alto nivel no se persiguen suficientemente,politica_economia,De acuerdo,78,69,78,66,9,Factsheet España p.3,extraido,Percepción de impunidad
+SP573-14,QC12a,El favoritismo y la corrupción obstaculizan la competencia empresarial,politica_economia,De acuerdo,78,67,78,65,11,Factsheet España p.3,extraido,Percepción de desigualdad de oportunidades
+SP573-15,QC12a,La única forma de prosperar en los negocios es tener conexiones políticas,politica_economia,De acuerdo,54,54,53,51,0,Factsheet España p.3,extraido,Percepción de favoritismo
+SP573-16,QC11,Razón para no denunciar: difícil demostrar los hechos,denuncia,Sí,36,44,38,43,-8,Factsheet España p.4,extraido,Respuesta múltiple; no excluyente
+SP573-17,QC11,Razón para no denunciar: falta de protección frente a represalias,denuncia,Sí,32,31,26,27,1,Factsheet España p.4,extraido,Respuesta múltiple
+SP573-18,QC11,Razón para no denunciar: no sirve porque no se castiga a los responsables,denuncia,Sí,32,29,29,27,3,Factsheet España p.4,extraido,Respuesta múltiple
+SP573-19,QC11,Razón para no denunciar: no sabe dónde hacerlo,denuncia,Sí,20,21,21,21,-1,Factsheet España p.4,extraido,Respuesta múltiple
+SP573-20,QC11,Razón para no denunciar: miedo a problemas con la policía u otras autoridades,denuncia,Sí,25,20,19,18,5,Factsheet España p.4,extraido,Respuesta múltiple
+SP573-21,QC11,Razón para no denunciar: todos lo saben y nadie denuncia,denuncia,Sí,14,19,14,18,-5,Factsheet España p.4,extraido,Respuesta múltiple
+SP573-22,QC11,Razón para no denunciar: nadie quiere traicionar a nadie,denuncia,Sí,8,19,11,19,-11,Factsheet España p.4,extraido,Respuesta múltiple
+SP573-23,QC11,Razón para no denunciar: no merece la pena el esfuerzo,denuncia,Sí,24,18,24,18,6,Factsheet España p.4,extraido,Respuesta múltiple
+SP573-24,QC8,Confiaría en la policía para tramitar una denuncia,confianza,Sí,58,59,63,61,-1,Factsheet España p.4,extraido,"Confianza declarada, no eficacia real"
+SP573-25,QC8,Confiaría en la justicia para tramitar una denuncia,confianza,Sí,33,24,34,23,9,Factsheet España p.4,extraido,"Confianza declarada, no eficacia real"
+SP573-26,QC8,Confiaría en una agencia especializada anticorrupción,confianza,Sí,15,20,13,19,-5,Factsheet España p.4,extraido,Confianza declarada
+SP573-27,QC8,Confiaría en el Defensor del Pueblo,confianza,Sí,9,16,6,12,-7,Factsheet España p.4,extraido,Confianza declarada
+SP573-28,QC8,Confiaría en medios de comunicación o periodistas,confianza,Sí,9,15,9,13,-6,Factsheet España p.4,extraido,Confianza declarada
+SP573-29,QC8,Confiaría en ONG u otras asociaciones,confianza,Sí,2,7,2,6,-5,Factsheet España p.4,extraido,Confianza declarada
+SP573-30,QC8,Confiaría en un representante político,confianza,Sí,2,4,1,4,-2,Factsheet España p.4,extraido,Confianza declarada

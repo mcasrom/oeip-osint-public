@@ -222,7 +222,7 @@
         "source": "Comisión Europea",
         "csv": "/data/v1/eurobarometer-573-2026.csv",
         "json": "/data/v1/eurobarometer-573.json",
-        "rows": 10
+        "rows": 30
       }
     }
   ],
@@ -260,7 +260,7 @@
       "source": "Comisión Europea",
       "csv": "/data/v1/eurobarometer-573-2026.csv",
       "json": "/data/v1/eurobarometer-573.json",
-      "rows": 10
+      "rows": 30
     }
   },
   "release": "/data/releases/0.4.0/estudios.json"
