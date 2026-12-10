@@ -323,3 +323,11 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 .recent-item a:hover{text-decoration:underline}
 .recent-meta{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.4}
 @media(max-width:760px){.recent-grid{grid-template-columns:1fr}}
+
+.share-card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line)}
+.share-card-main{display:block;padding:12px 12px 0;text-decoration:none;color:inherit}
+.share-card-main:hover{background:#fbf7ef}
+.share-card-main img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.share-card-main h3{margin:14px 6px 6px}
+.share-card-main p{margin:0 6px}
+.share-actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 18px;margin:0}

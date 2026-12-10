@@ -904,20 +904,21 @@ def datos_page() -> str:
 
 def tarjetas_page() -> str:
     cards = [
-        ("oeip.png", "OEIP · seis análisis", "Portada del observatorio: análisis de vivienda, encuestas, TIC y EPA.", "/estudios.html", "Elaboración OEIP · CC BY 4.0"),
+        ("oeip.png", "OEIP · análisis", "Portada del observatorio: seis expedientes, evaluaciones y datos verificables.", "/estudios.html", "Elaboración OEIP · CC BY 4.0"),
         ("vivienda-2026.png", "Vivienda 2026", "IPV 11,9 % anual; segunda mano 12,1 %. Precios, renta y presión territorial.", "/estudios/vivienda-2026.html", "INE IPV 3T 2026 · ECV 2025 · ETCL"),
         ("cis-3574.png", "CIS 3574 · sanidad", "Valoración, listas de espera, acceso y IA con 2.644 entrevistas.", "/estudios/cis-3574.html", "CIS 3574 · campo 21–24 jul 2026"),
         ("cis-3586.png", "CIS 3586 · contexto", "Confianza, empleo y tecnología en una muestra de 8.044 personas.", "/estudios/cis-3586.html", "CIS 3586 · campo 30 oct–11 nov 2026"),
         ("tic-2026.png", "TIC 2026 · IA", "El 54,8 % usa IA generativa; el CIS mide expectativas sobre robots y empleo.", "/estudios/tic-ia-2026.html", "INE TIC-H 2026 · CIS 3586"),
         ("epa-3t-2026.png", "EPA 3T 2026", "Más empleo y más paro: la ocupación crece, pero la entrada al mercado también.", "/estudios/epa-3t-2026.html", "INE EPA 3T 2026 · 27 oct 2026"),
+        ("eurobarometer-573.png", "Eurobarómetro SP573", "92 % de percepción, 53 % de afectación personal y 4 % de experiencia reciente. No se suman.", "/estudios/eurobarometer-573.html", "Comisión Europea · SP573 feb–mar 2026"),
     ]
     cards_html = "".join(
-        f'<article class="panel" style="margin:0"><img src="/assets/og/{esc(img)}" alt="{esc(title)} · tarjeta OEIP" width="1200" height="630" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);display:block"><h3 style="margin:14px 0 6px">{esc(title)}</h3><p class="small">{esc(desc)}</p><p class="source-line">{esc(source)}</p><p><a class="btn ghost" href="/assets/og/{esc(img)}" download>Descargar PNG</a> <a class="btn ghost" href="{page}">Ver análisis</a></p></article>'
+        f'<article class="share-card"><a class="share-card-main" href="{page}"><img src="/assets/og/{esc(img)}" alt="{esc(title)} · tarjeta OEIP" width="1200" height="630" loading="lazy"><h3>{esc(title)}</h3><p class="small">{esc(desc)}</p><p class="source-line">{esc(source)}</p></a><p class="share-actions"><a class="btn ghost" href="/assets/og/{esc(img)}" download>Descargar PNG</a> <a class="btn ghost" href="{page}">Ver análisis</a></p></article>'
         for img, title, desc, page, source in cards
     )
     body = pagehero(
         "Tarjetas para compartir",
-        "Seis piezas de 1200 × 630, listas para redes y prensa.",
+        "Siete piezas de 1200 × 630, listas para redes y prensa.",
         "Cada tarjeta lleva título, dato principal y fuente. No son un gráfico interactivo ni un informe: son una puerta de entrada al análisis completo, donde están la base, el método y los límites.",
         'Inicio <span>/</span> Tarjetas para compartir',
     ) + f'''
@@ -927,7 +928,7 @@ def tarjetas_page() -> str:
   <div class="note-box" style="margin-top:20px"><strong>Cómo citar una tarjeta.</strong> Castillo, M. (2026). «[título]». OEIP. https://oeip.pruebapublica.com · Licencia CC BY 4.0. Si se recorta o se añade texto, dilo; no se debe presentar una tarjeta como si fuera el análisis completo.</div>
 </section>
 </main>'''
-    return layout("Tarjetas para compartir", "Tarjetas PNG 1200×630 de los análisis OEIP, con fuente y licencia CC BY 4.0.", body, "/tarjetas.html")
+    return layout("Tarjetas para compartir", "Siete tarjetas PNG 1200×630 de los análisis OEIP, clicables, con fuente y licencia CC BY 4.0.", body, "/tarjetas.html")
 
 
 def cambios_page() -> str:
