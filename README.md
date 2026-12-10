@@ -24,7 +24,7 @@ Además, dos evaluaciones: la electoral de 2023 (CIS 3411) y la metodológica de
 - **30/30 filas** cotejadas contra la factsheet y el anexo oficiales.
 - Una incidencia corregida: agencia anticorrupción y Defensor del Pueblo estaban intercambiados en QC8.
 - **5 visualizaciones** publicadas.
-- **53 tests** superados.
+- **54 tests** superados, incluida la auditoría de coherencia entre catálogo, datos y estudios.
 - Validación externa: `data/processed/sp573-validacion-externa.csv` y `docs/sp573-validacion-externa.md`.
 - No hay evaluación del 29N: faltan escrutinio oficial y candidaturas.
 
@@ -58,9 +58,10 @@ data/
   processed/      agregados, matrices y validación
   raw/            originales de trabajo, fuera de la web pública
 scripts/
-  build_web.py    generador principal
+  build_web.py            generador principal
   build_eurobarometer.py
   make_public_web.py
+  audit_coherencia.py     catálogo, datos y estudios
 tests/
   test_sp573.py
   test_web_shell.py

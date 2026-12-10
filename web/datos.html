@@ -366,7 +366,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
     </nav>
     <div class="header-meta">
       <span class="mockbadge">Investigación abierta · v0.4.0</span>
-      <time class="headerstamp" datetime="2026-12-10T15:07:32Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-10 · 15:07 UTC</span><span class="stampshort">10/12 · 15:07 UTC</span></time>
+      <time class="headerstamp" datetime="2026-12-10T15:29:07Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-10 · 15:29 UTC</span><span class="stampshort">10/12 · 15:29 UTC</span></time>
     </div>
   </div>
 </header>
@@ -374,7 +374,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 <div class="pagehero"><div class="crumbs">Inicio <span>/</span> Datos y descargas</div><p class="kickerline">05 · Datos y descargas</p><h1>Lo que se publica y lo que se conserva.</h1><p class="lede">Publico agregados reproducibles de los análisis y conservo fuera de la web los PDF, Excel y microdatos originales. Un CSV agregado no es un microdato: no contiene filas individuales.</p></div>
 
 <section class="page-section">
-  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Descarga pública · seis estudios</strong><span>Los CSV y JSON contienen agregados que sostienen las tablas y los gráficos. No contienen respuestas individuales ni identificadores.</span></div></div>
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Descarga pública · seis expedientes · cinco datasets</strong><span>Los CSV y JSON contienen agregados que sostienen las tablas y los gráficos. No contienen respuestas individuales ni identificadores.</span></div></div>
   <div class="table-wrap"><table class="data-table">
     <thead><tr><th>Recurso</th><th>Contenido</th><th>Formato</th><th>Acceso</th></tr></thead>
     <tbody>
@@ -386,6 +386,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       <tr><td><strong>TIC 2026 + CIS 3586 · agregados</strong><br><span class="badge ok">publicado</span></td><td>Uso de IA, edad, estudios, habilidades y expectativas sobre robots.</td><td><a href="/data/v1/ine-tic-2026-agregados.csv" download>CSV</a> · <a href="/data/v1/tic-2026.json">JSON</a></td><td>Público</td></tr>
       <tr><td><strong>EPA 3T 2026 · agregados</strong><br><span class="badge ok">publicado</span></td><td>Ocupación, paro, actividad, sectores, hogares y tasas por CCAA.</td><td><a href="/data/v1/ine-epa-3t-2026-agregados.csv" download>CSV</a> · <a href="/data/v1/epa-3t-2026.json">JSON</a></td><td>Público</td></tr>
       <tr><td><strong>Eurobarómetro SP573 · agregados</strong><br><span class="badge ok">publicado</span></td><td>Percepción, afectación personal, experiencia reciente e instituciones en España y UE-27; base y pregunta por fila.</td><td><a href="/data/v1/eurobarometer-573-2026.csv" download>CSV</a> · <a href="/data/v1/eurobarometer-573.json">JSON</a></td><td>Público</td></tr>
+      <tr><td><strong>Eurobarómetro SP573 · contraste</strong><br><span class="badge ok">publicado</span></td><td>30/30 filas cotejadas con factsheet y anexo; una incidencia corregida en QC8.</td><td><a href="/data/v1/sp573-validacion-externa.csv" download>CSV</a></td><td>Público</td></tr>
       <tr><td><strong>CIS 3586 · contexto</strong><br><span class="badge context">sin dataset</span></td><td>Resultados analizados en el expediente; no se publica como CSV mientras no se cierre su ficha de datos.</td><td>—</td><td>Expediente</td></tr>
       <tr><td><strong>Originales y microdatos</strong><br><span class="badge blocked">no servidos</span></td><td>PDF, Excel, ZIP y microdatos de CIS/Sanidad.</td><td>—</td><td>Fuente oficial / archivo interno</td></tr>
     </tbody>
@@ -394,7 +395,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 <section class="page-section">
   <div class="sectionhead"><div><p class="eyebrow">Cómo leer el CSV</p><h2>Una fila, un resultado y su base.</h2></div><p class="lede">Cada fila declara pregunta, indicador, categoría, valor, unidad, base, ponderación y procedencia. Los agregados de vivienda y las estimaciones autonómicas llevan su fuente y su base.</p></div>
   <div class="two-col">
-    <div class="panel"><h3>Qué incluye</h3><p class="small">Agregados de vivienda, CIS 3574 y estimaciones por comunidad autónoma. Los porcentajes están redondeados a dos decimales; las bases se declaran en cada fila.</p></div>
+    <div class="panel"><h3>Qué incluye</h3><p class="small">Agregados de cinco datasets: vivienda, CIS 3574, TIC 2026 + CIS 3586, EPA 3T 2026 y Eurobarómetro SP573. El CIS 3586 se documenta como contexto sin CSV propio. Las bases se declaran en cada fila.</p></div>
     <div class="panel"><h3>Qué no incluye</h3><p class="small">Microdatos, respuestas individuales, identificadores, PDF, Excel ni el ZIP original. Tampoco incluye una estimación electoral: el 3574 es una encuesta sanitaria.</p></div>
   </div>
   <p class="source-line">Fuente: CIS 3574, Barómetro Sanitario 2026 (2.ª oleada), y nota técnica del Ministerio de Sanidad. Elaboración: OEIP. Licencia de los análisis y visualizaciones propias: CC BY 4.0; datos de terceros según su fuente.</p>
