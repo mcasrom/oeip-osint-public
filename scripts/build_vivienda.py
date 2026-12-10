@@ -198,6 +198,56 @@ def bar_svg(items: list[tuple[str, float]], *, width: int = 760, max_value: floa
     return "".join(parts)
 
 
+def scatter_renta_ipv(regions: list[dict]) -> str:
+    """Dispersión renta 2025 frente a IPV 2026; 17 CCAA, sin Ceuta/Melilla."""
+    points = [
+        item for item in regions
+        if item.get("renta_2025") is not None and item.get("ipv_2026") is not None
+        and item.get("geo") not in {"Ceuta", "Melilla"}
+    ]
+    width, height = 760, 470
+    left, right, top, bottom = 58, 92, 48, 66
+    xmin, xmax, ymin, ymax = 30000, 48000, 8, 17.5
+    def x(v: float) -> float:
+        return left + (v - xmin) / (xmax - xmin) * (width - left - right)
+    def y(v: float) -> float:
+        return top + (ymax - v) / (ymax - ymin) * (height - top - bottom)
+    parts = [
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-labelledby="renta-ipv-title renta-ipv-desc">',
+        '<title id="renta-ipv-title">Renta de los hogares y subida del IPV por comunidad autónoma</title>',
+        '<desc id="renta-ipv-desc">Cada punto es una comunidad autónoma. El eje horizontal es la renta neta media por hogar de 2025; el vertical, la variación anual del IPV en el tercer trimestre de 2026. Murcia aparece destacada. Ceuta y Melilla están excluidas.</desc>',
+        '<rect width="100%" height="100%" fill="#fffdf8"/>',
+        '<g font-family="Inter,system-ui,sans-serif">',
+    ]
+    for tick in (30000, 35000, 40000, 45000):
+        xx = x(tick)
+        parts.append(f'<line x1="{xx:.1f}" y1="{top}" x2="{xx:.1f}" y2="{height-bottom}" stroke="#e7dfd1"/>')
+        parts.append(f'<text x="{xx:.1f}" y="{height-bottom+18}" text-anchor="middle" font-size="9.5" fill="#69777a">{tick//1000}.000 €</text>')
+    for tick in (8, 10, 12, 14, 16):
+        yy = y(tick)
+        parts.append(f'<line x1="{left}" y1="{yy:.1f}" x2="{width-right}" y2="{yy:.1f}" stroke="#e7dfd1"/>')
+        parts.append(f'<text x="{left-9}" y="{yy+3:.1f}" text-anchor="end" font-size="9.5" fill="#69777a">{tick} %</text>')
+    offsets = {
+        "Murcia": (9, 4), "Asturias": (-10, -8), "Castilla y León": (-25, 10),
+        "País Vasco": (-56, 12), "Navarra": (-44, -8), "Madrid": (-35, 13),
+    }
+    for item in points:
+        xx, yy = x(item["renta_2025"]), y(item["ipv_2026"])
+        is_murcia = item["geo"] == "Murcia"
+        color = "#d99532" if is_murcia else "#123c46"
+        parts.append(
+            f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="{6.5 if is_murcia else 4.2}" fill="{color}" stroke="#fffdf8" stroke-width="1.5">'
+            f'<title>{esc(item["geo"])}: renta {fmt(item["renta_2025"], 0)} €; IPV {fmt(item["ipv_2026"])} %</title></circle>'
+        )
+        if item["geo"] in offsets:
+            dx, dy = offsets[item["geo"]]
+            parts.append(f'<text x="{xx+dx:.1f}" y="{yy+dy:.1f}" font-size="9" font-weight="{"800" if is_murcia else "600"}" fill="{"#8a5a12" if is_murcia else "#1e292d"}">{esc(item["geo"])}</text>')
+    parts.append(f'<text x="{left}" y="20" font-size="10" font-weight="800" fill="#123c46" letter-spacing=".08em">IPV ANUAL 3T 2026</text>')
+    parts.append(f'<text x="{width-right}" y="{height-14}" text-anchor="end" font-size="10" font-weight="800" fill="#123c46" letter-spacing=".08em">RENTA NETA MEDIA POR HOGAR 2025 →</text>')
+    parts.append("</g></svg>")
+    return "".join(parts)
+
+
 def page(layout, pagehero) -> str:
     m = metrics()
     n = m["national"]
@@ -282,8 +332,28 @@ def page(layout, pagehero) -> str:
   <div class="note-box"><strong>Ceuta y Melilla.</strong> Tienen IPV general, pero no todas las desagregaciones de nueva/segunda mano. Sus rentas y tasas deben leerse con cautela por el tamaño de muestra. No se usan para concluir una tendencia estable.</div>
 </section>
 
+<section class="page-section" id="exploracion-renta">
+  <div class="sectionhead"><div><p class="eyebrow">05 · Exploración</p><h2>Renta y precio: asociación territorial, no causalidad.</h2></div><p class="lede">En 2026, las comunidades con menor renta por hogar tienden a mostrar una subida anual del IPV más alta. La relación no estaba en 2025 y no demuestra que la renta cause el precio: es una señal descriptiva con 17 unidades.</p></div>
+  <div class="viz">{scatter_renta_ipv(regions)}<div class="viz-caption">Cada punto es una comunidad autónoma. Ceuta y Melilla quedan fuera. Renta de 2025 frente a variación anual del IPV en el 3T 2026. El eje vertical no empieza en cero.</div></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Comparación</th><th class="num">r</th><th class="num">p</th><th class="num">n</th><th>Lectura</th></tr></thead>
+    <tbody>
+      <tr><td>Renta 2025 · IPV 2026 (Pearson)</td><td class="num">−0,615</td><td class="num">0,009</td><td class="num">17</td><td>Asociación negativa moderada.</td></tr>
+      <tr><td>Renta 2025 · IPV 2026 (Spearman)</td><td class="num">−0,556</td><td class="num">0,020</td><td class="num">17</td><td>Ordena de forma parecida; no es el p=0,009 del Pearson.</td></tr>
+      <tr><td>Renta 2025 · IPV 2025</td><td class="num">−0,290</td><td class="num">0,259</td><td class="num">17</td><td>En 2025 no se observa el patrón.</td></tr>
+      <tr><td>Diferencia 2025–2026 (Fisher)</td><td class="num">—</td><td class="num">0,268</td><td class="num">17</td><td>El cambio entre ambos años no es significativo.</td></tr>
+      <tr><td>Crecimiento de la renta · IPV 2026</td><td class="num">−0,211</td><td class="num">0,415</td><td class="num">17</td><td>La señal es de nivel de renta, no de caída de la renta.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="two-col">
+    <div class="panel"><h3>Murcia, caso de seguimiento</h3><p class="small"><strong>14,5 %</strong> de IPV anual, <strong>34.155 €</strong> de renta media por hogar y <strong>10,05 pp</strong> de diferencial IPV−renta en 2025. El paro del 3T 2026 es <strong>10,80 %</strong>, por encima de la media. Es un caso para seguimiento local, no una prueba de causalidad.</p></div>
+    <div class="panel"><h3>Paro y vivienda</h3><p class="small">Paro 3T 2026 frente a IPV 2026: <strong>r = 0,28</strong>, <strong>p = 0,27</strong>, n=17. No hay asociación lineal clara; eso no demuestra que no exista relación. Son datos ecológicos y pueden estar confundidos por renta, demanda y oferta.</p></div>
+  </div>
+  <div class="note-box"><strong>Límites de esta exploración.</strong> 17 unidades; medias autonómicas, no hogares; renta de 2025 frente a IPV de 2026; una sola fotografía. No es una relación causal, no permite ordenar comunidades como “más o menos accesibles” y no se usa para una proyección. El cambio 2025–2026 no alcanza significación estadística.</div>
+  <p class="source-line">Datos: <a href="/data/v1/vivienda-2026-agregados.csv" download>CSV agregado</a> · <a href="/estudios/epa-3t-2026.html">EPA 3T 2026</a> para el paro. Cálculos propios sobre INE IPV 3T 2026 y ECV 2025.</p>
+</section>
 <section class="page-section">
-  <div class="sectionhead"><div><p class="eyebrow">05 · Límites</p><h2>Lo que este análisis no dice.</h2></div><p class="lede">La precisión también consiste en no mezclar indicadores que no comparten periodo, población o definición.</p></div>
+  <div class="sectionhead"><div><p class="eyebrow">06 · Límites</p><h2>Lo que este análisis no dice.</h2></div><p class="lede">La precisión también consiste en no mezclar indicadores que no comparten periodo, población o definición.</p></div>
   <div class="two-col">
     <div class="panel"><h3>Qué se puede afirmar</h3><ul class="small"><li>El IPV general subió un 11,9 % anual en el 3T 2026 y un 2,7 % trimestral.</li><li>La segunda mano creció más que la vivienda nueva.</li><li>Hay diferencias territoriales amplias: de 9,2 % a 16,7 % anual.</li><li>En 2025, el IPV creció más que la renta media por hogar y el coste salarial.</li></ul></div>
     <div class="panel"><h3>Qué no se puede afirmar</h3><ul class="small"><li>Que el IPV sea el precio del alquiler o un €/m².</li><li>Que el diferencial de 2025 sea una tasa de esfuerzo.</li><li>Que los datos de 2026 de precios se puedan comparar con renta de 2025 como si fueran el mismo año.</li><li>Que exista una relación causal entre precios, renta y salarios.</li></ul></div>
