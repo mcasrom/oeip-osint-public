@@ -249,6 +249,7 @@ def page(layout, pagehero) -> str:
     <tr><td>Segunda mano</td><td class="num">{fmt(n["usada_2026"])} %</td><td class="num">{fmt(n["usada_2025"])} %</td><td>El componente que más presiona el índice general.</td></tr>
     <tr><td>IPV trimestral general</td><td class="num">{fmt(n["general_trim_2026"])} %</td><td class="num">—</td><td>La subida no es solo un efecto de doce meses: también avanza en el trimestre.</td></tr>
   </tbody></table></div>
+  <div class="note-box"><strong>Contexto Eurostat, serie distinta.</strong> El índice armonizado de precios de vivienda (2015=100, vivienda existente) marca un crecimiento interanual de <strong>+12,9 % en España</strong> y <strong>+4,6 % en la UE-27</strong> en el 2T 2026 (<a href="https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table?lang=en" target="_blank" rel="noopener">Eurostat, prc_hpi_q</a>). No es el IPV del INE (11,9 % en el 3T): distinta fuente, periodo y definición; no se mezclan.</div>
   <div class="note-box"><strong>No es alquiler.</strong> El IPV mide precios de adquisición de vivienda. No es el precio del alquiler, no es el IPC de la vivienda y no es un precio medio en €/m². No se mezcla con el mercado de alquiler en esta página.</div>
 </section>
 

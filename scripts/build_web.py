@@ -573,6 +573,7 @@ def evaluacion_electoral_3411_page() -> str:
         ("BNG", "1,0", "0,6", "+0,4", "2–3", "1", "No"),
         ("CCa", "0,3", "0,5", "−0,2", "0–1", "1", "Sí"),
         ("CUP", "0,6", "0,4", "+0,2", "0–1", "0", "Sí"),
+        ("UPN", "—", "0,2", "—", "—", "1", "—"),
     ]
     # Gráfico de puntos: estimación CIS frente a resultado oficial.
     chart_rows = [
@@ -632,7 +633,7 @@ def evaluacion_electoral_3411_page() -> str:
     <thead><tr><th>Partido</th><th>CIS %</th><th>Oficial %</th><th>Diferencia</th><th>Escaños CIS</th><th>Escaños oficiales</th><th>Rango</th></tr></thead>
     <tbody>{''.join(f'<tr><td>{esc(a)}</td><td class="num">{esc(b)}</td><td class="num">{esc(c)}</td><td class="num">{esc(d)}</td><td>{esc(e)}</td><td class="num">{esc(f)}</td><td>{esc(g)}</td></tr>' for a,b,c,d,e,f,g in rows)}</tbody>
   </table></div>
-  <p class="source-line">CIS 3411: estimación de voto, n=29.201, campo 8–27 jun 2023, CATI, ±0,6 %. Oficial: Ministerio del Interior, Congreso 23J, 24.688.087 votos válidos. Porcentajes sobre voto válido.</p>
+  <p class="source-line">CIS 3411: estimación de voto, n=29.201, campo 8–27 jun 2023, CATI, ±0,6 %. Oficial: Ministerio del Interior, Congreso 23J, 24.688.087 votos válidos. Porcentajes sobre voto válido. <strong>Total oficial: 350 escaños.</strong> UPN (1) no forma parte de las 11 fuerzas con estimación CIS; se incluye solo para cerrar el total.</p>
 </section>
 <section class="page-section">
   <div class="two-col">

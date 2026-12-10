@@ -285,6 +285,7 @@ def build_ficha() -> str:
     <tbody>{''.join(rows)}</tbody>
   </table></div>
   <p class="source-line">Los PDF, Excel y microdatos originales no se sirven desde OEIP. Los enlaces apuntan al CIS; los hashes se calcularon sobre las copias conservadas para el análisis. La ficha técnica del CIS fija universo, campo, afijación, ponderación, modo y error muestral.</p>
+  <p class="section-note"><strong>Precisión:</strong> el ±1,9 % es una aproximación bajo muestreo aleatorio simple (p=q, 95,5 %). La afijación es no proporcional y el cálculo no incorpora el efecto de diseño; no debe leerse como intervalo exacto de cada estimación.</p>
   <h3>Cifras que difieren y por qué</h3>
   <div class="table-wrap"><table class="data-table">
     <thead><tr><th>Indicador</th><th>Fuente oficial</th><th>Recálculo microdatos</th><th>Criterio publicado</th></tr></thead>
@@ -531,7 +532,7 @@ def build_body(layout, pagehero) -> str:
     <div class="panel"><h3>Pregunta pendiente</h3><p class="small">¿La barrera de 35–49 años se mantiene al controlar situación laboral, hijos a cargo, territorio y uso previo de urgencias? Responderlo exige un modelo y bases por subgrupo, no otra tabla descriptiva sin control.</p></div>
   </div>
   <p class="source-line"><b>Pregunta:</b> P5A · <b>Base:</b> 2.153 personas que necesitaron consultar (excluye “no ha necesitado”, mutualidad, N.S./N.C.) · <b>Ponderación:</b> PESO · <b>Procedencia:</b> CIS 3574, microdatos MD3574.</p>
-  <p class="section-note"><strong>Bases:</strong> el total ponderado es 29,3 %; el 28,7 % anterior era el recuento sin ponderar. La tabla usa PESO. Los bloques de estudios, ingresos y clase social no suman 2.153 porque tienen no respuesta; no se imputa.</p>
+  <p class="section-note"><strong>Bases:</strong> el total ponderado es 29,3 %; el 28,7 % de clase alta/media-alta es una submuestra de 105 personas, no el total. El 28,7 % anterior del total era el recuento sin ponderar. La tabla usa PESO. Los bloques de estudios, ingresos y clase social no suman 2.153 porque tienen no respuesta; no se imputa.</p>
 </section>
 
 <section class="page-section" id="modelo">
