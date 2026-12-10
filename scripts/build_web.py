@@ -258,6 +258,16 @@ def index_page() -> str:
 </div>
 
 <main>
+  <section class="page-section" id="empieza">
+    <div class="wrap">
+      <div class="sectionhead"><div><p class="eyebrow">Empieza aquí</p><h2>Tres preguntas, tres expedientes.</h2></div><p class="lede">Si es la primera visita, empieza por una pregunta concreta. Cada tarjeta lleva a un análisis con su fuente, su base y sus límites.</p></div>
+      <div class="link-grid">
+        <a class="link-card" href="/estudios/epa-3t-2026.html"><span class="lc-kicker">Empleo</span><strong>¿Por qué suben ocupación y paro a la vez?</strong><span>EPA 3T 2026: actividad, sectores, contratos y hogares. Encuesta, no registro administrativo.</span></a>
+        <a class="link-card" href="/estudios/tic-ia-2026.html"><span class="lc-kicker">Tecnología</span><strong>¿Quién usa IA y quién queda fuera?</strong><span>TIC 2026 + CIS 3586: uso declarado, edad, estudios y expectativas sobre robots.</span></a>
+        <a class="link-card" href="/estudios/eurobarometer-573.html"><span class="lc-kicker">Corrupción</span><strong>¿Percepción, afectación o experiencia?</strong><span>SP573: 92 % de percepción, 53 % de afectación personal y 4 % de experiencia reciente. No se suman.</span></a>
+      </div>
+    </div>
+  </section>
   <section class="page-section">
     <div class="wrap">
       <div class="sectionhead"><div><p class="eyebrow">01 · Expedientes</p><h2>Seis documentos reales, seis lecturas.</h2></div><p class="lede">La vivienda analiza precios, renta y territorio; el 3586 es contexto documental; el 3574, salud pública con microdatos; el TIC 2026 se cruza con el 3586; y la EPA 3T 2026 analiza empleo.</p></div>
@@ -754,6 +764,20 @@ def metodologia_page() -> str:
     <div class="panel"><h3>Política</h3><ul class="small"><li>Se revisa la fuente primaria y se documenta el cambio.</li><li>No se elimina el rastro de la corrección.</li><li>No se cambia una cifra sin declarar la base anterior y la nueva.</li><li>Las correcciones se anotan en <a href="/cambios.html#correcciones">Cambios → Registro de correcciones</a>.</li></ul></div>
     <div class="panel"><h3>Contacto</h3><p class="small">Correo de recepción: <!--email_off--><a href="mailto:info@pruebapublica.com?subject=Corrección%20OEIP">info@pruebapublica.com</a><!--/email_off-->.<br>Asunto recomendado: <strong>«Corrección OEIP»</strong>.<br>Incluye la URL, el dato discutido y la fuente que lo respalda.</p><p class="small">Las correcciones recibidas se revisan y, si procede, se publican con el mismo criterio que el resto del expediente.</p></div>
   </div>
+</section>
+<section class="page-section" id="comparacion-temporal">
+  <div class="sectionhead"><div><p class="eyebrow">Comparación temporal</p><h2>No toda variación es comparable.</h2></div><p class="lede">Antes de leer un cambio como tendencia, se comprueba que la fuente, la pregunta, el universo, la base y el modo sean equivalentes. Si no lo son, se etiqueta como contexto.</p></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Condición</th><th>Qué se exige</th><th>Si no se cumple</th></tr></thead>
+    <tbody>
+      <tr><td>Fuente y pregunta</td><td>Mismo organismo y redacción equivalente de la pregunta.</td><td>No se presenta como serie; se describe por separado.</td></tr>
+      <tr><td>Universo</td><td>Misma población objetivo y edad.</td><td>No se compara el porcentaje; solo el contexto.</td></tr>
+      <tr><td>Base y ponderación</td><td>Denominador y pesos declarados y equivalentes.</td><td>Se declara la diferencia y no se calcula el delta.</td></tr>
+      <tr><td>Modo y campo</td><td>Modo comparable y ventana temporal explícita.</td><td>Se marca como «no comparable» o «orientativo».</td></tr>
+      <tr><td>Unidad temporal</td><td>Misma unidad: mes, trimestre, oleada o año.</td><td>No se mezcla una variación trimestral con una anual.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="source-line">Una diferencia entre dos encuestas distintas no es una serie. Una variación agregada no permite atribuir trayectorias individuales. La comparación de 2025–2026 del SP573 se etiqueta como derivada porque no hay una nueva ola propia.</p>
 </section>
 <section class="page-section" id="protocolo-29n">
   <h2>Protocolo de evaluación del 29N</h2>
