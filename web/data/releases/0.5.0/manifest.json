@@ -2,6 +2,14 @@
   "version": "v0.5.0",
   "updated": "2026-12-20",
   "files": {
+    "ciberseguridad-2026.csv": {
+      "bytes": 75820,
+      "sha256": "6f0c637b2d2043f0d9da131107fcc93b32170665f8e237badf20b63e9629b0f4"
+    },
+    "ciberseguridad-2026.json": {
+      "bytes": 102345,
+      "sha256": "d47de4a114a47990e11f7ecc791ffcdcbff568a0c91525da15461b3573c51e0e"
+    },
     "cis-3563-agregados.csv": {
       "bytes": 5088,
       "sha256": "9e018d08539997296247b6fb2e87c077e467d97237e2d7e3390f5f654ad52935"
@@ -61,10 +69,6 @@
     "ine-tic-2026-agregados.csv": {
       "bytes": 2613,
       "sha256": "7b1a3224ac7c036b1143ec0665d70d47ce8874a34ec35b8f46d14796df919e62"
-    },
-    "recientes.json": {
-      "bytes": 5763,
-      "sha256": "df1314b18779d32b1a41e09fefecc71e5ba94b1230e9aa8501a4e9dd3a8aeaa4"
     },
     "sp573-paises-dimensiones.csv": {
       "bytes": 2446,

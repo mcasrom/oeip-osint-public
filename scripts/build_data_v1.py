@@ -72,7 +72,7 @@ def main() -> None:
     write_json("estudios.json", payload)
     manifest = {}
     for path in sorted(list(OUT.glob("*.json")) + list(OUT.glob("*.csv"))):
-        if path.name == "manifest.json":
+        if path.name in {"manifest.json", "recientes.json"}:
             continue
         raw = path.read_bytes()
         manifest[path.name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}

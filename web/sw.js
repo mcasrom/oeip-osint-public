@@ -1,4 +1,4 @@
-const CACHE = 'oeip-v0.4.0';
+const CACHE = 'oeip-v0.5.0';
 const CORE = ['/', '/estudios.html', '/suscribirse.html', '/assets/css/oeip.css', '/manifest.webmanifest'];
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE).then(function (cache) { return cache.addAll(CORE); }).then(function () { return self.skipWaiting(); }));

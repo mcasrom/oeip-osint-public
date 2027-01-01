@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="OEIP">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","Report"],"name":"Inmigración y coste de la vida: dos problemas, dos preguntas · OEIP","headline":"Inmigración y coste de la vida: dos problemas, dos preguntas · OEIP","description":"Nota de coyuntura OEIP con CIS 3594 y Eurobarómetro 106 sobre inmigración y coste de la vida: problema del país frente a problema personal, con fechas de campo y límites.","url":"https://oeip.pruebapublica.com/estudios/inmigracion-coste-vida-2026.html","image":"https://oeip.pruebapublica.com/assets/og/oeip.png","inLanguage":"es-ES","isPartOf":{"@type":"WebSite","name":"OEIP","url":"https://oeip.pruebapublica.com"},"author":{"@type":"Person","name":"Miguel Castillo"},"publisher":{"@type":"Organization","name":"OEIP","url":"https://oeip.pruebapublica.com","logo":{"@type":"ImageObject","url":"https://oeip.pruebapublica.com/assets/og/oeip.png"}},"license":"https://creativecommons.org/licenses/by/4.0/","datePublished":"2027-01-01","dateModified":"2027-01-01T11:52:06Z"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","Report"],"name":"Inmigración y coste de la vida: dos problemas, dos preguntas · OEIP","headline":"Inmigración y coste de la vida: dos problemas, dos preguntas · OEIP","description":"Nota de coyuntura OEIP con CIS 3594 y Eurobarómetro 106 sobre inmigración y coste de la vida: problema del país frente a problema personal, con fechas de campo y límites.","url":"https://oeip.pruebapublica.com/estudios/inmigracion-coste-vida-2026.html","image":"https://oeip.pruebapublica.com/assets/og/oeip.png","inLanguage":"es-ES","isPartOf":{"@type":"WebSite","name":"OEIP","url":"https://oeip.pruebapublica.com"},"author":{"@type":"Person","name":"Miguel Castillo"},"publisher":{"@type":"Organization","name":"OEIP","url":"https://oeip.pruebapublica.com","logo":{"@type":"ImageObject","url":"https://oeip.pruebapublica.com/assets/og/oeip.png"}},"license":"https://creativecommons.org/licenses/by/4.0/","datePublished":"2027-01-01","dateModified":"2027-01-01"}</script>
 <title>Inmigración y coste de la vida: dos problemas, dos preguntas · OEIP</title>
 <style>:root{
   --petrol:#123c46; --petrol-deep:#0b2b33; --paper:#f7f2e8; --paper-2:#efe8da;
@@ -383,7 +383,13 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 .latest-badge{display:inline-block!important;margin-left:8px;padding:2px 7px;border-radius:99px;background:#d99532;color:#20150a!important;font-size:9px!important;line-height:1.4!important;font-weight:850;letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
 @keyframes latestPulse{0%,100%{box-shadow:0 0 0 2px rgba(217,149,50,.16),0 0 16px rgba(217,149,50,.16)}50%{box-shadow:0 0 0 3px rgba(217,149,50,.30),0 0 28px rgba(217,149,50,.38)}}
 @media(prefers-reduced-motion:reduce){.link-card.is-latest,.doc-row.is-latest{animation:none}}
+
 @media(max-width:900px){.nav{flex-wrap:wrap;row-gap:10px}.navlinks{display:flex!important;flex-wrap:wrap;gap:6px 10px;font-size:10px;line-height:1.35;width:100%;order:3}.navlinks a{padding:2px 0}.mobilemenu{display:none!important}}
+
+/* fixes: botón ghost sobre fondo claro y overflow móvil de confianza */
+.study-actions .btn.ghost{color:var(--petrol);border-color:var(--line);background:var(--white)}
+.study-actions .btn.ghost:hover{color:var(--petrol);border-color:var(--amber);background:#fbf7ef}
+@media(max-width:640px){.cs .kpis{grid-template-columns:1fr!important}.cs .kpi{min-width:0;padding:14px}.cs .grid3,.cs .takeaways,.cs .limits{grid-template-columns:1fr!important}.cs .bars li{grid-template-columns:1fr 54px!important}.cs .bars .b-label{grid-column:1/3}.cs .bars .b-track{grid-column:1}.cs .dumb li{grid-template-columns:1fr auto!important}.cs .d-label{grid-column:1/3}.cs .d-track{grid-column:1/3}.cs .d-vals{text-align:left}.cs .d-axis{display:none}.cs{max-width:100%;overflow-x:hidden}}
 </style>
 </head>
 <body>
@@ -402,7 +408,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
     </nav>
     <div class="header-meta">
       <span class="mockbadge">Investigación abierta · v0.5.0</span>
-      <time class="headerstamp" datetime="2027-01-01T11:52:06Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2027-01-01 · 11:52 UTC</span><span class="stampshort">01/01 · 11:52 UTC</span></time>
+      <time class="headerstamp" datetime="2027-01-01T13:56:30Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2027-01-01 · 13:56 UTC</span><span class="stampshort">01/01 · 13:56 UTC</span></time>
     </div>
   </div>
 </header>
@@ -433,22 +439,22 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
     <tr><td>Eurobarómetro 106 · QA4 personal: «subida de precios / inflación / coste de la vida» (máx. 2)</td><td class="num"><strong>45 %</strong></td><td class="num">54 %</td><td>29 oct–22 nov 2026 · España 1.028; UE-27 26.336</td></tr>
     <tr><td>CIS 3594 · país: «crisis económica, problemas de índole económica» (top 3)</td><td class="num"><strong>23,3 %</strong></td><td class="num">—</td><td>1–9 dic 2026 · 5.030 entrevistas · ±1,4 %</td></tr>
     <tr><td>CIS 3594 · personal: «crisis económica, problemas de índole económica» (top 3)</td><td class="num"><strong>30,9 %</strong></td><td class="num">—</td><td>1–9 dic 2026 · 5.030 entrevistas · ±1,4 %</td></tr>
-    <tr><td>Eurostat · HICP, tasa anual (último dato disponible en la consulta)</td><td class="num"><strong>2,3 %</strong></td><td class="num">3,0 %</td><td>dic-2025 · índice general CP00 · RCH_A</td></tr>
+    <tr><td>Eurostat · HICP ECOICOP 2, tasa anual (último dato disponible: nov-2026)</td><td class="num"><strong>4,1 %</strong></td><td class="num">3,7 %</td><td>nov-2026 · total · prc_hicp_minr</td></tr>
   </tbody></table></div>
   <div class="note-box"><strong>No mezclar.</strong> «Crisis económica» del CIS y «coste de la vida» del Eurobarómetro no son categorías equivalentes; además, las encuestas usan distinto número máximo de respuestas y distinto método. El HICP de Eurostat mide la variación anual de precios de la cesta de consumo, no cuánta gente menciona el coste de la vida como problema. Las tres cosas se muestran separadas.</div>
-  <p class="source-line">Fuentes: <a href="https://www.cis.es/documents/d/guest/es3594mar_A-pdf" target="_blank" rel="noopener">CIS 3594 · avance de resultados (PDF)</a> · <a href="https://data.europa.eu/88u/dataset/s3683_106_2_std106_eng" target="_blank" rel="noopener">Eurobarómetro Estándar 106 · datos</a> · <a href="https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_manr/default/table?lang=en" target="_blank" rel="noopener">Eurostat · prc_hicp_manr</a>. HICP: último dato disponible en la API consultada (actualización 6-feb-2026); no hay dato posterior en esa consulta.</p>
+  <p class="source-line">Fuentes: <a href="https://www.cis.es/documents/d/guest/es3594mar_A-pdf" target="_blank" rel="noopener">CIS 3594 · avance de resultados (PDF)</a> · <a href="https://data.europa.eu/88u/dataset/s3683_106_2_std106_eng" target="_blank" rel="noopener">Eurobarómetro Estándar 106 · datos</a> · <a href="https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=en" target="_blank" rel="noopener">Eurostat · prc_hicp_minr</a> (ECOICOP 2, actualización 17-dic-2026). La serie antigua <code>prc_hicp_manr</code> termina en dic-2025 y no se usa aquí.</p>
 </section>
 
 <section class="page-section">
   <div class="sectionhead"><div><p class="eyebrow">03 · Límites</p><h2>Lo que esta nota no dice.</h2></div><p class="lede">La precisión también consiste en no convertir dos fuentes distintas en una serie común.</p></div>
   <div class="two-col">
-    <div class="panel"><h3>Qué se puede afirmar</h3><ul class="small"><li>En CIS 3594, la inmigración es problema del país para el 22,0 % y personal para el 9,4 %.</li><li>En Eurobarómetro 106, país 23 % y personal 7 % en España; país 14 % y personal 5 % en la UE-27.</li><li>En Eurobarómetro 106, el coste de la vida es problema del país para el 29 % en España y el 40 % en la UE-27; personal, 45 % y 54 %.</li><li>El HICP de Eurostat sitúa la tasa anual en el 2,3 % en España y el 3,0 % en la UE-27 en diciembre de 2025, último dato disponible en la consulta.</li></ul></div>
+    <div class="panel"><h3>Qué se puede afirmar</h3><ul class="small"><li>En CIS 3594, la inmigración es problema del país para el 22,0 % y personal para el 9,4 %.</li><li>En Eurobarómetro 106, país 23 % y personal 7 % en España; país 14 % y personal 5 % en la UE-27.</li><li>En Eurobarómetro 106, el coste de la vida es problema del país para el 29 % en España y el 40 % en la UE-27; personal, 45 % y 54 %.</li><li>El HICP de Eurostat (ECOICOP 2, total) sitúa la tasa anual en el <strong>4,1 % en España</strong> y el <strong>3,7 % en la UE-27</strong> en noviembre de 2026, último dato disponible.</li></ul></div>
     <div class="panel"><h3>Qué no se puede afirmar</h3><ul class="small"><li>Que el CIS y el Eurobarómetro midan lo mismo con preguntas idénticas.</li><li>Que «crisis económica» del CIS sea «coste de la vida» del Eurobarómetro.</li><li>Que el HICP mida preocupación ciudadana o que las encuestas midan precios.</li><li>Que la diferencia entre país y persona sea una relación causal o una resta entre encuestas.</li></ul></div>
   </div>
   <p class="source-line">Nota de coyuntura OEIP · fuentes citadas con enlace y fecha de campo. No sustituye a los expedientes de <a href="/estudios/vivienda-2026.html">Vivienda 2026</a> ni de <a href="/estudios/ciberseguridad-2026.html">Ciberseguridad 2026</a>.</p>
 </section>
-<section class="page-section" aria-label="Control de coherencia"><div class="note-box"><strong>Control de coherencia OEIP.</strong> Antes de actualizar este expediente se revisan: recuento de análisis, contextos y notas; fuentes y fechas de campo; enlaces internos; CSV/JSON y hashes; y que no se mezclen preguntas, universos o periodos. Última revisión: 2027-01-01. Si detectas una incoherencia, avisa a info@pruebapublica.com.</div></section>
 </main>
+    <section class="page-section" aria-label="Control de coherencia"><div class="note-box"><strong>Control de coherencia OEIP.</strong> Antes de actualizar este expediente se revisan: recuento de análisis, contextos y notas; fuentes y fechas de campo; enlaces internos; CSV/JSON y hashes; y que no se mezclen preguntas, universos o periodos. Última revisión: 2027-01-01. Si detectas una incoherencia, avisa a info@pruebapublica.com.</div></section>
 
 <section class="proyectos-cta" data-cta="soluciones" aria-label="Proyectos propios">
   <div class="wrap">
@@ -499,7 +505,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       </nav>
     </div>
   </div>
-  <div class="wrap footer-license">Código: <a href="https://github.com/mcasrom/oeip-osint-public" target="_blank" rel="noopener">AGPL-3.0</a> · Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Datos de terceros: licencia y atribución de su fuente · DOI: <a href="https://doi.org/10.5281/zenodo.25003070" target="_blank" rel="noopener">10.5281/zenodo.25003070</a> · <span class="mono">v0.5.0 · actualizado 2027-01-01 · 11:52 UTC</span></div>
+  <div class="wrap footer-license">Código: <a href="https://github.com/mcasrom/oeip-osint-public" target="_blank" rel="noopener">AGPL-3.0</a> · Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Datos de terceros: licencia y atribución de su fuente · DOI: <a href="https://doi.org/10.5281/zenodo.25003070" target="_blank" rel="noopener">10.5281/zenodo.25003070</a> · <span class="mono">v0.5.0 · actualizado 2027-01-01 · 13:56 UTC</span></div>
 </footer>
 <div class="note-mock"><div class="wrap"><span>OEIP · Investigación y análisis público</span><span>Datos verificables · Metodología abierta · v0.5.0</span></div></div>
 <script src="/pwa.js" defer></script>

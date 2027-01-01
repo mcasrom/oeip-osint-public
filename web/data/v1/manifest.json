@@ -2,6 +2,14 @@
   "version": "v0.5.0",
   "updated": "2026-12-22",
   "files": {
+    "ciberseguridad-2026.csv": {
+      "bytes": 75820,
+      "sha256": "6f0c637b2d2043f0d9da131107fcc93b32170665f8e237badf20b63e9629b0f4"
+    },
+    "ciberseguridad-2026.json": {
+      "bytes": 102345,
+      "sha256": "d47de4a114a47990e11f7ecc791ffcdcbff568a0c91525da15461b3573c51e0e"
+    },
     "cis-3563-agregados.csv": {
       "bytes": 5088,
       "sha256": "9e018d08539997296247b6fb2e87c077e467d97237e2d7e3390f5f654ad52935"
@@ -36,7 +44,7 @@
     },
     "estudios.json": {
       "bytes": 11916,
-      "sha256": "30a27f0083e35d9b4b273c92c199cb3f487fe24c942ac618a70f785474d863d3"
+      "sha256": "ddfa563186608a22bcfefa9ee7547b7a7c4211c710e3b6b0f8280fd9854eb1fc"
     },
     "eurobarometer-573-2026.csv": {
       "bytes": 5039,
@@ -61,10 +69,6 @@
     "ine-tic-2026-agregados.csv": {
       "bytes": 2613,
       "sha256": "7b1a3224ac7c036b1143ec0665d70d47ce8874a34ec35b8f46d14796df919e62"
-    },
-    "recientes.json": {
-      "bytes": 5787,
-      "sha256": "91c8e52bab1a8c5fa9e93a762606dadf23782212e654619e4cfeafbbe306b56e"
     },
     "sp573-paises-dimensiones.csv": {
       "bytes": 2446,
@@ -93,14 +97,6 @@
     "vivienda-2026.json": {
       "bytes": 38917,
       "sha256": "3e66afa4298f02cc2f55512d0386e904c8baf195e1a65fb551da438079bf8861"
-    },
-    "ciberseguridad-2026.csv": {
-      "bytes": 75820,
-      "sha256": "6f0c637b2d2043f0d9da131107fcc93b32170665f8e237badf20b63e9629b0f4"
-    },
-    "ciberseguridad-2026.json": {
-      "bytes": 102345,
-      "sha256": "d47de4a114a47990e11f7ecc791ffcdcbff568a0c91525da15461b3573c51e0e"
     }
   }
 }

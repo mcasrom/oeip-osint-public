@@ -5,49 +5,84 @@
     <link>https://oeip.pruebapublica.com/</link>
     <description>Análisis independientes de encuestas y estadísticas públicas, con método y límites declarados.</description>
     <language>es-ES</language>
-    <lastBuildDate>Sun, 20 Dec 2026 16:14:04 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 13:56:30 +0000</lastBuildDate>
     <atom:link href="https://oeip.pruebapublica.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Vivienda en España 2026: precios, renta y presión territorial</title>
-      <link>https://oeip.pruebapublica.com/estudios/vivienda-2026.html</link>
-      <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/vivienda-2026.html</guid>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 +0100</pubDate>
-      <description>IPV 3T 2026, vivienda nueva y usada, diferencias territoriales y comparación con renta y coste salarial. Sin confundirlo con el alquiler.</description>
+      <title>Ciberseguridad en España 2026: percepción, exposición digital y preparación empresarial</title>
+      <link>https://oeip.pruebapublica.com/estudios/ciberseguridad-2026.html</link>
+      <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/ciberseguridad-2026.html</guid>
+      <pubDate>Fri, 01 Jan 2027 13:56:30 +0000</pubDate>
+      <description>CIS / Comisión Europea / Eurostat / ONTSI</description>
     </item>
     <item>
-      <title>Uso de IA en España 2026: datos del INE y CIS</title>
-      <link>https://oeip.pruebapublica.com/estudios/tic-ia-2026.html</link>
-      <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/tic-ia-2026.html</guid>
-      <pubDate>Tue, 08 Dec 2026 09:00:00 +0100</pubDate>
-      <description>Uso declarado de IA generativa, habilidades digitales y expectativas sobre robots: dos encuestas distintas, sin cruce individual.</description>
+      <title>Confianza, seguridad y desinformación</title>
+      <link>https://oeip.pruebapublica.com/estudios/confianza-seguridad.html</link>
+      <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/confianza-seguridad.html</guid>
+      <pubDate>Fri, 01 Jan 2027 13:56:30 +0000</pubDate>
+      <description>CIS / Eurostat</description>
     </item>
     <item>
-      <title>Paro en España 3T 2026: 10,18 % según la EPA</title>
-      <link>https://oeip.pruebapublica.com/estudios/epa-3t-2026.html</link>
-      <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/epa-3t-2026.html</guid>
-      <pubDate>Tue, 08 Dec 2026 09:00:00 +0100</pubDate>
-      <description>La ocupación crece y el paro también en el tercer trimestre de 2026. Qué dice la EPA y qué no permite concluir.</description>
+      <title>CIS 3587 · Vivienda y empleo</title>
+      <link>https://oeip.pruebapublica.com/estudios/cis-3587.html</link>
+      <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/cis-3587.html</guid>
+      <pubDate>Fri, 01 Jan 2027 13:56:30 +0000</pubDate>
+      <description>CIS</description>
     </item>
     <item>
-      <title>CIS 3574: la sanidad que funciona, pero no siempre llega a tiempo</title>
-      <link>https://oeip.pruebapublica.com/estudios/cis-3574.html</link>
-      <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/cis-3574.html</guid>
-      <pubDate>Tue, 08 Dec 2026 09:00:00 +0100</pubDate>
-      <description>Listas de espera, atención primaria y especializada, elección público/privada y tecnología sanitaria con microdatos del CIS.</description>
-    </item>
-    <item>
-      <title>CIS 3586: encuesta sobre tendencias sociales (VI)</title>
+      <title>CIS 3586 · Tendencias sociales</title>
       <link>https://oeip.pruebapublica.com/estudios/cis-3586.html</link>
       <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/cis-3586.html</guid>
-      <pubDate>Tue, 08 Dec 2026 09:00:00 +0100</pubDate>
-      <description>Ficha documental del CIS 3586: contexto preelectoral verificado, sin estimación electoral ni evaluación.</description>
+      <pubDate>Fri, 01 Jan 2027 13:56:30 +0000</pubDate>
+      <description>CIS</description>
     </item>
     <item>
-      <title>Corrupción en España: percepción, afectación y experiencia (Eurobarómetro SP573)</title>
+      <title>CIS 3574 · Barómetro Sanitario 2026</title>
+      <link>https://oeip.pruebapublica.com/estudios/cis-3574.html</link>
+      <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/cis-3574.html</guid>
+      <pubDate>Fri, 01 Jan 2027 13:56:30 +0000</pubDate>
+      <description>CIS / Sanidad</description>
+    </item>
+    <item>
+      <title>TIC 2026 + CIS 3586 · IA, uso y expectativas</title>
+      <link>https://oeip.pruebapublica.com/estudios/tic-ia-2026.html</link>
+      <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/tic-ia-2026.html</guid>
+      <pubDate>Fri, 01 Jan 2027 13:56:30 +0000</pubDate>
+      <description>INE / CIS</description>
+    </item>
+    <item>
+      <title>EPA 3T 2026 · empleo y paro</title>
+      <link>https://oeip.pruebapublica.com/estudios/epa-3t-2026.html</link>
+      <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/epa-3t-2026.html</guid>
+      <pubDate>Fri, 01 Jan 2027 13:56:30 +0000</pubDate>
+      <description>INE</description>
+    </item>
+    <item>
+      <title>Vivienda 2026 · precios, renta y territorio</title>
+      <link>https://oeip.pruebapublica.com/estudios/vivienda-2026.html</link>
+      <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/vivienda-2026.html</guid>
+      <pubDate>Fri, 01 Jan 2027 13:56:30 +0000</pubDate>
+      <description>INE</description>
+    </item>
+    <item>
+      <title>Eurobarómetro SP573 · percepción, afectación y experiencia 2026</title>
       <link>https://oeip.pruebapublica.com/estudios/eurobarometer-573.html</link>
       <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/eurobarometer-573.html</guid>
-      <pubDate>Thu, 10 Dec 2026 14:00:00 +0100</pubDate>
-      <description>Tres capas: corrupción percibida, afectación personal y experiencia o testimonio reciente en España y la UE-27.</description>
+      <pubDate>Fri, 01 Jan 2027 13:56:30 +0000</pubDate>
+      <description>Comisión Europea</description>
+    </item>
+    <item>
+      <title>Inmigración y coste de la vida: dos problemas, dos preguntas</title>
+      <link>https://oeip.pruebapublica.com/estudios/inmigracion-coste-vida-2026.html</link>
+      <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/inmigracion-coste-vida-2026.html</guid>
+      <pubDate>Fri, 01 Jan 2027 13:56:30 +0000</pubDate>
+      <description>Nota de coyuntura · CIS 3594 + Eurobarómetro 106</description>
+    </item>
+    <item>
+      <title>Matriz de evidencia: vivienda, coste de vida, ciberseguridad e inmigración</title>
+      <link>https://oeip.pruebapublica.com/estudios/matriz-evidencia-2027.html</link>
+      <guid isPermaLink="true">https://oeip.pruebapublica.com/estudios/matriz-evidencia-2027.html</guid>
+      <pubDate>Fri, 01 Jan 2027 13:56:30 +0000</pubDate>
+      <description>Nota de síntesis · Eurostat + Eurobarómetro 106 + CIS</description>
     </item>
   </channel>
 </rss>

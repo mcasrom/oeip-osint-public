@@ -1,10 +1,26 @@
 {
-  "updated": "2026-12-10T16:30+00:00",
+  "updated": "2027-01-01T06:17+00:00",
   "fuentes": {
     "eurobarometro": "https://europa.eu/eurobarometer/surveys/browse/all",
     "cis": "https://www.cis.es/estudios/catalogo?catalogo=estudio&sort=createDateBDE-&t=0"
   },
   "eurobarometros": [
+    {
+      "id": "3688",
+      "titulo": "Views and attitudes related to the euro in the 21 euro area Member States – Autumn 2026",
+      "fecha": "2026-12-18",
+      "tema": "The euro area",
+      "institucion": "Comisión Europea",
+      "url": "https://europa.eu/eurobarometer/surveys/detail/3688"
+    },
+    {
+      "id": "3683",
+      "titulo": "Standard Eurobarometer 106 - Autumn 2026",
+      "fecha": "2026-12-17",
+      "tema": "Standard Eurobarometer",
+      "institucion": "Comisión Europea",
+      "url": "https://europa.eu/eurobarometer/surveys/detail/3683"
+    },
     {
       "id": "3772",
       "titulo": "EP Autumn 2026 Survey - A stronger EU budget: Invest in what matters",
@@ -46,14 +62,6 @@
       "url": "https://europa.eu/eurobarometer/surveys/detail/3703"
     },
     {
-      "id": "3229",
-      "titulo": "European’s attitudes towards energy policies",
-      "fecha": "2026-10-15",
-      "tema": "Energy - Attitudes of Europeans",
-      "institucion": "Comisión Europea",
-      "url": "https://europa.eu/eurobarometer/surveys/detail/3229"
-    },
-    {
       "id": "3696",
       "titulo": "Workplace-related drivers and obstacles for the adoption of Artificial Intelligence and Algorithmic Management by SMEs and Mid-Caps",
       "fecha": "2026-10-14",
@@ -76,17 +84,41 @@
       "tema": "Industry, Competition and the Single Market",
       "institucion": "Comisión Europea",
       "url": "https://europa.eu/eurobarometer/surveys/detail/3681"
-    },
-    {
-      "id": "3687",
-      "titulo": "Europeans, Agriculture and the CAP",
-      "fecha": "2026-09-22",
-      "tema": "Common Agricultural Policy",
-      "institucion": "Comisión Europea",
-      "url": "https://europa.eu/eurobarometer/surveys/detail/3687"
     }
   ],
   "cis": [
+    {
+      "id": "3594",
+      "estudio": "3594",
+      "titulo": "Barómetro de diciembre 2026",
+      "fecha": "2026-12-17",
+      "tema": "Barómetro",
+      "url": "https://www.cis.es/documents/d/guest/es3594mar_A-pdf"
+    },
+    {
+      "id": "3587",
+      "estudio": "3587",
+      "titulo": "Barómetro de noviembre 2026",
+      "fecha": "2026-11-10",
+      "tema": "Barómetro",
+      "url": "https://www.cis.es/es/estudios/barometro-de-noviembre-2026"
+    },
+    {
+      "id": "3586",
+      "estudio": "3586",
+      "titulo": "Encuesta sobre tendencias sociales (VI)",
+      "fecha": "2026-10-30",
+      "tema": "Tendencias sociales",
+      "url": "https://www.cis.es/es/estudios/encuesta-sobre-tendencias-sociales-vi-"
+    },
+    {
+      "id": "3585",
+      "estudio": "3585",
+      "titulo": "Índice de Confianza del Consumidor. Mes de octubre 2026",
+      "fecha": "2026-10-19",
+      "tema": "Confianza del consumidor",
+      "url": "https://www.cis.es/es/estudios/indice-de-confianza-del-consumidor-mes-de-octubre-2026"
+    },
     {
       "id": "3584",
       "estudio": "3584",
@@ -134,38 +166,6 @@
       "fecha": "2026-09-04",
       "tema": "Otros estudios",
       "url": "https://www.cis.es/es/estudios/proteccion-civil-iv-"
-    },
-    {
-      "id": "3577",
-      "estudio": "3577",
-      "titulo": "Barómetro de septiembre 2026",
-      "fecha": "2026-09-01",
-      "tema": "Barómetro",
-      "url": "https://www.cis.es/es/estudios/barometro-de-septiembre-2026"
-    },
-    {
-      "id": "3575",
-      "estudio": "3575",
-      "titulo": "Índice de Confianza del Consumidor. Mes de julio 2026",
-      "fecha": "2026-07-24",
-      "tema": "Confianza del consumidor",
-      "url": "https://www.cis.es/es/estudios/indice-de-confianza-del-consumidor-mes-de-julio-2026"
-    },
-    {
-      "id": "3574",
-      "estudio": "3574",
-      "titulo": "Barómetro Sanitario 2026 (segunda oleada)",
-      "fecha": "2026-07-21",
-      "tema": "Barómetro sanitario",
-      "url": "https://www.cis.es/es/estudios/barometro-sanitario-2026-segunda-oleada-"
-    },
-    {
-      "id": "3573",
-      "estudio": "3573",
-      "titulo": "Turismo y gastronomía (IV)",
-      "fecha": "2026-07-13",
-      "tema": "Otros estudios",
-      "url": "https://www.cis.es/es/estudios/turismo-y-gastronomia-iv-"
     }
   ]
 }

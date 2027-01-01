@@ -384,6 +384,11 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 @keyframes latestPulse{0%,100%{box-shadow:0 0 0 2px rgba(217,149,50,.16),0 0 16px rgba(217,149,50,.16)}50%{box-shadow:0 0 0 3px rgba(217,149,50,.30),0 0 28px rgba(217,149,50,.38)}}
 @media(prefers-reduced-motion:reduce){.link-card.is-latest,.doc-row.is-latest{animation:none}}
 @media(max-width:900px){.nav{flex-wrap:wrap;row-gap:10px}.navlinks{display:flex!important;flex-wrap:wrap;gap:6px 10px;font-size:10px;line-height:1.35;width:100%;order:3}.navlinks a{padding:2px 0}.mobilemenu{display:none!important}}
+
+/* fixes: botón ghost sobre fondo claro y overflow móvil de confianza */
+.study-actions .btn.ghost{color:var(--petrol);border-color:var(--line);background:var(--white)}
+.study-actions .btn.ghost:hover{color:var(--petrol);border-color:var(--amber);background:#fbf7ef}
+@media(max-width:640px){.cs .kpis{grid-template-columns:1fr!important}.cs .kpi{min-width:0;padding:14px}.cs .grid3,.cs .takeaways,.cs .limits{grid-template-columns:1fr!important}.cs .bars li{grid-template-columns:1fr 54px!important}.cs .bars .b-label{grid-column:1/3}.cs .bars .b-track{grid-column:1}.cs .dumb li{grid-template-columns:1fr auto!important}.cs .d-label{grid-column:1/3}.cs .d-track{grid-column:1/3}.cs .d-vals{text-align:left}.cs .d-axis{display:none}.cs{max-width:100%;overflow-x:hidden}}
 </style>
 </head>
 <body>
@@ -427,7 +432,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 </section>
 
 <section class="page-section" id="agenda-vivienda">
-  <div class="sectionhead"><div><p class="eyebrow">Vivienda en la agenda pública</p><h2>Vivienda: lo que preocupa, lo que se apoya y lo que se cuesta.</h2></div><p class="lede">Cuatro fuentes, cuatro preguntas y cuatro fechas de campo. No se suman ni se restan porcentajes de encuestas con preguntas, universos o periodos distintos: cada cifra se publica con su fuente y su fecha.</p></div>
+  <div class="sectionhead"><div><p class="eyebrow">Vivienda en la agenda pública</p><h2>Vivienda: lo que preocupa, lo que se apoya y lo que cuesta.</h2></div><p class="lede">Cuatro fuentes, cuatro preguntas y cuatro fechas de campo. No se suman ni se restan porcentajes de encuestas con preguntas, universos o periodos distintos: cada cifra se publica con su fuente y su fecha.</p></div>
   <div class="analysis-grid">
     <div class="panel"><h3>Lo que preocupa · CIS 3594</h3><p class="small"><strong>56,1 %</strong> menciona la vivienda entre los tres principales problemas del país (30,1 % primero, 18,2 % segundo, 7,7 % tercero). Le siguen crisis económica (23,3 %), inmigración (22,0 %) y calidad del empleo (20,6 %).</p><p class="small">CIS 3594, <strong>avance de resultados</strong> · campo 1–9 dic 2026 · 5.030 entrevistas · ±1,4 %. En noviembre, CIS 3587 situaba la vivienda en el 59,5 % del top 3; no se resta como si fueran la misma pregunta.</p><p class="source-line"><a href="https://www.cis.es/documents/d/guest/es3594mar_A-pdf" target="_blank" rel="noopener">CIS 3594 · PDF</a> · <a href="/estudios/cis-3587.html">CIS 3587 (nov 2026)</a></p></div>
     <div class="panel"><h3>Lo que se apoya · CIS 3532</h3><p class="small">En el Barómetro de Vivienda 2026, <strong>70,6 %</strong> está a favor de congelar los precios del alquiler durante dos años y <strong>40,0 %</strong> de expropiar las viviendas vacías.</p><p class="small">CIS 3532 · campo <strong>22–30 jun 2026</strong> · 6.019 entrevistas · ±1,3 % · resultados publicados el 21 dic 2026. Es una encuesta distinta y de otro periodo.</p><p class="source-line"><a href="https://www.cis.es/es/estudios/barometro-de-vivienda-2026" target="_blank" rel="noopener">CIS 3532 · ficha y resultados</a></p></div>

@@ -1442,52 +1442,26 @@ def glosario_page() -> str:
 
 
 def rss_page() -> str:
-    items = [
-        (
-            "Vivienda en España 2026: precios, renta y presión territorial",
-            "https://oeip.pruebapublica.com/estudios/vivienda-2026.html",
-            "IPV 3T 2026, vivienda nueva y usada, diferencias territoriales y comparación con renta y coste salarial. Sin confundirlo con el alquiler.",
-            "Tue, 08 Dec 2026 12:00:00 +0100",
-        ),
-        (
-            "Uso de IA en España 2026: datos del INE y CIS",
-            "https://oeip.pruebapublica.com/estudios/tic-ia-2026.html",
-            "Uso declarado de IA generativa, habilidades digitales y expectativas sobre robots: dos encuestas distintas, sin cruce individual.",
-            "Tue, 08 Dec 2026 09:00:00 +0100",
-        ),
-        (
-            "Paro en España 3T 2026: 10,18 % según la EPA",
-            "https://oeip.pruebapublica.com/estudios/epa-3t-2026.html",
-            "La ocupación crece y el paro también en el tercer trimestre de 2026. Qué dice la EPA y qué no permite concluir.",
-            "Tue, 08 Dec 2026 09:00:00 +0100",
-        ),
-        (
-            "CIS 3574: la sanidad que funciona, pero no siempre llega a tiempo",
-            "https://oeip.pruebapublica.com/estudios/cis-3574.html",
-            "Listas de espera, atención primaria y especializada, elección público/privada y tecnología sanitaria con microdatos del CIS.",
-            "Tue, 08 Dec 2026 09:00:00 +0100",
-        ),
-        (
-            "CIS 3586: encuesta sobre tendencias sociales (VI)",
-            "https://oeip.pruebapublica.com/estudios/cis-3586.html",
-            "Ficha documental del CIS 3586: contexto preelectoral verificado, sin estimación electoral ni evaluación.",
-            "Tue, 08 Dec 2026 09:00:00 +0100",
-        ),
-        (
-            "Corrupción en España: percepción, afectación y experiencia (Eurobarómetro SP573)",
-            "https://oeip.pruebapublica.com/estudios/eurobarometer-573.html",
-            "Tres capas: corrupción percibida, afectación personal y experiencia o testimonio reciente en España y la UE-27.",
-            "Thu, 10 Dec 2026 14:00:00 +0100",
-        ),
-    ]
+    site = "https://oeip.pruebapublica.com"
+    data = {}
+    index = WEB / "data" / "v1" / "estudios.json"
+    if index.exists():
+        data = json.loads(index.read_text(encoding="utf-8"))
+    items: list[tuple[str, str, str]] = []
+    for study in data.get("studies", []):
+        items.append((study.get("title", "OEIP"), site + study.get("page", "/"), study.get("source", "")))
+    items.extend([
+        ("Inmigración y coste de la vida: dos problemas, dos preguntas", site + "/estudios/inmigracion-coste-vida-2026.html", "Nota de coyuntura · CIS 3594 + Eurobarómetro 106"),
+        ("Matriz de evidencia: vivienda, coste de vida, ciberseguridad e inmigración", site + "/estudios/matriz-evidencia-2027.html", "Nota de síntesis · Eurostat + Eurobarómetro 106 + CIS"),
+    ])
     rows = []
-    for title, link, desc, date in items:
+    for title, link, desc in items:
         rows.append(
             "    <item>\n"
             f"      <title>{esc(title)}</title>\n"
             f"      <link>{esc(link)}</link>\n"
             f"      <guid isPermaLink=\"true\">{esc(link)}</guid>\n"
-            f"      <pubDate>{date}</pubDate>\n"
+            f"      <pubDate>{BUILD_RFC}</pubDate>\n"
             f"      <description>{esc(desc)}</description>\n"
             "    </item>"
         )
@@ -1504,7 +1478,6 @@ def rss_page() -> str:
         + "\n".join(rows)
         + "\n  </channel>\n</rss>\n"
     )
-
 
 def main() -> int:
     rows = load_inventory()

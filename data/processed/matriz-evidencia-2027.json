@@ -13,10 +13,10 @@
     },
     {
       "tema": "Coste de la vida",
-      "eurostat": "HICP, índice general CP00, tasa anual (último dato disponible en la consulta): <strong>2,3 % España / 3,0 % UE-27</strong> (dic-2025).",
+      "eurostat": "HICP, ECOICOP 2, índice general total, tasa anual: <strong>4,1 % España / 3,7 % UE-27</strong> (nov-2026; prc_hicp_minr).",
       "eb106": "Campo 29 oct–22 nov 2026. «Subida de precios / inflación / coste de la vida»: país <strong>29 % España / 40 % UE-27</strong>; personal <strong>45 % / 54 %</strong>.",
       "cis": "CIS 3594: «crisis económica, problemas de índole económica» <strong>23,3 % país / 30,9 % personal</strong>. No es la misma categoría que «coste de la vida»; no se equipara.",
-      "rezago": "Eurostat 12 meses · EB106 1–2 meses · CIS 3594 &lt;1 mes"
+      "rezago": "Eurostat 1–2 meses · EB106 1–2 meses · CIS 3594 &lt;1 mes"
     },
     {
       "tema": "Ciberataques",

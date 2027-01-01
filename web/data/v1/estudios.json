@@ -15,7 +15,7 @@
       "source": "CIS / Comisión Europea / Eurostat / ONTSI",
       "hashes": {},
       "dataset": {
-        "title": "Ciberseguridad 2026 · 73 indicadores",
+        "title": "Ciberseguridad 2026 · 74 indicadores",
         "source": "CIS 3499 / FL576 / Eurostat / ONTSI 2S2025",
         "csv": "/data/v1/ciberseguridad-2026.csv",
         "json": "/data/v1/ciberseguridad-2026.json",
@@ -315,7 +315,7 @@
       "rows": 24
     },
     "ciberseguridad-2026": {
-      "title": "Ciberseguridad 2026 · 73 indicadores",
+      "title": "Ciberseguridad 2026 · 74 indicadores",
       "source": "CIS 3499 / FL576 / Eurostat / ONTSI 2S2025",
       "csv": "/data/v1/ciberseguridad-2026.csv",
       "json": "/data/v1/ciberseguridad-2026.json",

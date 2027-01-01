@@ -26,7 +26,19 @@ EB_SERIES = "https://europa.eu/eurobarometer/api/metadata/serie/get/all"
 EB_THEMES = "https://europa.eu/eurobarometer/api/metadata/theme/get/all"
 CIS_URL = "https://www.cis.es/estudios/catalogo?catalogo=estudio&sort=createDateBDE-&t=0"
 CIS_READER = "https://r.jina.ai/http://https://www.cis.es/estudios/catalogo?catalogo=estudio&sort=createDateBDE-&t=0"
-UA = "OEIP/0.4 (+https://oeip.pruebapublica.com; contacto: info@pruebapublica.com)"
+UA = "OEIP/0.5 (+https://oeip.pruebapublica.com; contacto: info@pruebapublica.com)"
+
+# Avances que el catálogo dinámico del CIS puede no listar todavía; se fusionan y ordenan.
+CIS_AVANCES = [
+    {
+        "id": "3594",
+        "estudio": "3594",
+        "titulo": "Barómetro de diciembre 2026",
+        "fecha": "2026-12-17",
+        "tema": "Barómetro",
+        "url": "https://www.cis.es/documents/d/guest/es3594mar_A-pdf",
+    }
+]
 
 EB_PAYLOAD = {
     "searchString": None,
@@ -193,6 +205,11 @@ def build_payload() -> dict:
         cis = parse_cis(fetch(CIS_URL).decode("utf-8", errors="replace"))
     if len(eb) != 10:
         raise RuntimeError(f"Eurobarómetro: {len(eb)} resultados, se esperaban 10")
+    for avance in CIS_AVANCES:
+        if not any(x.get("id") == avance["id"] for x in cis):
+            cis.append(avance)
+    cis.sort(key=lambda x: x.get("fecha", ""), reverse=True)
+    cis = cis[:10]
     if len(cis) != 10:
         raise RuntimeError(f"CIS: {len(cis)} resultados, se esperaban 10")
     return {

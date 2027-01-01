@@ -88,6 +88,14 @@
   ],
   "cis": [
     {
+      "id": "3594",
+      "estudio": "3594",
+      "titulo": "Barómetro de diciembre 2026",
+      "fecha": "2026-12-17",
+      "tema": "Barómetro",
+      "url": "https://www.cis.es/documents/d/guest/es3594mar_A-pdf"
+    },
+    {
       "id": "3587",
       "estudio": "3587",
       "titulo": "Barómetro de noviembre 2026",
@@ -158,14 +166,6 @@
       "fecha": "2026-09-04",
       "tema": "Otros estudios",
       "url": "https://www.cis.es/es/estudios/proteccion-civil-iv-"
-    },
-    {
-      "id": "3577",
-      "estudio": "3577",
-      "titulo": "Barómetro de septiembre 2026",
-      "fecha": "2026-09-01",
-      "tema": "Barómetro",
-      "url": "https://www.cis.es/es/estudios/barometro-de-septiembre-2026"
     }
   ]
 }
