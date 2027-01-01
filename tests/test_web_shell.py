@@ -60,7 +60,6 @@ class WebShellTest(unittest.TestCase):
         self.assertIn("No hay evaluación electoral del 29N", text)
         self.assertIn("1</b> evaluación 2023", text)
         self.assertIn("1</b> metodológica", text)
-        self.assertIn("0</b> del 29N", text)
 
     def test_dossier_is_context_not_evaluation(self) -> None:
         text = (WEB / "estudios/cis-3586.html").read_text(encoding="utf-8")
@@ -348,7 +347,7 @@ class WebShellTest(unittest.TestCase):
     def test_home_counter_is_unambiguous(self) -> None:
         text = (WEB / "index.html").read_text(encoding="utf-8")
         self.assertIn("1</b> evaluación 2023", text)
-        self.assertIn("0</b> del 29N", text)
+        self.assertNotIn("0</b> del 29N", text)
         self.assertIn("CIS 3411", text)
         self.assertIn("1 electoral · 1 metodológica", text)
 

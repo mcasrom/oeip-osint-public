@@ -74,8 +74,8 @@ def audit() -> list[str]:
         errors.append("datos.html no declara el CIS 3586 como contexto sin dataset")
     if "nueve documentos (7 análisis + 2 contextos) · ocho datasets" not in data:
         errors.append("datos.html no declara el recuento nueve documentos (7 análisis + 2 contextos) / ocho datasets")
-    if "Siete análisis publicados y dos documentos de contexto." not in index:
-        errors.append("index.html no declara el recuento siete análisis / dos contextos")
+    if "7 análisis + 2 contextos en orden inverso de publicación." not in index:
+        errors.append("index.html no declara el recuento 7 análisis + 2 contextos")
     if "Eurobarómetro SP573" not in readme or "sp573-validacion-externa" not in readme:
         errors.append("README no recoge SP573 y su validación")
     if "trazabilidad-sp573.csv" not in repro:
