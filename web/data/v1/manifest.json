@@ -36,7 +36,7 @@
     },
     "estudios.json": {
       "bytes": 11916,
-      "sha256": "f225c0ebf4f283d07ef849052546de38e340e9e7315513e8220f68ab277776b0"
+      "sha256": "30a27f0083e35d9b4b273c92c199cb3f487fe24c942ac618a70f785474d863d3"
     },
     "eurobarometer-573-2026.csv": {
       "bytes": 5039,
@@ -95,12 +95,12 @@
       "sha256": "3e66afa4298f02cc2f55512d0386e904c8baf195e1a65fb551da438079bf8861"
     },
     "ciberseguridad-2026.csv": {
-      "bytes": 74991,
-      "sha256": "a0f07628557a95ac5e2b81ece380acfada0b545ac46fb8be34af0451d076c248"
+      "bytes": 75820,
+      "sha256": "6f0c637b2d2043f0d9da131107fcc93b32170665f8e237badf20b63e9629b0f4"
     },
     "ciberseguridad-2026.json": {
-      "bytes": 100608,
-      "sha256": "568246820c5c7862b761c331bc03c3c8dda96906a35593767d398790a0516b70"
+      "bytes": 102125,
+      "sha256": "4c105d395ec578727bc5717585a01715b20ae9faecb115205052ef25a4f390fe"
     }
   }
 }

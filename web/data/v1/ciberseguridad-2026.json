@@ -8,19 +8,21 @@
     "CIS 3499 · Protección Civil (II)",
     "Flash Eurobarómetro 576 (FL576)",
     "Eurostat · encuesta 2024 (isoc_cisce_ra / isoc_cisce_ic; nueve indicadores con equivalencia directa)",
-    "ONTSI 2S2025 · Cómo se protege la ciudadanía ante los ciberriesgos"
+    "ONTSI 2S2025 · Cómo se protege la ciudadanía ante los ciberriesgos",
+    "CIS 3594 · Barómetro de diciembre 2026 (avance)"
   ],
   "cobertura_temporal": {
     "CIS 3499": "2025-02-21/2025-03-03",
     "FL576": "2026; documentos 2026-04-27/2026-05-08; portal/API marzo 2026 (discrepancia pendiente)",
     "Eurostat": "encuesta 2024; incidentes 2023; tablas nuevas 2026 no integradas",
-    "ONTSI": "datos 2025-10/2025-12 (2S2025)"
+    "ONTSI": "datos 2025-10/2025-12 (2S2025)",
+    "CIS 3594": "2026-12-01/2026-12-09 (avance de resultados)"
   },
   "resumen": {
-    "total_indicadores_incluidos": 73,
+    "total_indicadores_incluidos": 74,
     "por_estado": {
+      "VERIFIED_WITH_LIMITATIONS": 40,
       "VERIFIED": 4,
-      "VERIFIED_WITH_LIMITATIONS": 39,
       "PROVISIONAL": 30
     },
     "indicadores_excluidos_no_incluidos": 4
@@ -33,9 +35,26 @@
     "Eurostat mide empresas de 10+ empleados (GE10), encuesta 2024 e incidentes 2023; los valores nuevos 2026 de isoc_e_cisc_ms/isoc_e_cisc_ics no se incorporan y el cambio NACE Rev.2.1 no se mezcla con la serie publicada.",
     "CIS 3499: el 4,4 % y el 1,8 % son menciones espontáneas entre personas que declararon haber sufrido alguna catástrofe (N=1.939; P5=1), no prevalencia poblacional.",
     "No hay medición posterior a diciembre de 2026 en este expediente; no se atribuyen cambios de percepción a los ataques de diciembre de 2026.",
-    "Los valores se conservan tal como fueron extraídos de la matriz de indicadores; no se completan datos ausentes ni se convierten PROVISIONAL en VERIFIED."
+    "Los valores se conservan tal como fueron extraídos de la matriz de indicadores; no se completan datos ausentes ni se convierten PROVISIONAL en VERIFIED.",
+    "CIS 3594 (avance dic-2026) mide preocupación por el uso de la IA para ataques cibernéticos; no mide ataques sufridos, no comparte pregunta con CIS 3499 ni universo con FL576."
   ],
   "indicadores": [
+    {
+      "id": "CIS3594-P4-IA-CIBER",
+      "fuente": "CIS 3594 · Barómetro de diciembre 2026 (avance)",
+      "indicador": "Preocupación por el uso de la inteligencia artificial para realizar ataques cibernéticos",
+      "descripcion": "P.4 ¿En qué medida le preocupan a Ud. los siguientes posibles riesgos asociados al desarrollo de la inteligencia artificial? — El uso de la inteligencia artificial para realizar ataques cibernéticos",
+      "valor": "Mucho=61.4; Bastante=28.0; Poco=5.7; Nada=3.1; N.S.=1.6; N.C.=0.1",
+      "unidad": "%",
+      "territorio": "ES",
+      "periodo": "2026 (avance; campo 2026-12-01/2026-12-09)",
+      "universo": "Población española de ambos sexos de 18 años y más",
+      "base_calculo": "5.030 entrevistas; CATI; error ±1,4 % (P=Q, 95,5 %); ponderación PESO",
+      "estado_validacion": "VERIFIED_WITH_LIMITATIONS",
+      "limitaciones": "Avance de resultados; percepción declarada, no incidencia ni daño; no comparable directamente con CIS 3499 (2025) ni FL576 (empleados).",
+      "archivo_origen": "CIS 3594 · avance de resultados (PDF)",
+      "referencia_documental": "CIS 3594, P.4; https://www.cis.es/documents/d/guest/es3594mar_A-pdf"
+    },
     {
       "id": "CIS3499-P3-CIBER-MUY",
       "fuente": "CIS 3499 · Protección Civil (II)",

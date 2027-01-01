@@ -295,6 +295,7 @@ def index_page() -> str:
       <div class="sectionhead"><div><p class="eyebrow">Empieza aquí</p><h2>Empieza por una pregunta.</h2></div><p class="lede">Si es la primera visita, elige una pregunta concreta. Cada tarjeta lleva a un análisis con su fuente, su base y sus límites.</p></div>
       <div class="link-grid">
         <a class="link-card" href="/estudios/vivienda-2026.html"><span class="lc-kicker">Vivienda</span><strong>¿Qué distancia hay entre precios y renta?</strong><span>IPV 3T 2026, renta de 2024 y coste salarial del 4T 2025: tres series, tres definiciones.</span></a>
+        <a class="link-card" href="/estudios/inmigracion-coste-vida-2026.html"><span class="lc-kicker">Nota de coyuntura</span><strong>Inmigración y coste de la vida: dos planos</strong><span>CIS 3594 y Eurobarómetro 106: problema del país frente a problema personal, sin restar encuestas.</span></a>
         <a class="link-card" href="/estudios/epa-3t-2026.html"><span class="lc-kicker">Empleo</span><strong>¿Por qué suben ocupación y paro a la vez?</strong><span>EPA 3T 2026: actividad, sectores, contratos y hogares. Encuesta, no registro administrativo.</span></a>
         <a class="link-card" href="/estudios/tic-ia-2026.html"><span class="lc-kicker">Tecnología</span><strong>¿Quién usa IA y quién queda fuera?</strong><span>TIC 2026 + CIS 3586: uso declarado, edad, estudios y expectativas sobre robots.</span></a>
         <a class="link-card" href="/estudios/eurobarometer-573.html"><span class="lc-kicker">Corrupción</span><strong>¿Percepción, afectación o experiencia?</strong><span>SP573: 92 % de percepción, 53 % de afectación personal y 4 % de experiencia reciente. No se suman.</span></a>
@@ -458,6 +459,12 @@ def estudios_page(rows: list[dict]) -> str:
     <span class="small">Por defecto: interés editorial. «Más leído» no se incluye hasta tener analítica por estudio.</span>
   </div>
   <div class="doc-list" id="study-list">{doc}</div>
+<a class="doc-row" data-interest="98" data-publicado="2027-01-01" data-datos="2026-12-09" data-tipo="nota" href="/estudios/inmigracion-coste-vida-2026.html" style="border:1px solid var(--line)">
+  <span><span class="doc-title">Inmigración y coste de la vida: dos problemas, dos preguntas</span><span class="doc-sub">Nota de coyuntura · CIS 3594 + Eurobarómetro 106 · país frente a personal</span></span>
+  <span class="doc-meta"><span class="badge context">Nota</span></span>
+  <span class="doc-meta"><span class="badge">Sin dataset propio</span></span>
+  <span class="doc-type">Leer nota →</span>
+</a>
   <a class="doc-row" data-interest="99" href="/casos/29n.html" style="border:1px solid var(--line)">
     <span><span class="doc-title">Caso 29N · preelectoral CIS 3584 y último barómetro</span><span class="doc-sub">Estimación, voto directo y agenda · caso provisional, sin evaluación</span></span>
     <span class="doc-meta"><span class="badge context">Provisional</span></span>
@@ -1519,6 +1526,8 @@ def main() -> int:
     write_eb_csv(WEB / "data" / "v1" / "eurobarometer-573-2026.csv")
     from build_vivienda import page as vivienda_page, write_csv as write_vivienda_csv
     (WEB / "estudios" / "vivienda-2026.html").write_text(vivienda_page(layout, pagehero), encoding="utf-8")
+    from build_nota_social import page as nota_social_page
+    (WEB / "estudios" / "inmigracion-coste-vida-2026.html").write_text(nota_social_page(layout, pagehero), encoding="utf-8")
     from build_ine_studies import write_aggregates
     write_aggregates(WEB / "data" / "v1")
     from build_cis_3574 import write_aggregate_csv
