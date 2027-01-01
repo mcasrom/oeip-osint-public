@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="description" content="CIS 3563 sobre desinformación y Eurostat sobre seguridad TIC en empresas: KPIs, gráficos accesibles, comparativa España/UE-27, fuentes, periodos y límites.">
+<link rel="canonical" href="https://oeip.pruebapublica.com/estudios/confianza-seguridad.html">
+<link rel="alternate" type="application/rss+xml" title="OEIP · análisis" href="https://oeip.pruebapublica.com/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OEIP">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Confianza, seguridad y desinformación · OEIP · OEIP">
+<meta property="og:description" content="CIS 3563 sobre desinformación y Eurostat sobre seguridad TIC en empresas: KPIs, gráficos accesibles, comparativa España/UE-27, fuentes, periodos y límites.">
+<meta property="og:url" content="https://oeip.pruebapublica.com/estudios/confianza-seguridad.html">
+<meta property="og:image" content="https://oeip.pruebapublica.com/assets/og/oeip.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OEIP · Observatorio de Encuestas e Indicadores Públicos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Confianza, seguridad y desinformación · OEIP · OEIP">
+<meta name="twitter:description" content="CIS 3563 sobre desinformación y Eurostat sobre seguridad TIC en empresas: KPIs, gráficos accesibles, comparativa España/UE-27, fuentes, periodos y límites.">
+<meta name="twitter:image" content="https://oeip.pruebapublica.com/assets/og/oeip.png">
+<meta name="theme-color" content="#123c46">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OEIP">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","Report"],"name":"Confianza, seguridad y desinformación · OEIP · OEIP","headline":"Confianza, seguridad y desinformación · OEIP · OEIP","description":"CIS 3563 sobre desinformación y Eurostat sobre seguridad TIC en empresas: KPIs, gráficos accesibles, comparativa España/UE-27, fuentes, periodos y límites.","url":"https://oeip.pruebapublica.com/estudios/confianza-seguridad.html","image":"https://oeip.pruebapublica.com/assets/og/oeip.png","inLanguage":"es-ES","isPartOf":{"@type":"WebSite","name":"OEIP","url":"https://oeip.pruebapublica.com"},"author":{"@type":"Person","name":"Miguel Castillo"},"publisher":{"@type":"Organization","name":"OEIP","url":"https://oeip.pruebapublica.com","logo":{"@type":"ImageObject","url":"https://oeip.pruebapublica.com/assets/og/oeip.png"}},"license":"https://creativecommons.org/licenses/by/4.0/","datePublished":"2026-12-20","dateModified":"2026-12-20"}</script>
+<title>Confianza, seguridad y desinformación · OEIP · OEIP</title>
+<style>:root{
+  --petrol:#123c46; --petrol-deep:#0b2b33; --paper:#f7f2e8; --paper-2:#efe8da;
+  --graphite:#1e292d; --muted:#556568; --line:#d9d1c2; --line-dark:#31525a;
+  --amber:#d99532; --amber-2:#f0b65b; --amber-soft:#f4e3c5;
+  --white:#fffdf8; --ok:#2f7d62; --max:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--graphite);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;font-variant-numeric:tabular-nums}
+a{color:inherit}
+img{max-width:100%}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.topline{height:5px;background:linear-gradient(90deg,var(--petrol) 0 62%,var(--amber) 62% 70%,var(--petrol) 70%)}
+header{background:var(--petrol);color:var(--paper);position:relative;overflow:hidden}
+header:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 75%,transparent 100%);pointer-events:none}
+.nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 0;border-bottom:1px solid rgba(247,242,232,.18)}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none}
+.mark{width:34px;height:34px;border:1px solid rgba(247,242,232,.75);border-radius:50%;position:relative;display:grid;place-items:center;flex:0 0 auto}
+.mark:before{content:"";position:absolute;inset:7px;border:1px solid var(--amber);border-radius:50%}
+.mark:after{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(217,149,50,.18)}
+.brandname{font-weight:850;letter-spacing:.01em;font-size:17px;line-height:1}
+.brandsub{display:block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#c6d6d6;margin-top:5px}
+.navlinks{display:flex;align-items:center;gap:22px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#d7e2df}
+.navlinks a{text-decoration:none;border-bottom:1px solid transparent;padding:4px 0}
+.navlinks a:hover{border-color:var(--amber);color:#fff}
+.navlinks .disabled{opacity:.48;cursor:not-allowed}
+.mockbadge{border:1px solid rgba(240,182,91,.65);color:var(--amber-2);padding:6px 9px;border-radius:2px;font-size:9.5px;letter-spacing:.15em;white-space:nowrap}
+.header-meta{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 0}
+.headerstamp{margin-left:auto;padding:0;border-left:0;color:#c6d6d6;font:600 9px/1.3 ui-monospace,monospace;letter-spacing:.06em;white-space:nowrap}
+.headerstamp .stampshort{display:none}
+.footer-author{margin-top:10px!important;max-width:54ch;color:#c2cecb}
+.hero{position:relative;z-index:2;padding:58px 0 66px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap:48px;align-items:end}
+.kicker{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--amber-2);font-weight:750;margin:0 0 20px}
+.kicker:before{content:"";width:28px;height:1px;background:var(--amber)}
+h1{margin:0;font-size:clamp(42px,5.2vw,74px);line-height:.98;letter-spacing:-.045em;font-weight:850;max-width:11.5ch;color:#fffdf8}
+.hero h1{font-size:clamp(34px,4vw,56px);line-height:1.02;letter-spacing:-.04em;max-width:13ch}
+h1 em{font-style:normal;color:var(--amber-2)}
+.hero p{max-width:56ch;margin:24px 0 0;color:#d8e1de;font-size:16.5px;line-height:1.65}
+.hero .meta{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:30px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#b8cbc8}
+.hero .meta b{color:#fff;font-weight:750}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 16px;border:1px solid transparent;border-radius:2px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;text-decoration:none;cursor:pointer}
+a:focus-visible,.btn:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.btn.primary{background:var(--amber);color:#20150a;border-color:var(--amber)}
+.btn.primary:hover{background:var(--amber-2)}
+.btn.ghost{border-color:rgba(247,242,232,.38);color:#f7f2e8}
+.btn.ghost:hover{border-color:var(--amber);color:var(--amber-2)}
+.btn.disabled{background:rgba(247,242,232,.08);border-color:rgba(247,242,232,.2);color:#aebfbd;cursor:not-allowed}
+.signal{background:rgba(8,28,33,.58);border:1px solid rgba(247,242,232,.19);padding:20px;position:relative}
+.signal:before{content:"EXPEDIENTE / 001";position:absolute;top:-1px;right:14px;transform:translateY(-50%);background:var(--petrol);padding:0 8px;color:#b9cdca;font:700 9px/1 ui-monospace,monospace;letter-spacing:.16em}
+.signal .row{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid rgba(247,242,232,.12);font-size:12px}
+.signal .row:last-of-type{border-bottom:0}
+.signal .label{color:#aebfbd;letter-spacing:.04em}
+.signal .label a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(247,242,232,.35)}
+.signal .label a:hover{color:var(--amber-2);border-color:var(--amber)}
+.signal .value{color:#fffdf8;font-weight:800}
+.signal .value.amber{color:var(--amber-2)}
+.signal .note{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(247,242,232,.16);color:#aebfbd;font-size:10.5px;line-height:1.5}
+.signal .bars{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:15px}
+.signal .bars i{height:22px;background:rgba(247,242,232,.11);display:block}
+.signal .bars i:nth-child(1),.signal .bars i:nth-child(2),.signal .bars i:nth-child(3){background:rgba(217,149,50,.6)}
+.signal .bars i:nth-child(4){background:rgba(217,149,50,.32)}
+main{position:relative}
+section{padding:58px 0;border-bottom:1px solid var(--line)}
+.sectionhead{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:end;margin-bottom:26px}
+.eyebrow{margin:0 0 9px;color:var(--petrol);font-size:10px;letter-spacing:.19em;text-transform:uppercase;font-weight:850}
+h2{margin:0;font-size:clamp(26px,3.2vw,40px);line-height:1.05;letter-spacing:-.035em}
+.lede{margin:0;color:var(--muted);font-size:14.5px;max-width:50ch}
+.status{background:var(--amber-soft);border:1px solid #dfc79e;padding:13px 15px;display:flex;gap:13px;align-items:flex-start;margin:0 0 24px}
+.status .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);margin-top:7px;flex:0 0 auto;box-shadow:0 0 0 4px rgba(217,149,50,.13)}
+.status strong{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.status span{display:block;color:#6d5a37;font-size:12.5px;margin-top:2px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);background:var(--line)}
+.card{background:var(--white);padding:20px;min-height:146px;position:relative}
+.card:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--petrol);transform:scaleX(.2);transform-origin:left}
+.card:nth-child(2):before{background:var(--amber)}
+.card .num{font-size:42px;line-height:1;letter-spacing:-.06em;font-weight:850;color:var(--petrol);margin:7px 0 9px}
+.card .num small{font-size:13px;letter-spacing:0;color:var(--muted);font-weight:600;margin-left:4px}
+.card .name{font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:850;color:var(--graphite)}
+.card .detail{font-size:11.5px;color:var(--muted);margin:7px 0 0;line-height:1.45}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.panel{border:1px solid var(--line);background:var(--white);padding:22px}
+.panel.dark{background:var(--petrol);border-color:var(--petrol);color:var(--paper)}
+.panel.dark h3,.panel.dark p{color:var(--paper)}
+.panel.dark .small{color:#b9cbc8}
+h3{margin:0 0 10px;font-size:17px;letter-spacing:-.015em}
+.panel p{margin:0;color:var(--muted);font-size:13px}
+.small{font-size:11.5px;color:var(--muted);line-height:1.55}
+.layers{display:grid;gap:0;border-top:1px solid var(--line-dark);margin-top:14px}
+.layer{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(247,242,232,.14)}
+.layer .n{font:700 10px/1 ui-monospace,monospace;color:var(--amber-2)}
+.layer b{font-size:13px}
+.layer span{font-size:11px;color:#b9cbc8;text-align:right}
+.chartbox{border:1px solid var(--line);background:var(--white);padding:18px;min-height:320px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.chartbox:before{content:"";position:absolute;inset:42px 18px 54px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:52px 42px;opacity:.55;pointer-events:none}
+.chartbox .charthead{display:flex;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.empty{position:relative;z-index:1;display:grid;place-items:center;text-align:center;min-height:215px;padding:20px}
+.empty .lock{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;color:var(--amber);font-size:15px}
+.empty strong{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.empty span{display:block;color:var(--muted);font-size:12px;margin-top:5px;max-width:38ch}
+.chartfoot{position:relative;z-index:1;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:10.5px;display:flex;justify-content:space-between;gap:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:5px 7px;background:#fbf8f1;color:#5d6a6d}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);background:var(--line)}
+.rule>div{background:var(--white);padding:20px}
+.rule h3{font-size:15px}
+.rule ul{margin:10px 0 0;padding-left:17px;color:var(--muted);font-size:12.5px;line-height:1.7}
+.cta{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding:30px;border:1px solid var(--line);background:linear-gradient(120deg,var(--paper-2),var(--white))}
+.cta h2{font-size:clamp(24px,3vw,36px)}
+.cta p{color:var(--muted);font-size:13px;margin:10px 0 0}
+.cta .btns{display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end}
+footer{background:var(--graphite);color:#e8e3d8;padding:30px 0 34px}
+.footer-in{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+.footer-brand{font-weight:850;letter-spacing:.02em}
+.footer-brand span{display:block;color:#aebbb8;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-top:5px;font-weight:600}
+footer p{color:#aebbb8;font-size:11px;margin:0;line-height:1.7}
+footer a{color:#e8e3d8;text-decoration:none;border-bottom:1px solid #53605f}
+.note-mock{background:#1c282b;color:#c7d3d0;border-top:1px solid #334245;padding:10px 0;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.note-mock .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mobilemenu{display:none;position:relative;margin-left:auto}
+.mobilemenu summary{list-style:none;cursor:pointer;border:1px solid rgba(247,242,232,.35);padding:8px 10px;color:#e4ece9;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:750}
+.mobilemenu summary::-webkit-details-marker{display:none}
+.mobilemenu[open] summary{border-color:var(--amber);color:var(--amber-2)}
+.menupanel{position:absolute;right:0;top:calc(100% + 9px);width:min(260px,78vw);background:var(--petrol-deep);border:1px solid rgba(247,242,232,.26);padding:6px;z-index:20;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.menupanel a{display:block;padding:10px 11px;color:#e4ece9;text-decoration:none;font-size:11px;letter-spacing:.02em;border-bottom:1px solid rgba(247,242,232,.1)}
+.menupanel a:last-child{border-bottom:0}
+.menupanel a:hover{background:rgba(247,242,232,.07);color:var(--amber-2)}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:34px;padding:44px 0 50px}
+  .sectionhead{grid-template-columns:1fr;gap:12px}
+  .cards{grid-template-columns:1fr 1fr}
+  .grid2,.cta,.rule{grid-template-columns:1fr}
+  .navlinks{display:none}
+  .mobilemenu{display:block;margin-left:0}
+  .header-meta{padding-top:7px}
+  .headerstamp{font-size:8.5px}
+  .cta .btns{justify-content:flex-start}
+}
+@media(max-width:700px){
+  .signal{display:none}
+}
+@media(max-width:560px){
+  .wrap{padding:0 18px}
+  .cards{grid-template-columns:1fr}
+  .hero h1{font-size:36px}
+  .mockbadge{display:none}
+  .headerstamp{font-size:8px}
+  .status{align-items:flex-start}
+  .chartfoot{display:block}
+  .chartfoot span{display:block;margin-top:4px}
+}
+
+/* v0.2 · interior editorial */
+.navlinks a.active{border-color:var(--amber);color:#fff}
+.site-header{background:var(--petrol);color:var(--paper);position:relative;overflow:hidden}
+.site-header:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 75%,transparent 100%);pointer-events:none}
+.site-header .nav{position:relative;z-index:2;border-bottom:1px solid rgba(247,242,232,.18)}
+main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
+.pagehero{padding:46px 0 38px;border-bottom:1px solid var(--line)}
+.pagehero h1{font-size:clamp(34px,4.5vw,58px);line-height:1;letter-spacing:-.04em;max-width:15ch;color:var(--graphite)}
+.pagehero p.lede{max-width:64ch;margin-top:16px}
+.crumbs{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:15px}
+.crumbs a{text-decoration:none;color:var(--petrol)}
+.crumbs span{margin:0 7px;color:var(--line)}
+.page-section{padding:42px 0;border-bottom:1px solid var(--line)}
+.page-section:last-child{border-bottom:0}
+.page-section h2{font-size:clamp(24px,2.8vw,34px)}
+.page-section h3{font-size:16px}
+.kickerline{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:var(--petrol);margin:0 0 12px}
+.kickerline:before{content:"";width:24px;height:1px;background:var(--amber)}
+.status-strip{display:flex;align-items:flex-start;gap:12px;border:1px solid #dfc79e;background:var(--amber-soft);padding:13px 15px;margin:0 0 24px}
+.status-strip .dot{width:8px;height:8px;background:var(--amber);border-radius:50%;margin-top:6px;box-shadow:0 0 0 4px rgba(217,149,50,.13);flex:0 0 auto}
+.status-strip strong{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.status-strip span{display:block;color:#6d5a37;font-size:12px;margin-top:2px}
+.doc-list{display:grid;gap:0;border:1px solid var(--line);background:var(--line)}
+.doc-row{display:grid;grid-template-columns:1.2fr .7fr .65fr .35fr;gap:16px;align-items:center;background:var(--white);padding:16px 18px;text-decoration:none;color:var(--graphite)}
+.doc-row:hover{background:#fbf7ef}
+.doc-row .doc-title{font-weight:800;font-size:14px}
+.doc-row .doc-sub{display:block;color:var(--muted);font-size:11px;margin-top:4px;font-weight:500}
+.doc-row .doc-meta{font-size:11px;color:var(--muted)}
+.doc-row .doc-type{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--petrol);font-weight:800}
+.badge{display:inline-block;border:1px solid var(--line);padding:5px 8px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:850;color:var(--muted);background:#fbf8f1;white-space:nowrap}
+.badge.ok{border-color:#a9cabb;color:#276c55;background:#eef7f1}
+.badge.context{border-color:#d9b87f;color:#7a5a1c;background:#fcf3df}
+.badge.blocked{border-color:#d7b1a9;color:#8b3f31;background:#fbeeeb}
+.badge.pending{border-color:#d9c9a8;color:#725f37;background:#f9f2e3}
+.dossier-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:end}
+.dossier-stamp{border:1px solid var(--line);background:var(--white);padding:16px 18px}
+.dossier-stamp .stamp-label{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.dossier-stamp .stamp-big{font-size:28px;font-weight:850;letter-spacing:-.04em;color:var(--petrol);margin:3px 0 0}
+.dossier-stamp .stamp-sub{font-size:11px;color:var(--muted);margin:5px 0 0}
+.dossier-stamp .stamp-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:var(--line)}
+.meta-item{background:var(--white);padding:15px 16px;min-height:78px}
+.meta-item dt{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.meta-item dd{margin:6px 0 0;font-size:13px;font-weight:700;color:var(--graphite)}
+.meta-item dd small{display:block;font-weight:500;color:var(--muted);font-size:11px;margin-top:2px}
+.data-table{width:100%;border-collapse:collapse;font-size:12px}
+.data-table th,.data-table td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.data-table th{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.data-table td.num,.data-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+.ranking-table td:first-child{font-family:ui-monospace,monospace;color:var(--muted);font-size:11px}
+.ranking-table tr.is-current td{background:var(--amber-soft);font-weight:750;color:var(--petrol-deep)}
+.ranking-table tr.rank-gap td{text-align:center;color:var(--muted);border-bottom:0;padding:6px}
+.hash{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;word-break:break-all;color:#46595c}
+.note-box{border-left:3px solid var(--amber);background:#fbf5e9;padding:14px 16px;font-size:12px;color:#5d543f;margin:16px 0}
+.note-box.dark{border-left-color:var(--amber);background:var(--petrol);color:#dbe6e2}
+.note-box strong{color:inherit}
+.prereq{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.prereq li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:9px 0;font-size:12px}
+.prereq .num{font-family:ui-monospace,monospace;font-size:10px;color:var(--amber)}
+.prereq .state{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.empty-large{border:1px dashed #c9bfae;background:rgba(255,253,248,.55);padding:42px 24px;text-align:center}
+.empty-large .ring{width:46px;height:46px;border:1px solid #c9bfae;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;color:var(--amber);font-size:18px}
+.empty-large strong{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.empty-large span{display:block;max-width:64ch;margin:8px auto 0;color:var(--muted);font-size:12px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.link-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:var(--line)}
+.link-card{background:var(--white);padding:18px;text-decoration:none;color:var(--graphite);min-height:122px}
+.link-card:hover{background:#fbf7ef}
+.link-card .lc-kicker{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#8a5a1c;font-weight:850}
+.link-card strong{display:block;font-size:14px;margin:7px 0 5px}
+.link-card span{display:block;color:var(--muted);font-size:11.5px;line-height:1.5}
+.changelog{display:grid;gap:0;border-top:1px solid var(--line)}
+.change{display:grid;grid-template-columns:112px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.change time{font:700 10px/1.4 ui-monospace,monospace;color:var(--amber)}
+.change b{display:block;font-size:14px}
+.change p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.source-line{font-size:10.5px;color:var(--muted);line-height:1.7}
+.source-line code{font-size:10px;background:#f1ece1;padding:1px 4px;color:#43585a}
+@media(max-width:900px){
+  .dossier-hero,.two-col{grid-template-columns:1fr}
+  .meta-grid{grid-template-columns:1fr 1fr}
+  .link-grid{grid-template-columns:1fr}
+  .doc-row{grid-template-columns:1fr;gap:5px}
+  main.container{padding:0 18px}
+  .pagehero{padding:34px 0 28px}
+}
+@media(max-width:560px){
+  .meta-grid{grid-template-columns:1fr}
+  .change{grid-template-columns:1fr;gap:5px}
+}
+
+/* v0.2 index hero band */
+.hero-band{background:var(--petrol);color:var(--paper);position:relative;overflow:hidden}
+.hero-band:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 75%,transparent 100%);pointer-events:none}
+.hero-band .wrap{position:relative;z-index:2}
+/* legibilidad de hashes en la ficha */
+.data-table td .hash, .hash{font-size:11px;line-height:1.4}
+
+/* análisis */
+.figure{margin:20px 0 26px;border:1px solid var(--line);background:var(--white);padding:10px}
+.figure img{display:block;width:100%;height:auto}
+.figure figcaption{font-size:10.5px;color:var(--muted);padding:8px 6px 2px;line-height:1.45}
+
+/* FOOTER PÚBLICO · OEIP */
+.footer-in{align-items:flex-start}
+.footer-main{max-width:62ch}
+.footer-main p{max-width:58ch;margin:8px 0 0;color:#aebbb8;font-size:11px;line-height:1.7}
+.footer-main .footer-lead{margin-top:14px;color:#e8e3d8;font-weight:700;font-size:12px}
+.footer-side{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:210px}
+.footer-support{background:var(--amber);border-color:var(--amber);color:#20150a}
+.footer-support:hover{background:var(--amber-2)}
+.footer-note{max-width:23ch;margin:0;color:#aebbb8;font-size:10px;line-height:1.5}
+.footer-links{display:flex;flex-wrap:wrap;gap:7px 12px;margin-top:7px}
+.footer-links a{display:inline-flex;align-items:center;min-height:24px;padding:0 2px;font-size:10px;color:#dbe6e2;text-decoration:none;border-bottom:1px solid #53605f}
+.footer-links a:hover{color:var(--amber-2);border-color:var(--amber)}
+.footer-license{padding:16px 18px 0;margin-top:18px;border-top:1px solid #3a4749;color:#aebbb8;font-size:10px;line-height:1.7}
+.footer-license a{color:#dbe6e2;text-decoration:none;border-bottom:1px solid #53605f}
+.footer-license a:hover{color:var(--amber-2)}
+.note-mock{background:#1c282b;color:#c7d3d0;border-top:1px solid #334245;padding:10px 0;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.note-mock .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:560px){.footer-side{min-width:0}.footer-main{max-width:none}.footer-license{font-size:9.5px}}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);background:var(--white);margin:16px 0 8px}
+.table-wrap .data-table{min-width:620px;border:0}
+.table-wrap .data-table th:first-child,.table-wrap .data-table td:first-child{padding-left:14px}
+.table-wrap .data-table th:last-child,.table-wrap .data-table td:last-child{padding-right:14px}
+
+@media(max-width:1100px){.mockbadge{display:none}}
+
+@media(max-width:1150px){.navlinks{gap:12px;font-size:11px}.brandsub{font-size:9px}.headerstamp .stampfull{display:none}.headerstamp .stampshort{display:inline}}
+
+.study-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:18px 0 26px;padding:14px;border:1px solid var(--line);background:var(--white)}
+.study-actions .btn{min-height:38px}
+.study-actions details{margin-left:auto;font-size:11px;color:var(--muted)}
+.study-actions summary{cursor:pointer;color:var(--petrol);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.study-actions details p{max-width:55ch;margin:8px 0 0;line-height:1.5}
+.study-actions .next{margin-left:auto;font-size:11px;color:var(--muted)}
+.study-actions .next a{color:var(--petrol);font-weight:800;text-decoration:none}
+@media(max-width:560px){.study-actions{align-items:stretch}.study-actions .next,.study-actions details{margin-left:0;width:100%}}
+
+/* vivienda 2026 · métricas y gráficos */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);background:var(--line);margin:0 0 24px}
+.kpi{background:var(--white);padding:18px 18px 15px;min-height:132px;position:relative}
+.kpi:before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--petrol)}
+.kpi:nth-child(2):before{background:var(--amber)}.kpi:nth-child(3):before{background:#2f7d62}.kpi:nth-child(4):before{background:#69777a}
+.kpi-label{display:block;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:850}
+.kpi strong{display:block;font-size:38px;line-height:1;letter-spacing:-.05em;color:var(--petrol);margin:10px 0 8px}
+.kpi strong small{font-size:13px;letter-spacing:0;color:var(--muted);font-weight:600;margin-left:3px}
+.kpi-note{display:block;font-size:10px;color:var(--muted);line-height:1.4}
+.viz{border:1px solid var(--line);background:var(--white);padding:12px;margin:16px 0 8px;overflow-x:auto}
+.viz svg{display:block;min-width:620px;width:100%;height:auto}
+.viz-caption{font-size:10.5px;color:var(--muted);line-height:1.5;padding:6px 4px 0}
+.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:900px){.kpi-grid{grid-template-columns:1fr 1fr}.analysis-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.kpi-grid{grid-template-columns:1fr}.kpi strong{font-size:32px}.viz svg{min-width:640px}}
+
+/* aviso de nuevos estudios */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.subscribe-form{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;justify-content:flex-end}
+.subscribe-form input[type="email"]{min-width:0;flex:1 1 220px;min-height:42px;padding:0 12px;border:1px solid var(--line);background:var(--white);color:var(--graphite);font:inherit;font-size:13px}
+.subscribe-form input[type="email"]:focus{outline:2px solid var(--amber);outline-offset:1px}
+@media(max-width:700px){.cta{grid-template-columns:1fr}.subscribe-form{justify-content:flex-start}.subscribe-form .btn{width:100%}}
+
+.recent-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.recent-list{list-style:none;margin:0;padding:0}
+.recent-item{display:grid;grid-template-columns:74px 1fr;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
+.recent-item:last-child{border-bottom:0}
+.recent-item time{font:600 10px/1.4 ui-monospace,monospace;color:var(--muted)}
+.recent-item a{font-size:13px;font-weight:650;text-decoration:none;line-height:1.35}
+.recent-item a:hover{text-decoration:underline}
+.recent-meta{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.4}
+@media(max-width:760px){.recent-grid{grid-template-columns:1fr}}
+
+.share-card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line)}
+.share-card-main{display:block;padding:12px 12px 0;text-decoration:none;color:inherit}
+.share-card-main:hover{background:#fbf7ef}
+.share-card-main img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.share-card-main h3{margin:14px 6px 6px}
+.share-card-main p{margin:0 6px}
+.share-actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 18px;margin:0}
+
+/* CTA proyectos propios */
+.proyectos-cta{padding:34px 0;border-top:1px solid var(--line)}
+.proyectos-panel{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center;padding:24px;border:1px solid var(--line);background:linear-gradient(120deg,var(--paper-2),var(--white))}
+.proyectos-panel h2{font-size:clamp(22px,2.5vw,30px)}
+.proyectos-panel p{color:var(--muted);font-size:13px;margin:8px 0 0}
+.proyectos-actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.proyectos-actions span{color:var(--muted);font-size:10.5px;line-height:1.4}
+@media(max-width:700px){.proyectos-panel{grid-template-columns:1fr}}
+
+.field-label{display:block;font-size:.82rem;font-weight:700;margin-bottom:6px;color:var(--ink)}
+
+/* Último análisis · destacado iluminado y pulsante */
+.link-card.is-latest{position:relative;border:1px solid #d99532;background:linear-gradient(120deg,#fffaf0,var(--white));box-shadow:0 0 0 2px rgba(217,149,50,.16),0 0 22px rgba(217,149,50,.22);animation:latestPulse 2.8s ease-in-out infinite;z-index:1}
+.link-card.is-latest:hover{background:linear-gradient(120deg,#fff6e3,var(--white))}
+.link-card.is-latest .lc-kicker{color:#7a4a05}
+.doc-row.is-latest{position:relative;background:linear-gradient(90deg,#fff8ea,var(--white));border-left:3px solid #d99532;box-shadow:0 0 0 1px rgba(217,149,50,.18),0 0 18px rgba(217,149,50,.18);animation:latestPulse 2.8s ease-in-out infinite;z-index:1}
+.doc-row.is-latest:hover{background:#fff3dc}
+.latest-badge{display:inline-block!important;margin-left:8px;padding:2px 7px;border-radius:99px;background:#d99532;color:#20150a!important;font-size:9px!important;line-height:1.4!important;font-weight:850;letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
+@keyframes latestPulse{0%,100%{box-shadow:0 0 0 2px rgba(217,149,50,.16),0 0 16px rgba(217,149,50,.16)}50%{box-shadow:0 0 0 3px rgba(217,149,50,.30),0 0 28px rgba(217,149,50,.38)}}
+@media(prefers-reduced-motion:reduce){.link-card.is-latest,.doc-row.is-latest{animation:none}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+    
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Principal">
+      <a class="brand" href="/">
+        <span class="mark" aria-hidden="true"></span>
+        <span><span class="brandname">OEIP</span><span class="brandsub">Observatorio de encuestas, indicadores y estadísticas públicas</span></span>
+      </a>
+      <details class="mobilemenu">
+        <summary>Menú</summary>
+        <div class="menupanel"><a href="/">Inicio</a><a href="/estudios.html">Análisis</a><a href="/recientes.html">Recientes</a><a href="/investigaciones.html">Investigaciones</a><a href="/metodologia.html">Método</a><a href="/datos.html">Datos</a><a href="/sobre.html">Sobre</a></div>
+      </details>
+      <div class="navlinks" aria-label="Principal">
+        <a class="" href="/">Inicio</a><a class="active" href="/estudios.html">Análisis</a><a class="" href="/recientes.html">Recientes</a><a class="" href="/investigaciones.html">Investigaciones</a><a class="" href="/metodologia.html">Método</a><a class="" href="/datos.html">Datos</a><a class="" href="/sobre.html">Sobre</a>
+      </div>
+    </nav>
+    <div class="header-meta">
+      <span class="mockbadge">Investigación abierta · v0.5.0</span>
+      <time class="headerstamp" datetime="2026-12-20T16:14:04Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-20 · 16:14 UTC</span><span class="stampshort">20/12 · 16:14 UTC</span></time>
+    </div>
+  </div>
+</header>
+    <main class="container">
+<div class="pagehero"><div class="crumbs">Inicio <span>/</span> <a href="/estudios.html">Estudios</a> <span>/</span> Confianza, seguridad y desinformación</div><p class="kickerline">Nuevo · Análisis</p><h1>Confianza, seguridad y desinformación.</h1><p class="lede">Lo que dice la ciudadanía sobre los bulos (CIS 3563) junto al estado de la ciberseguridad empresarial (Eurostat), con cada cifra trazable a su fuente y su periodo.</p></div>
+
+<section class="page-section">
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Fuentes separadas · periodo explícito</strong><span>CIS 3563: PDF oficiales descargados y hasheados. Eurostat: medidas 2024 e incidentes de la encuesta 2024 referidos a 2023. Flash EB 584 pendiente de verificación; sin cifras publicadas.</span></div></div>
+  <div class="cs">
+  
+<ul class="kpis">
+ <li class="kpi"><p class="src">CIS 3563 · P2</p><p class="big">91,1<small>%</small></p>
+  <p class="txt">percibe que circulan muchos bulos en España</p><div class="meter"><i style="width:91.1%"></i></div></li>
+ <li class="kpi"><p class="src">CIS 3563 · P3</p><p class="big">85,1<small>%</small></p>
+  <p class="txt">ve la desinformación como amenaza para la democracia</p><div class="meter"><i style="width:85.1%"></i></div></li>
+ <li class="kpi"><p class="src">CIS 3563 · P9</p><p class="big">6,5<small>%</small></p>
+  <p class="txt">dice reenviar sin dudar de la veracidad, siempre o casi siempre</p><div class="meter"><i style="width:6.5%"></i></div></li>
+ <li class="kpi"><p class="src">Eurostat · encuesta 2024 · incidentes 2023</p>
+  <div class="duo"><p class="big">15,9<small>%</small></p><span class="vs">España</span></div>
+  <p class="txt">con incidentes TIC con consecuencias en 2023; UE-27: 21,5 %</p>
+  <div class="meter"><i class="ref" style="width:21.54%"></i><i style="width:15.88%"></i></div></li>
+</ul>
+  
+<h2>Qué percibe la población sobre la desinformación</h2>
+<p class="sub">CIS 3563 · «Desinformación y humor» (mayo 2026; 3.493 entrevistas; CATI; ±1,7 %). Porcentajes de respuesta afirmativa o «mucho + bastante». Son percepciones declaradas, no mediciones de exposición real.</p>
+<div class="grid3">
+ <section class="card"><h3>Actitud y apoyo a medidas</h3><p class="cap">Ordenado de mayor a menor</p>
+  <ul class="bars"><li data-tip="P11 · Cree que hay partidos que usan la desinformación: 91,7 %" tabindex="0"><span class="b-label"><em>P11</em>Cree que hay partidos que usan la desinformación</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:91.7%"></span></span><strong class="b-val">91,7 %</strong></li><li data-tip="P2 · Percibe muchos bulos circulando en España: 91,1 %" tabindex="0"><span class="b-label"><em>P2</em>Percibe muchos bulos circulando en España</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:91.1%"></span></span><strong class="b-val">91,1 %</strong></li><li data-tip="P6 · Código obligatorio contra la desinformación para plataformas: 88,0 %" tabindex="0"><span class="b-label"><em>P6</em>Código obligatorio contra la desinformación para plataformas</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:88.0%"></span></span><strong class="b-val">88,0 %</strong></li><li data-tip="P4 · Regular y sancionar más la difusión de bulos: 86,0 %" tabindex="0"><span class="b-label"><em>P4</em>Regular y sancionar más la difusión de bulos</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:86.0%"></span></span><strong class="b-val">86,0 %</strong></li><li data-tip="P3 · La desinformación es una amenaza para la democracia: 85,1 %" tabindex="0"><span class="b-label"><em>P3</em>La desinformación es una amenaza para la democracia</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:85.1%"></span></span><strong class="b-val">85,1 %</strong></li><li data-tip="P5 · Hacen falta verificadores de datos: 84,3 %" tabindex="0"><span class="b-label"><em>P5</em>Hacen falta verificadores de datos</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:84.3%"></span></span><strong class="b-val">84,3 %</strong></li><li data-tip="P1 · Le preocupan las noticias falsas y los bulos: 81,9 %" tabindex="0"><span class="b-label"><em>P1</em>Le preocupan las noticias falsas y los bulos</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:81.9%"></span></span><strong class="b-val">81,9 %</strong></li></ul>
+  <details class="tv"><summary>Ver como tabla</summary><div class="tv-wrap"><table><caption>CIS 3563 · actitud y regulación</caption><thead><tr><th scope='col'>Código</th><th scope='col'>Pregunta</th><th scope='col'>%</th></tr></thead><tbody><tr><td>P11</td><td>Cree que hay partidos que usan la desinformación</td><td>91,7 %</td></tr><tr><td>P2</td><td>Percibe muchos bulos circulando en España</td><td>91,1 %</td></tr><tr><td>P6</td><td>Código obligatorio contra la desinformación para plataformas</td><td>88,0 %</td></tr><tr><td>P4</td><td>Regular y sancionar más la difusión de bulos</td><td>86,0 %</td></tr><tr><td>P3</td><td>La desinformación es una amenaza para la democracia</td><td>85,1 %</td></tr><tr><td>P5</td><td>Hacen falta verificadores de datos</td><td>84,3 %</td></tr><tr><td>P1</td><td>Le preocupan las noticias falsas y los bulos</td><td>81,9 %</td></tr></tbody></table></div></details>
+ </section>
+ <div class="stack">
+  <section class="card"><h3>Efectos atribuidos a la desinformación</h3><p class="cap">P7 · en qué medida contribuye a…</p>
+   <ul class="bars"><li data-tip="P7_1 · Manipular la opinión pública: 90,9 %" tabindex="0"><span class="b-label"><em>P7_1</em>Manipular la opinión pública</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:90.9%"></span></span><strong class="b-val">90,9 %</strong></li><li data-tip="P7_4 · Crear polarización política: 86,5 %" tabindex="0"><span class="b-label"><em>P7_4</em>Crear polarización política</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:86.5%"></span></span><strong class="b-val">86,5 %</strong></li><li data-tip="P7_3 · Generar conflictos de convivencia: 86,0 %" tabindex="0"><span class="b-label"><em>P7_3</em>Generar conflictos de convivencia</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:86.0%"></span></span><strong class="b-val">86,0 %</strong></li><li data-tip="P7_2 · Erosionar la estabilidad de las instituciones: 79,7 %" tabindex="0"><span class="b-label"><em>P7_2</em>Erosionar la estabilidad de las instituciones</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:79.7%"></span></span><strong class="b-val">79,7 %</strong></li></ul>
+   <details class="tv"><summary>Ver como tabla</summary><div class="tv-wrap"><table><caption>CIS 3563 · efectos</caption><thead><tr><th scope='col'>Código</th><th scope='col'>Efecto</th><th scope='col'>%</th></tr></thead><tbody><tr><td>P7_1</td><td>Manipular la opinión pública</td><td>90,9 %</td></tr><tr><td>P7_4</td><td>Crear polarización política</td><td>86,5 %</td></tr><tr><td>P7_3</td><td>Generar conflictos de convivencia</td><td>86,0 %</td></tr><tr><td>P7_2</td><td>Erosionar la estabilidad de las instituciones</td><td>79,7 %</td></tr></tbody></table></div></details>
+  </section>
+  <section class="card"><h3>Ámbitos en riesgo</h3><p class="cap">P12 · riesgo para…</p>
+   <ul class="bars"><li data-tip="P12_2 · Convivencia: 83,2 %" tabindex="0"><span class="b-label"><em>P12_2</em>Convivencia</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:83.2%"></span></span><strong class="b-val">83,2 %</strong></li><li data-tip="P12_4 · Seguridad ciudadana: 77,7 %" tabindex="0"><span class="b-label"><em>P12_4</em>Seguridad ciudadana</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:77.7%"></span></span><strong class="b-val">77,7 %</strong></li><li data-tip="P12_5 · Democracia: 77,3 %" tabindex="0"><span class="b-label"><em>P12_5</em>Democracia</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:77.3%"></span></span><strong class="b-val">77,3 %</strong></li><li data-tip="P12_1 · Salud: 75,0 %" tabindex="0"><span class="b-label"><em>P12_1</em>Salud</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:75.0%"></span></span><strong class="b-val">75,0 %</strong></li><li data-tip="P12_3 · Medio ambiente: 65,3 %" tabindex="0"><span class="b-label"><em>P12_3</em>Medio ambiente</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:65.3%"></span></span><strong class="b-val">65,3 %</strong></li></ul>
+   <details class="tv"><summary>Ver como tabla</summary><div class="tv-wrap"><table><caption>CIS 3563 · riesgos</caption><thead><tr><th scope='col'>Código</th><th scope='col'>Ámbito</th><th scope='col'>%</th></tr></thead><tbody><tr><td>P12_2</td><td>Convivencia</td><td>83,2 %</td></tr><tr><td>P12_4</td><td>Seguridad ciudadana</td><td>77,7 %</td></tr><tr><td>P12_5</td><td>Democracia</td><td>77,3 %</td></tr><tr><td>P12_1</td><td>Salud</td><td>75,0 %</td></tr><tr><td>P12_3</td><td>Medio ambiente</td><td>65,3 %</td></tr></tbody></table></div></details>
+  </section>
+ </div>
+</div>
+<div class="grid3 grid2">
+ <section class="card"><h3>Comportamiento declarado</h3><p class="cap">P9 · reenvío de mensajes sin verificar</p>
+  <div class="callout"><span class="big">6,5 %</span><p>reenvía mensajes sin dudar de su veracidad siempre o casi siempre. Es respuesta declarada: puede infraestimar la conducta real.</p></div>
+  <div class="meter" style="margin-top:14px"><i style="width:6.5%"></i></div>
+ </section>
+ <section class="card"><h3>¿Qué partido usa más la desinformación?</h3><p class="cap">P11a · percepción declarada, base: 3.202 personas que creen que hay partidos que lo hacen</p>
+  <ul class="bars"><li data-tip="VOX: 34,2 % sobre la base; 31,4 % sobre el total" tabindex="0"><span class="b-label">VOX</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:34.2%"></span></span><strong class="b-val">34,2 %</strong></li><li data-tip="PSOE: 23,7 % sobre la base; 21,7 % sobre el total" tabindex="0"><span class="b-label">PSOE</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:23.7%"></span></span><strong class="b-val">23,7 %</strong></li><li data-tip="PP: 7,7 % sobre la base; 7,0 % sobre el total" tabindex="0"><span class="b-label">PP</span><span class="b-track" aria-hidden="true"><span class="b-fill" style="width:7.7%"></span></span><strong class="b-val">7,7 %</strong></li></ul>
+  <p class="warn">Percepciones de la ciudadanía, no atribuciones verificadas. Sobre el total de la muestra: VOX 31,4 %, PSOE 21,7 %, PP 7,0 %.</p>
+  <details class="tv"><summary>Ver como tabla</summary><div class="tv-wrap"><table><caption>CIS 3563 · P11a</caption><thead><tr><th scope='col'>Partido</th><th scope='col'>% sobre base</th><th scope='col'>% sobre total</th></tr></thead><tbody><tr><td>VOX</td><td>34,2 %</td><td>31,4 %</td></tr><tr><td>PSOE</td><td>23,7 %</td><td>21,7 %</td></tr><tr><td>PP</td><td>7,7 %</td><td>7,0 %</td></tr></tbody></table></div></details>
+ </section>
+</div>
+  
+<h2>Ciberseguridad empresarial: España frente a la UE-27</h2>
+<p class="sub">Eurostat, empresas de 10 o más empleados (% de empresas). Medidas: encuesta 2024. Incidentes: encuesta 2024, año anterior (2023). Mide medidas declaradas por empresas, no población, y no se cruza con el CIS.</p>
+<div class="takeaways">
+ <div class="take"><b>9,7 pp</b>menos empresas españolas usan 5 o más medidas de seguridad que la media UE.</div>
+ <div class="take"><b>8,4 pp</b>de distancia en evaluación de riesgos TIC, la segunda mayor brecha de las medidas analizadas.</div>
+ <div class="take"><b>5,7 pp</b>menos incidentes con consecuencias declarados (2023). No equivale a más seguridad: puede reflejar menor detección.</div>
+</div>
+<section class="card" style="margin-top:16px"><h3>Medidas de seguridad TIC</h3><p class="cap">Encuesta 2024 · más a la derecha = mayor adopción</p><div class="legend"><span><i class="es"></i>España</span><span><i class="eu"></i>UE-27</span><span>Diferencia en puntos porcentuales (pp)</span></div><div class="d-axis" aria-hidden="true"><span class="sp"></span><span class="ax"><span style="left:0.0%">0</span><span style="left:25.0%">25</span><span style="left:50.0%">50</span><span style="left:75.0%">75</span><span style="left:100.0%">100</span></span><span class="sp2"></span></div><ul class="dumb"><li data-tip="Al menos 3 medidas de seguridad TIC: España 71,66 % · UE-27 76,47 % · diferencia −4,8 pp" tabindex="0"><span class="d-label">Al menos 3 medidas de seguridad TIC</span><span class="d-track" aria-hidden="true"><span class="d-link" style="left:71.66%;width:4.810000000000002%"></span><span class="d-dot eu" style="left:76.47%"></span><span class="d-dot es" style="left:71.66%"></span></span><span class="d-vals"><b>71,7</b> <i>vs</i> 76,5</span><span class="d-gap neg">−4,8 pp</span></li><li data-tip="Al menos 5 medidas de seguridad TIC: España 47,16 % · UE-27 56,85 % · diferencia −9,7 pp" tabindex="0"><span class="d-label">Al menos 5 medidas de seguridad TIC</span><span class="d-track" aria-hidden="true"><span class="d-link" style="left:47.16%;width:9.690000000000005%"></span><span class="d-dot eu" style="left:56.85%"></span><span class="d-dot es" style="left:47.16%"></span></span><span class="d-vals"><b>47,2</b> <i>vs</i> 56,9</span><span class="d-gap neg">−9,7 pp</span></li><li data-tip="Documentos sobre medidas o procedimientos: España 30,72 % · UE-27 35,50 % · diferencia −4,8 pp" tabindex="0"><span class="d-label">Documentos sobre medidas o procedimientos</span><span class="d-track" aria-hidden="true"><span class="d-link" style="left:30.72%;width:4.780000000000001%"></span><span class="d-dot eu" style="left:35.5%"></span><span class="d-dot es" style="left:30.72%"></span></span><span class="d-vals"><b>30,7</b> <i>vs</i> 35,5</span><span class="d-gap neg">−4,8 pp</span></li><li data-tip="Conciencian al personal sobre sus obligaciones: España 57,14 % · UE-27 59,97 % · diferencia −2,8 pp" tabindex="0"><span class="d-label">Conciencian al personal sobre sus obligaciones</span><span class="d-track" aria-hidden="true"><span class="d-link" style="left:57.14%;width:2.8299999999999983%"></span><span class="d-dot eu" style="left:59.97%"></span><span class="d-dot es" style="left:57.14%"></span></span><span class="d-vals"><b>57,1</b> <i>vs</i> 60,0</span><span class="d-gap neg">−2,8 pp</span></li><li data-tip="Copia de seguridad en ubicación separada o nube: España 80,10 % · UE-27 79,23 % · diferencia +0,9 pp" tabindex="0"><span class="d-label">Copia de seguridad en ubicación separada o nube</span><span class="d-track" aria-hidden="true"><span class="d-link" style="left:79.23%;width:0.8699999999999904%"></span><span class="d-dot eu" style="left:79.23%"></span><span class="d-dot es" style="left:80.1%"></span></span><span class="d-vals"><b>80,1</b> <i>vs</i> 79,2</span><span class="d-gap pos">+0,9 pp</span></li><li data-tip="Autenticación con contraseña fuerte: España 82,54 % · UE-27 83,69 % · diferencia −1,1 pp" tabindex="0"><span class="d-label">Autenticación con contraseña fuerte</span><span class="d-track" aria-hidden="true"><span class="d-link" style="left:82.54%;width:1.1499999999999915%"></span><span class="d-dot eu" style="left:83.69%"></span><span class="d-dot es" style="left:82.54%"></span></span><span class="d-vals"><b>82,5</b> <i>vs</i> 83,7</span><span class="d-gap neg">−1,1 pp</span></li><li data-tip="Evaluación de riesgos TIC: España 25,66 % · UE-27 34,10 % · diferencia −8,4 pp" tabindex="0"><span class="d-label">Evaluación de riesgos TIC</span><span class="d-track" aria-hidden="true"><span class="d-link" style="left:25.66%;width:8.440000000000001%"></span><span class="d-dot eu" style="left:34.1%"></span><span class="d-dot es" style="left:25.66%"></span></span><span class="d-vals"><b>25,7</b> <i>vs</i> 34,1</span><span class="d-gap neg">−8,4 pp</span></li><li data-tip="Pruebas de seguridad TIC: España 30,66 % · UE-27 34,64 % · diferencia −4,0 pp" tabindex="0"><span class="d-label">Pruebas de seguridad TIC</span><span class="d-track" aria-hidden="true"><span class="d-link" style="left:30.659999999999997%;width:3.9800000000000004%"></span><span class="d-dot eu" style="left:34.64%"></span><span class="d-dot es" style="left:30.659999999999997%"></span></span><span class="d-vals"><b>30,7</b> <i>vs</i> 34,6</span><span class="d-gap neg">−4,0 pp</span></li></ul><details class="tv"><summary>Ver como tabla</summary><div class="tv-wrap"><table><caption>Medidas de seguridad TIC</caption><thead><tr><th scope='col'>Indicador</th><th scope='col'>España</th><th scope='col'>UE-27</th><th scope='col'>Dif. (pp)</th></tr></thead><tbody><tr><td>Al menos 3 medidas de seguridad TIC</td><td>71,66 %</td><td>76,47 %</td><td>-4,81</td></tr><tr><td>Al menos 5 medidas de seguridad TIC</td><td>47,16 %</td><td>56,85 %</td><td>-9,69</td></tr><tr><td>Documentos sobre medidas o procedimientos</td><td>30,72 %</td><td>35,50 %</td><td>-4,78</td></tr><tr><td>Conciencian al personal sobre sus obligaciones</td><td>57,14 %</td><td>59,97 %</td><td>-2,83</td></tr><tr><td>Copia de seguridad en ubicación separada o nube</td><td>80,10 %</td><td>79,23 %</td><td>0,87</td></tr><tr><td>Autenticación con contraseña fuerte</td><td>82,54 %</td><td>83,69 %</td><td>-1,15</td></tr><tr><td>Evaluación de riesgos TIC</td><td>25,66 %</td><td>34,10 %</td><td>-8,44</td></tr><tr><td>Pruebas de seguridad TIC</td><td>30,66 %</td><td>34,64 %</td><td>-3,98</td></tr></tbody></table></div></details></section>
+<section class="card" style="margin-top:16px"><h3>Incidentes con consecuencias</h3><p class="cap">Encuesta 2024 · incidentes del año anterior (2023) · menos a la derecha = menos incidentes declarados</p><div class="legend"><span><i class="es"></i>España</span><span><i class="eu"></i>UE-27</span><span>Diferencia en puntos porcentuales (pp)</span></div><div class="d-axis" aria-hidden="true"><span class="sp"></span><span class="ax"><span style="left:0.0%">0</span><span style="left:40.0%">10</span><span style="left:80.0%">20</span></span><span class="sp2"></span></div><ul class="dumb"><li data-tip="Algún incidente de seguridad TIC con consecuencias: España 15,88 % · UE-27 21,54 % · diferencia −5,7 pp" tabindex="0"><span class="d-label">Algún incidente de seguridad TIC con consecuencias</span><span class="d-track" aria-hidden="true"><span class="d-link" style="left:63.519999999999996%;width:22.639999999999993%"></span><span class="d-dot eu" style="left:86.16%"></span><span class="d-dot es" style="left:63.519999999999996%"></span></span><span class="d-vals"><b>15,9</b> <i>vs</i> 21,5</span><span class="d-gap neg">−5,7 pp</span></li><li data-tip="Servicios no disponibles por ataque externo: España 3,57 % · UE-27 3,43 % · diferencia +0,1 pp" tabindex="0"><span class="d-label">Servicios no disponibles por ataque externo</span><span class="d-track" aria-hidden="true"><span class="d-link" style="left:13.720000000000002%;width:0.5599999999999987%"></span><span class="d-dot eu" style="left:13.720000000000002%"></span><span class="d-dot es" style="left:14.279999999999998%"></span></span><span class="d-vals"><b>3,6</b> <i>vs</i> 3,4</span><span class="d-gap pos">+0,1 pp</span></li><li data-tip="Destrucción o corrupción de datos (malware, intrusión): España 2,47 % · UE-27 1,89 % · diferencia +0,6 pp" tabindex="0"><span class="d-label">Destrucción o corrupción de datos (malware, intrusión)</span><span class="d-track" aria-hidden="true"><span class="d-link" style="left:7.5600000000000005%;width:2.320000000000001%"></span><span class="d-dot eu" style="left:7.5600000000000005%"></span><span class="d-dot es" style="left:9.88%"></span></span><span class="d-vals"><b>2,5</b> <i>vs</i> 1,9</span><span class="d-gap pos">+0,6 pp</span></li><li data-tip="Revelación de datos confidenciales: España 1,22 % · UE-27 1,57 % · diferencia −0,4 pp" tabindex="0"><span class="d-label">Revelación de datos confidenciales</span><span class="d-track" aria-hidden="true"><span class="d-link" style="left:4.88%;width:1.4000000000000004%"></span><span class="d-dot eu" style="left:6.280000000000001%"></span><span class="d-dot es" style="left:4.88%"></span></span><span class="d-vals"><b>1,2</b> <i>vs</i> 1,6</span><span class="d-gap neg">−0,4 pp</span></li></ul><details class="tv"><summary>Ver como tabla</summary><div class="tv-wrap"><table><caption>Incidentes con consecuencias</caption><thead><tr><th scope='col'>Indicador</th><th scope='col'>España</th><th scope='col'>UE-27</th><th scope='col'>Dif. (pp)</th></tr></thead><tbody><tr><td>Algún incidente de seguridad TIC con consecuencias</td><td>15,88 %</td><td>21,54 %</td><td>-5,66</td></tr><tr><td>Servicios no disponibles por ataque externo</td><td>3,57 %</td><td>3,43 %</td><td>0,14</td></tr><tr><td>Destrucción o corrupción de datos (malware, intrusión)</td><td>2,47 %</td><td>1,89 %</td><td>0,58</td></tr><tr><td>Revelación de datos confidenciales</td><td>1,22 %</td><td>1,57 %</td><td>-0,35</td></tr></tbody></table></div></details></section>
+  
+<h2>Límites de lectura</h2>
+<ul class="limits">
+ <li>El CIS 3563 mide percepciones sobre desinformación. No incluye ciberestafas ni IA ni confianza en medios o instituciones, y no es una estimación electoral. La confianza institucional está en <a href="/estudios/cis-3586.html">CIS 3586</a>.</li>
+ <li>Eurostat mide medidas declaradas por empresas, no población. No se cruza con el CIS.</li>
+ <li>Eurostat: las medidas son de la encuesta de 2024. Los incidentes de la encuesta de 2024 se refieren al año anterior (2023), según Statistics Explained. La API etiqueta ambos como 2024; aquí se explicita el periodo de referencia.</li>
+ <li>El Flash Eurobarómetro 584 está pendiente de verificación y no se publican cifras suyas. La confianza institucional (CIS 3586) está en otra página.</li>
+</ul>
+  
+<h2>Fuentes y datos</h2>
+<ul class="links">
+ <li><a href="https://www.cis.es/documents/d/guest/es3563marMT_a-pdf" target="_blank" rel="noopener">CIS 3563 · marginales y ficha técnica (PDF)</a></li>
+ <li><a href="https://www.cis.es/documents/d/guest/es3563sdMT_a-pdf" target="_blank" rel="noopener">CIS 3563 · tabulación sociodemográfica (PDF)</a></li>
+ <li><a href="https://ec.europa.eu/eurostat/databrowser/view/isoc_cisce_ra/default/table" target="_blank" rel="noopener">Eurostat isoc_cisce_ra</a></li>
+ <li><a href="https://ec.europa.eu/eurostat/databrowser/view/isoc_cisce_ic/default/table" target="_blank" rel="noopener">Eurostat isoc_cisce_ic</a></li>
+ <li><a href="/data/v1/cis-3563-agregados.csv" download>CSV agregado CIS 3563</a></li>
+ <li><a href="/data/v1/eurostat-ict-security-2024.csv" download>CSV agregado Eurostat</a></li>
+ <li><a href="/estudios/cis-3586.html">CIS 3586 · confianza institucional</a></li>
+</ul>
+<p class="source-line" style="margin-top:14px">Ficha y trazabilidad: CIS 3563, «Desinformación y humor»; PDF con SHA-256 <span class="hash">d20a6cbd…110f81</span> (marginales) y <span class="hash">f60c38e0…31a382</span> (sociodemográficas) en <code>data/raw/cis/3563/manifest.json</code> · datos Eurostat descargados de la API oficial (actualización 2026-06-15). Los originales no se redistribuyen.</p>
+  </div>
+</section>
+<style>
+.cs{color-scheme:light dark;--bg:#eef2f2;--surface:#fff;--ink:#14262b;--ink2:#566a70;--line:#dbe3e4;--track:#e6ecee;--brand:#123c46;--brand-ink:#fff;--series:#257de0;--series-ink:#1757ac;--ref:#8a979b;--accent-soft:#e8f1fc;--r:14px;--shadow:0 1px 2px rgba(18,60,70,.06),0 6px 20px rgba(18,60,70,.05)}
+@media (prefers-color-scheme:dark){.cs{--bg:#0d1a1e;--surface:#142328;--ink:#e8f0f1;--ink2:#9fb2b7;--line:#243a41;--track:#223940;--brand:#0a2a32;--series:#338ced;--series-ink:#84b9f3;--ref:#7d8d92;--accent-soft:#162f44;--shadow:none}}
+.cs *{box-sizing:border-box}
+.cs a{color:var(--series-ink)}
+.cs{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:22px 22px 26px;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.cs .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 28px;padding:0;list-style:none}
+.cs .kpi{background:var(--surface);border-radius:var(--r);padding:18px 18px 16px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.cs .kpi .src{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 8px}
+.cs .kpi .big{font-size:2.5rem;line-height:1;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:0}
+.cs .kpi .big small{font-size:1.1rem;font-weight:600;color:var(--ink2);margin-left:2px}
+.cs .kpi p.txt{margin:8px 0 12px;font-size:.88rem;color:var(--ink2);line-height:1.4}
+.cs .meter{height:6px;border-radius:3px;background:var(--track);overflow:hidden;position:relative}
+.cs .meter i{position:absolute;inset:0 auto 0 0;background:var(--series);border-radius:0 3px 3px 0}
+.cs .meter i.ref{background:var(--ref);height:100%;opacity:.55}
+.cs .kpi .duo{display:flex;gap:14px;align-items:baseline}
+.cs .kpi .duo .big{font-size:2.2rem}
+.cs .kpi .duo span.vs{font-size:.8rem;color:var(--ink2)}
+.cs h2{font-size:1.35rem;margin:36px 0 4px;letter-spacing:-.01em;color:var(--ink)}
+.cs .sub{color:var(--ink2);margin:0 0 16px;max-width:70ch;font-size:.95rem}
+.cs .grid3{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+.cs .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.cs .card h3{margin:0 0 2px;font-size:1rem;color:var(--ink)}
+.cs .card .cap{margin:0 0 14px;color:var(--ink2);font-size:.82rem}
+.cs .stack{display:grid;gap:16px}
+.cs .grid2{margin-top:16px;grid-template-columns:1fr 1fr}
+.cs .bars,.cs .dumb{list-style:none;margin:0;padding:0}
+.cs .bars li{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) 58px;gap:10px;align-items:center;padding:7px 6px;border-radius:8px;position:relative}
+.cs .b-label{font-size:.86rem;line-height:1.3}
+.cs .b-label em{font-style:normal;font-size:.68rem;font-weight:700;color:var(--ink2);margin-right:7px;letter-spacing:.04em}
+.cs .b-track{height:10px;background:var(--track);border-radius:0 5px 5px 0;overflow:hidden}
+.cs .b-fill{display:block;height:100%;background:var(--series);border-radius:0 4px 4px 0;min-width:2px}
+.cs .b-val{text-align:right;font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--ink)}
+.cs [data-tip]{cursor:default;outline:none;position:relative}
+.cs [data-tip]:hover,.cs [data-tip]:focus-visible{background:var(--accent-soft)}
+.cs [data-tip]:hover::after,.cs [data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:8px;bottom:calc(100% - 2px);z-index:5;max-width:min(380px,88vw);background:var(--ink);color:var(--surface);font-size:.78rem;line-height:1.35;padding:7px 10px;border-radius:7px;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.cs .callout{display:flex;gap:16px;align-items:center;margin-top:6px}
+.cs .callout .big{font-size:2.4rem;font-weight:750;color:var(--series-ink);font-variant-numeric:tabular-nums;line-height:1}
+.cs .callout p{margin:0;font-size:.88rem;color:var(--ink2)}
+.cs .warn{font-size:.8rem;color:var(--ink2);border-left:3px solid var(--ref);padding:2px 0 2px 10px;margin:12px 0 0}
+.cs .legend{display:flex;gap:18px;font-size:.82rem;color:var(--ink2);margin:0 0 10px;flex-wrap:wrap}
+.cs .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.cs .legend .es{background:var(--series)}
+.cs .legend .eu{background:var(--surface);border:2px solid var(--ref)}
+.cs .dumb li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.6fr) 96px 66px;gap:12px;align-items:center;padding:8px 6px;border-radius:8px;position:relative}
+.cs .d-label{font-size:.86rem;line-height:1.3}
+.cs .d-track{position:relative;height:16px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/25% 100%;border-bottom:1px solid var(--line)}
+.cs .d-link{position:absolute;top:7px;height:2px;background:var(--ref);opacity:.7}
+.cs .d-dot{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;box-sizing:border-box}
+.cs .d-dot.es{background:var(--series);border:2px solid var(--surface);z-index:2}
+.cs .d-dot.eu{background:var(--surface);border:2px solid var(--ref);z-index:1}
+.cs .d-vals{font-size:.82rem;color:var(--ink2);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.cs .d-vals b{color:var(--ink)}
+.cs .d-vals i{font-style:normal;font-size:.7rem}
+.cs .d-gap{font-size:.78rem;font-weight:650;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.cs .d-axis{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.6fr) 96px 66px;gap:12px;padding:0 6px;font-size:.68rem;color:var(--ink2)}
+.cs .d-axis .ax{position:relative;height:14px}
+.cs .d-axis .ax span{position:absolute;transform:translateX(-50%)}
+.cs .d-axis .ax span:first-child{transform:none}
+.cs .d-axis .ax span:last-child{transform:translateX(-100%)}
+.cs .takeaways{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.cs .take{background:var(--accent-soft);border-radius:12px;padding:14px 16px;font-size:.88rem}
+.cs .take b{display:block;font-size:1.25rem;margin-bottom:2px;font-variant-numeric:tabular-nums;color:var(--series-ink)}
+.cs details.tv{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:.84rem}
+.cs details.tv summary{cursor:pointer;color:var(--series-ink);font-weight:600}
+.cs .tv-wrap{overflow-x:auto;margin-top:8px}
+.cs table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.cs caption{text-align:left;color:var(--ink2);padding-bottom:6px}
+.cs th,.cs td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+.cs th{color:var(--ink2);font-weight:600;font-size:.76rem}
+.cs .limits{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;list-style:none;margin:0;padding:0}
+.cs .limits li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 40px;font-size:.88rem;position:relative}
+.cs .limits li::before{content:"!";position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:50%;background:var(--track);color:var(--ink2);font-weight:700;font-size:.8rem;text-align:center;line-height:20px}
+.cs .links{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.cs .links a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--surface);text-decoration:none;font-size:.86rem;font-weight:600}
+.cs .links a:hover{border-color:var(--series)}
+@media (max-width:860px){.cs .grid3.grid2{grid-template-columns:1fr}.cs .kpis{grid-template-columns:repeat(2,1fr)}.cs .grid3{grid-template-columns:1fr}.cs .takeaways,.cs .limits{grid-template-columns:1fr}}
+@media (max-width:620px){.cs .bars li{grid-template-columns:1fr 54px}.cs .bars .b-label{grid-column:1/3}.cs .bars .b-track{grid-column:1}.cs .dumb li{grid-template-columns:1fr auto}.cs .d-label{grid-column:1/3}.cs .d-track{grid-column:1/3}.cs .d-vals{text-align:left}.cs .d-axis{display:none}}
+@media (forced-colors:active){.cs .b-fill,.cs .d-dot.es{forced-color-adjust:none;background:Highlight}}
+@media print{.cs{border:0;padding:0;background:none}.cs .card,.cs .kpi{box-shadow:none}}
+</style>
+</main>
+
+<section class="proyectos-cta" data-cta="soluciones" aria-label="Proyectos propios">
+  <div class="wrap">
+    <div class="proyectos-panel">
+      <div>
+        <p class="eyebrow">Proyectos propios</p>
+        <h2>Herramientas que mantengo en marcha</h2>
+        <p>Si te sirve este análisis, quizá te sirvan también las herramientas que desarrollo: Tarjeta Viva, VuelveQR para objetos perdidos, Agenda local-first, Negocio Visible y Protección Digital. Sin suscripciones obligatorias.</p>
+      </div>
+      <div class="proyectos-actions">
+        <a class="btn primary" href="https://soluciones.pruebapublica.com/?utm_source=oeip&utm_medium=cta&utm_campaign=soluciones-2026q4&utm_content=estudios-confianza-seguridad" target="_blank" rel="noopener noreferrer">Ver Soluciones <span aria-hidden="true">→</span></a>
+        <span>El mismo autor de OEIP. Sin registro para mirar.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-in">
+    <div class="footer-main">
+      <div class="footer-brand">OEIP<span>Investigación independiente · Datos verificables · Análisis reproducible</span></div>
+      <p class="footer-lead">Proyecto independiente de Prueba Pública.</p>
+      <p class="footer-author"><strong>M. Castillo</strong> es desarrollador indie. En <a href="https://www.pruebapublica.com" target="_blank" rel="noopener">pruebapublica.com</a> crea proyectos sobre datos, política y geopolítica con una regla común: primero la fuente, después la lectura.</p>
+      <p>Analizo encuestas, estadísticas e indicadores públicos. Publico resultados propios, documentación de fuentes, metodología y limitaciones.</p>
+      <p>Sin publicidad. Sin afiliación partidista. Sin conclusiones que excedan los datos.</p>
+    </div>
+    <div class="footer-side">
+      <a class="btn primary footer-support" href="https://ko-fi.com/m_castillo" target="_blank" rel="noopener">Apoyar el proyecto ↗</a>
+      <p class="footer-note">Ko-fi es opcional. No condiciona la publicación ni el método.</p>
+      <nav class="footer-links" aria-label="Enlaces del proyecto">
+        <a href="/metodologia.html">Metodología</a>
+        <a href="/datos.html">Datos y descargas</a>
+        <a href="/fichas.html">Fichas técnicas</a>
+        <a href="/reproducibilidad.html">Cómo se obtuvo</a>
+        <a href="/evaluaciones.html">Evaluaciones</a>
+        <a href="/cambios.html">Cambios</a>
+        <a href="/sobre.html">Sobre OEIP</a>
+        <a href="https://soluciones.pruebapublica.com/?utm_source=oeip&amp;utm_medium=footer&amp;utm_campaign=soluciones-2026q4" target="_blank" rel="noopener">Soluciones</a>
+        <a href="/investigaciones.html">Próximas investigaciones</a>
+        <a href="/suscribirse.html">Aviso de nuevos estudios</a>
+        <a href="/privacidad.html">Privacidad y aviso legal</a>
+        <a href="/glosario.html">Glosario</a>
+        <a href="/rss.xml">RSS</a>
+        <a href="/datos.html#citar">Cómo citar</a>
+        <a href="/tarjetas.html">Tarjetas para compartir</a>
+        <!--email_off--><a href="mailto:info@pruebapublica.com?subject=Contacto%20OEIP">Contacto</a><!--/email_off-->
+        <a href="/estudios.html">Análisis publicados</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap footer-license">Código: <a href="https://github.com/mcasrom/oeip-osint-public" target="_blank" rel="noopener">AGPL-3.0</a> · Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Datos de terceros: licencia y atribución de su fuente · DOI: <a href="https://doi.org/10.5281/zenodo.25003070" target="_blank" rel="noopener">10.5281/zenodo.25003070</a> · <span class="mono">v0.5.0 · actualizado 2026-12-20</span></div>
+</footer>
+<div class="note-mock"><div class="wrap"><span>OEIP · Investigación y análisis público</span><span>Datos verificables · Metodología abierta · v0.5.0</span></div></div>
+<script src="/pwa.js" defer></script>
+</body>
+</html>

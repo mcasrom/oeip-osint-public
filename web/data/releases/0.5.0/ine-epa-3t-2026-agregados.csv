@@ -1,0 +1,49 @@
+estudio,indicador,categoria,valor,unidad,base,fuente
+EPA 3T 2026,Ocupados,Nivel,22852.6,miles,viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Parados,Nivel,2591.2,miles,viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Activos,Nivel,25443.8,miles,viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro,Nivel,10.18,%,viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Ocupados,Variación trimestral,73.6,miles,viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Parados,Variación trimestral,95.9,miles,viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Activos,Variación trimestral,169.5,miles,viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Ocupados,Variación anual,465.5,miles,viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Parados,Variación anual,-21.9,miles,viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Activos,Variación anual,443.5,miles,viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro,Variación trimestral,0.31,pp,viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Asalariados indefinidos,Variación trimestral,22.1,miles,asalariados,INE EPA 3T 2026
+EPA 3T 2026,Asalariados temporales,Variación trimestral,68.0,miles,asalariados,INE EPA 3T 2026
+EPA 3T 2026,Asalariados indefinidos,Variación anual,519.2,miles,asalariados,INE EPA 3T 2026
+EPA 3T 2026,Asalariados temporales,Variación anual,48.4,miles,asalariados,INE EPA 3T 2026
+EPA 3T 2026,Ocupados a tiempo completo,Variación trimestral,244.4,miles,ocupados,INE EPA 3T 2026
+EPA 3T 2026,Ocupados a tiempo parcial,Variación trimestral,-170.8,miles,ocupados,INE EPA 3T 2026
+EPA 3T 2026,Empleo privado,Variación trimestral,-16.3,miles,ocupados,INE EPA 3T 2026
+EPA 3T 2026,Empleo público,Variación trimestral,89.9,miles,ocupados,INE EPA 3T 2026
+EPA 3T 2026,Hogares todos activos en paro,Nivel,786.1,miles,hogares,INE EPA 3T 2026
+EPA 3T 2026,Hogares todos activos ocupados,Nivel,12226.1,miles,hogares,INE EPA 3T 2026
+EPA 3T 2026,Hogares todos activos en paro,Variación trimestral,21.8,miles,hogares,INE EPA 3T 2026
+EPA 3T 2026,Hogares todos activos en paro,Variación anual,-4.8,miles,hogares,INE EPA 3T 2026
+EPA 3T 2026,Hogares todos activos ocupados,Variación trimestral,-47.6,miles,hogares,INE EPA 3T 2026
+EPA 3T 2026,Hogares todos activos ocupados,Variación anual,188.5,miles,hogares,INE EPA 3T 2026
+EPA 3T 2026,Ocupados por sector,Servicios,479.4,miles; variación anual,viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Ocupados por sector,Construcción,30.5,miles; variación anual,viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Ocupados por sector,Industria,-25.9,miles; variación anual,viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Ocupados por sector,Agricultura,-18.6,miles; variación anual,viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,Andalucía,14.91,%,16+ en viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,Aragón,9.23,%,16+ en viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,Asturias,10.04,%,16+ en viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,Balears,4.63,%,16+ en viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,Canarias,10.92,%,16+ en viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,Cantabria,7.56,%,16+ en viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,Castilla y León,7.75,%,16+ en viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,Castilla-La Mancha,11.36,%,16+ en viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,Cataluña,8.3,%,16+ en viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,Comunitat Valenciana,11.82,%,16+ en viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,Extremadura,13.01,%,16+ en viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,Galicia,9.17,%,16+ en viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,Madrid,8.18,%,16+ en viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,Murcia,10.8,%,16+ en viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,Navarra,9.16,%,16+ en viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,País Vasco,7.17,%,16+ en viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,Rioja,8.63,%,16+ en viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,Ceuta,18.5,%,16+ en viviendas familiares,INE EPA 3T 2026
+EPA 3T 2026,Tasa de paro por CCAA,Melilla,18.87,%,16+ en viviendas familiares,INE EPA 3T 2026

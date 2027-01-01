@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="description" content="Cartera de investigación de OEIP: vivienda, acceso y desigualdad; empleo, cantidad y calidad. Fuentes, estado y límites.">
+<meta name="description" content="Investigaciones de OEIP: CIS 3587 sobre vivienda y empleo, fuentes, estado y límites.">
 <link rel="canonical" href="https://oeip.pruebapublica.com/investigaciones.html">
 <link rel="alternate" type="application/rss+xml" title="OEIP · análisis" href="https://oeip.pruebapublica.com/rss.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OEIP">
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Próximas investigaciones · OEIP">
-<meta property="og:description" content="Cartera de investigación de OEIP: vivienda, acceso y desigualdad; empleo, cantidad y calidad. Fuentes, estado y límites.">
+<meta property="og:description" content="Investigaciones de OEIP: CIS 3587 sobre vivienda y empleo, fuentes, estado y límites.">
 <meta property="og:url" content="https://oeip.pruebapublica.com/investigaciones.html">
 <meta property="og:image" content="https://oeip.pruebapublica.com/assets/og/oeip.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="OEIP · Observatorio de Encuestas e Indicadores Públicos">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Próximas investigaciones · OEIP">
-<meta name="twitter:description" content="Cartera de investigación de OEIP: vivienda, acceso y desigualdad; empleo, cantidad y calidad. Fuentes, estado y límites.">
+<meta name="twitter:description" content="Investigaciones de OEIP: CIS 3587 sobre vivienda y empleo, fuentes, estado y límites.">
 <meta name="twitter:image" content="https://oeip.pruebapublica.com/assets/og/oeip.png">
 <meta name="theme-color" content="#123c46">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="OEIP">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Próximas investigaciones · OEIP","headline":"Próximas investigaciones · OEIP","description":"Cartera de investigación de OEIP: vivienda, acceso y desigualdad; empleo, cantidad y calidad. Fuentes, estado y límites.","url":"https://oeip.pruebapublica.com/investigaciones.html","image":"https://oeip.pruebapublica.com/assets/og/oeip.png","inLanguage":"es-ES","isPartOf":{"@type":"WebSite","name":"OEIP","url":"https://oeip.pruebapublica.com"},"author":{"@type":"Person","name":"Miguel Castillo"},"publisher":{"@type":"Organization","name":"OEIP","url":"https://oeip.pruebapublica.com","logo":{"@type":"ImageObject","url":"https://oeip.pruebapublica.com/assets/og/oeip.png"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Próximas investigaciones · OEIP","headline":"Próximas investigaciones · OEIP","description":"Investigaciones de OEIP: CIS 3587 sobre vivienda y empleo, fuentes, estado y límites.","url":"https://oeip.pruebapublica.com/investigaciones.html","image":"https://oeip.pruebapublica.com/assets/og/oeip.png","inLanguage":"es-ES","isPartOf":{"@type":"WebSite","name":"OEIP","url":"https://oeip.pruebapublica.com"},"author":{"@type":"Person","name":"Miguel Castillo"},"publisher":{"@type":"Organization","name":"OEIP","url":"https://oeip.pruebapublica.com","logo":{"@type":"ImageObject","url":"https://oeip.pruebapublica.com/assets/og/oeip.png"}}}</script>
 <title>Próximas investigaciones · OEIP</title>
 <style>:root{
   --petrol:#123c46; --petrol-deep:#0b2b33; --paper:#f7f2e8; --paper-2:#efe8da;
@@ -362,11 +362,32 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 .share-card-main h3{margin:14px 6px 6px}
 .share-card-main p{margin:0 6px}
 .share-actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 18px;margin:0}
+
+/* CTA proyectos propios */
+.proyectos-cta{padding:34px 0;border-top:1px solid var(--line)}
+.proyectos-panel{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center;padding:24px;border:1px solid var(--line);background:linear-gradient(120deg,var(--paper-2),var(--white))}
+.proyectos-panel h2{font-size:clamp(22px,2.5vw,30px)}
+.proyectos-panel p{color:var(--muted);font-size:13px;margin:8px 0 0}
+.proyectos-actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.proyectos-actions span{color:var(--muted);font-size:10.5px;line-height:1.4}
+@media(max-width:700px){.proyectos-panel{grid-template-columns:1fr}}
+
+.field-label{display:block;font-size:.82rem;font-weight:700;margin-bottom:6px;color:var(--ink)}
+
+/* Último análisis · destacado iluminado y pulsante */
+.link-card.is-latest{position:relative;border:1px solid #d99532;background:linear-gradient(120deg,#fffaf0,var(--white));box-shadow:0 0 0 2px rgba(217,149,50,.16),0 0 22px rgba(217,149,50,.22);animation:latestPulse 2.8s ease-in-out infinite;z-index:1}
+.link-card.is-latest:hover{background:linear-gradient(120deg,#fff6e3,var(--white))}
+.link-card.is-latest .lc-kicker{color:#7a4a05}
+.doc-row.is-latest{position:relative;background:linear-gradient(90deg,#fff8ea,var(--white));border-left:3px solid #d99532;box-shadow:0 0 0 1px rgba(217,149,50,.18),0 0 18px rgba(217,149,50,.18);animation:latestPulse 2.8s ease-in-out infinite;z-index:1}
+.doc-row.is-latest:hover{background:#fff3dc}
+.latest-badge{display:inline-block!important;margin-left:8px;padding:2px 7px;border-radius:99px;background:#d99532;color:#20150a!important;font-size:9px!important;line-height:1.4!important;font-weight:850;letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
+@keyframes latestPulse{0%,100%{box-shadow:0 0 0 2px rgba(217,149,50,.16),0 0 16px rgba(217,149,50,.16)}50%{box-shadow:0 0 0 3px rgba(217,149,50,.30),0 0 28px rgba(217,149,50,.38)}}
+@media(prefers-reduced-motion:reduce){.link-card.is-latest,.doc-row.is-latest{animation:none}}
 </style>
 </head>
 <body>
 <div class="topline"></div>
-
+    
 <header class="site-header">
   <div class="wrap">
     <nav class="nav" aria-label="Principal">
@@ -383,33 +404,33 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       </div>
     </nav>
     <div class="header-meta">
-      <span class="mockbadge">Investigación abierta · v0.4.0</span>
-      <time class="headerstamp" datetime="2026-12-10T18:03:54Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-10 · 18:03 UTC</span><span class="stampshort">10/12 · 18:03 UTC</span></time>
+      <span class="mockbadge">Investigación abierta · v0.5.0</span>
+      <time class="headerstamp" datetime="2026-12-20T16:14:04Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-20 · 16:14 UTC</span><span class="stampshort">20/12 · 16:14 UTC</span></time>
     </div>
   </div>
 </header>
-<main class="container">
-<div class="pagehero"><div class="crumbs">Inicio <span>/</span> Próximas investigaciones</div><p class="kickerline">05 · Próximas investigaciones</p><h1>Lo que estoy preparando.</h1><p class="lede">Dos investigaciones en documentación verificada. No son una promesa de calendario: una ficha solo se publica cuando la fuente, la base y los límites están comprobados.</p></div>
+    <main class="container">
+<div class="pagehero"><div class="crumbs">Inicio <span>/</span> Investigaciones</div><p class="kickerline">05 · Investigaciones</p><h1>Primer corte publicado; líneas abiertas.</h1><p class="lede">El CIS 3587 ya tiene lectura publicada: vivienda y calidad del empleo en la agenda percibida, contrastadas con IPV, ECV, ETCL y EPA. Las líneas de acceso y precariedad siguen abiertas a nuevos datos.</p></div>
 
 <section class="page-section">
-  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>Cartera de trabajo · 2 investigaciones</strong><span>CIS 3587 está verificado: Barómetro de noviembre de 2026, 8.034 entrevistas, campo del 10 al 17 de noviembre, ±1,1 %. La cartera se actualiza cuando cambia la documentación, no para llenar un calendario.</span></div></div>
+  <div class="status-strip"><span class="dot" aria-hidden="true"></span><div><strong>CIS 3587 · publicado</strong><span>Barómetro de noviembre de 2026, 8.034 entrevistas, campo 10–17 nov, ±1,1 %. El análisis está en <a href="/estudios/cis-3587.html">/estudios/cis-3587.html</a>; las líneas de acceso y precariedad quedan abiertas.</span></div></div>
   <div class="two-col">
     <article class="panel" id="vivienda">
-      <p class="eyebrow">Prioridad 1 · En preparación</p>
+      <p class="eyebrow">Publicado · CIS 3587</p>
       <h2>Vivienda: acceso y desigualdad</h2>
       <p class="small"><strong>Pregunta.</strong> ¿Cómo se relacionan precios, renta, esfuerzo y percepción ciudadana en el acceso a la vivienda?</p>
       <p class="small"><strong>Por qué ahora.</strong> El CIS 3587 sitúa la vivienda como primer problema para el 33,3 % y en el top 3 para el 59,5 %. No es una encuesta de acceso: sirve para contrastar la percepción con el IPV, la ECV y el coste salarial, no para sustituirlos.</p>
       <p class="small"><strong>Fuentes previstas.</strong> CIS 3587; INE, IPV/ECV/ETCL. Base publicada: <a href="/estudios/vivienda-2026.html">Vivienda 2026</a>.</p>
-      <p class="small"><strong>Estado.</strong> Documentación verificada · análisis en preparación. Sin fecha comprometida.</p>
+      <p class="small"><strong>Estado.</strong> Análisis publicado: <a href="/estudios/cis-3587.html">CIS 3587 · vivienda y empleo</a>. Línea abierta a nuevos datos de acceso y esfuerzo.</p>
       <p class="source-line">Límite: compra, alquiler, renta y territorio no se mezclan en una sola cifra.</p>
     </article>
     <article class="panel" id="empleo">
-      <p class="eyebrow">Prioridad 2 · En preparación</p>
+      <p class="eyebrow">Publicado · CIS 3587</p>
       <h2>Empleo: cantidad y calidad</h2>
       <p class="small"><strong>Pregunta.</strong> ¿Qué distancia hay entre la evolución del empleo que mide la EPA y la percepción de precariedad?</p>
       <p class="small"><strong>Por qué ahora.</strong> El CIS 3587 coloca la calidad del empleo en el top 3 de problemas para el 23,9 % y el paro para el 9,1 %. La EPA 3T 2026 registra 22.852.600 ocupados y 2.591.200 parados, con una tasa de paro del 10,18 %; mide cantidad y condiciones agregadas, no percepción.</p>
       <p class="small"><strong>Fuentes previstas.</strong> CIS 3587; INE, EPA 3T 2026. Base publicada: <a href="/estudios/epa-3t-2026.html">Empleo y paro</a>.</p>
-      <p class="small"><strong>Estado.</strong> Documentación verificada · análisis en preparación. Sin fecha comprometida.</p>
+      <p class="small"><strong>Estado.</strong> Análisis publicado: <a href="/estudios/cis-3587.html">CIS 3587 · vivienda y empleo</a>. Línea abierta a nuevos datos de calidad del empleo.</p>
       <p class="source-line">Límite: la EPA no es un registro administrativo y la percepción no es una tasa.</p>
     </article>
   </div>
@@ -425,6 +446,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
   <p class="source-line">Sanidad ya está cubierta por <a href="/estudios/cis-3574.html">CIS 3574</a>. Pensiones e inmigración se incorporarán cuando exista un estudio específico verificable. Fuente directa del CIS 3587: <a href="https://www.cis.es/documents/d/guest/es3587mar_A-pdf" target="_blank" rel="noopener">PDF oficial</a>.</p>
 </section>
 </main>
+
 
 <footer>
   <div class="wrap footer-in">
@@ -446,6 +468,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
         <a href="/evaluaciones.html">Evaluaciones</a>
         <a href="/cambios.html">Cambios</a>
         <a href="/sobre.html">Sobre OEIP</a>
+        <a href="https://soluciones.pruebapublica.com/?utm_source=oeip&amp;utm_medium=footer&amp;utm_campaign=soluciones-2026q4" target="_blank" rel="noopener">Soluciones</a>
         <a href="/investigaciones.html">Próximas investigaciones</a>
         <a href="/suscribirse.html">Aviso de nuevos estudios</a>
         <a href="/privacidad.html">Privacidad y aviso legal</a>
@@ -458,9 +481,9 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       </nav>
     </div>
   </div>
-  <div class="wrap footer-license">Código: <a href="https://github.com/mcasrom/oeip-osint-public" target="_blank" rel="noopener">AGPL-3.0</a> · Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Datos de terceros: licencia y atribución de su fuente · DOI: <a href="https://doi.org/10.5281/zenodo.25003070" target="_blank" rel="noopener">10.5281/zenodo.25003070</a> · <span class="mono">v0.4.0 · actualizado 2026-12-10</span></div>
+  <div class="wrap footer-license">Código: <a href="https://github.com/mcasrom/oeip-osint-public" target="_blank" rel="noopener">AGPL-3.0</a> · Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Datos de terceros: licencia y atribución de su fuente · DOI: <a href="https://doi.org/10.5281/zenodo.25003070" target="_blank" rel="noopener">10.5281/zenodo.25003070</a> · <span class="mono">v0.5.0 · actualizado 2026-12-20</span></div>
 </footer>
-<div class="note-mock"><div class="wrap"><span>OEIP · Investigación y análisis público</span><span>Datos verificables · Metodología abierta · v0.4.0</span></div></div>
+<div class="note-mock"><div class="wrap"><span>OEIP · Investigación y análisis público</span><span>Datos verificables · Metodología abierta · v0.5.0</span></div></div>
 <script src="/pwa.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,94 @@
+estudio,pregunta,indicador,categoria,valor,unidad,base,ponderacion,procedencia
+3574,P1,Valoración del sistema,Funciona bastante bien,13.01,%,2.644,PESO,CIS 3574 / OEIP
+3574,P1,Valoración del sistema,"Funciona bien, con cambios",39.74,%,2.644,PESO,CIS 3574 / OEIP
+3574,P1,Valoración del sistema,Necesita cambios fundamentales,29.73,%,2.644,PESO,CIS 3574 / OEIP
+3574,P1,Valoración del sistema,Funciona mal,17.19,%,2.644,PESO,CIS 3574 / OEIP
+3574,P2,Satisfacción media,Escala 1–10,6.19,puntos,2.633 válidos,PESO,CIS 3574 / OEIP
+3574,P14,Evolución de listas de espera,Ha mejorado,8.21,%,2.644,PESO,CIS 3574 / OEIP
+3574,P14,Evolución de listas de espera,Ha empeorado,40.75,%,2.644,PESO,CIS 3574 / OEIP
+3574,P14,Evolución de listas de espera,Sigue igual,44.53,%,2.644,PESO,CIS 3574 / OEIP
+3574,P14,Evolución de listas de espera,N.S./N.C.,6.52,%,2.644,PESO,CIS 3574 / OEIP
+3574,P5A,No pudo consultar,Sí,23.70,%,2.644,PESO,CIS 3574 / OEIP
+3574,P5A_02,Acudió a urgencias,Sí,55.55,%,617,PESO,CIS 3574 / OEIP
+3574,P5C,Esperó más de un día,No había cita antes,72.00,%,2.020,PESO / nota técnica,CIS 3574 / OEIP
+3574,P5C,Atendido mismo día o siguiente,Sí,21.00,%,2.020,PESO / nota técnica,CIS 3574 / OEIP
+3574,P5C_01,Espera media,Días,9.71,días,1.417,PESO,CIS 3574 / OEIP
+3574,P7,Acudió al especialista,Sí,55.67,%,2.644,PESO,CIS 3574 / OEIP
+3574,P7E,Valoración positiva del especialista,Muy buena + buena,78.50,%,1.138,PESO / nota técnica,CIS 3574 / OEIP
+3574,P7A_0,Espera media hasta especialista,Días,139.58,días,484,PESO,CIS 3574 / OEIP
+3574,P7B_0,Espera media en seguimiento,Días,181.99,días,512,PESO,CIS 3574 / OEIP
+3574,P14_01,Tiempo poco o nada aceptable,Especialistas,72.74,%,2.644,PESO / nota técnica,CIS 3574 / OEIP
+3574,P14_01,Tiempo poco o nada aceptable,Pruebas diagnósticas,67.62,%,2.644,PESO / nota técnica,CIS 3574 / OEIP
+3574,P14_01,Tiempo poco o nada aceptable,Cirugía programada,59.36,%,2.644,PESO / nota técnica,CIS 3574 / OEIP
+3574,P14_01,Tiempo poco o nada aceptable,Atención primaria,53.51,%,2.644,PESO / nota técnica,CIS 3574 / OEIP
+3574,P3,Preferencia por centro público,Primaria,72.32,%,2.644,PESO,CIS 3574 / OEIP
+3574,P3,Preferencia por centro público,Especializada,57.86,%,2.644,PESO,CIS 3574 / OEIP
+3574,P3,Preferencia por centro público,Hospital,78.16,%,2.644,PESO,CIS 3574 / OEIP
+3574,P3,Preferencia por centro público,Urgencias,74.06,%,2.644,PESO,CIS 3574 / OEIP
+3574,P12,Seguro privado propio,Sí,21.92,%,2.644,PESO,CIS 3574 / OEIP
+3574,P22,Ha oído hablar de IA sanitaria,Sí,64.50,%,2.644,PESO,CIS 3574 / OEIP
+3574,P23_1–P23_4,Comodidad media,Hablar con una IA,3.41,puntos 1–10,2.571–2.626 válidos,PESO,CIS 3574 / OEIP
+3574,P23_1–P23_4,Totalmente incómodo,Hablar con una IA,44.91,%,2.644,PESO,CIS 3574 / OEIP
+3574,P23_1–P23_4,Comodidad media,Cirugía robótica,4.55,puntos 1–10,2.571–2.626 válidos,PESO,CIS 3574 / OEIP
+3574,P23_1–P23_4,Totalmente incómodo,Cirugía robótica,30.36,%,2.644,PESO,CIS 3574 / OEIP
+3574,P23_1–P23_4,Comodidad media,Radiografía con IA,4.65,puntos 1–10,2.571–2.626 válidos,PESO,CIS 3574 / OEIP
+3574,P23_1–P23_4,Totalmente incómodo,Radiografía con IA,27.14,%,2.644,PESO,CIS 3574 / OEIP
+3574,P23_1–P23_4,Comodidad media,Seguimiento virtual,3.61,puntos 1–10,2.571–2.626 válidos,PESO,CIS 3574 / OEIP
+3574,P23_1–P23_4,Totalmente incómodo,Seguimiento virtual,38.15,%,2.644,PESO,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,Andalucía,42.74,%,314,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,Andalucía,39.85,%,314,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,Andalucía,32.00,%,314,PESOCCAA,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,Aragón,50.79,%,118,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,Aragón,42.32,%,118,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,Aragón,19.20,%,118,PESOCCAA,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,Asturias (Principado de),58.60,%,102,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,Asturias (Principado de),51.08,%,102,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,Asturias (Principado de),23.95,%,102,PESOCCAA,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,Balears (Illes),62.78,%,109,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,Balears (Illes),34.02,%,109,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,Balears (Illes),12.17,%,109,PESOCCAA,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,Canarias,51.99,%,131,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,Canarias,30.69,%,131,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,Canarias,20.56,%,131,PESOCCAA,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,Cantabria,64.10,%,93,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,Cantabria,51.39,%,93,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,Cantabria,22.94,%,93,PESOCCAA,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,Castilla-La Mancha,39.30,%,131,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,Castilla-La Mancha,49.12,%,131,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,Castilla-La Mancha,29.35,%,131,PESOCCAA,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,Castilla y León,58.28,%,148,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,Castilla y León,47.66,%,148,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,Castilla y León,17.65,%,148,PESOCCAA,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,Cataluña,52.90,%,301,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,Cataluña,37.52,%,301,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,Cataluña,20.53,%,301,PESOCCAA,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,Comunitat Valenciana,57.94,%,217,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,Comunitat Valenciana,34.76,%,217,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,Comunitat Valenciana,20.42,%,217,PESOCCAA,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,Extremadura,56.30,%,101,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,Extremadura,36.73,%,101,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,Extremadura,25.31,%,101,PESOCCAA,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,Galicia,57.06,%,148,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,Galicia,51.30,%,148,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,Galicia,18.90,%,148,PESOCCAA,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,Madrid (Comunidad de),48.53,%,252,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,Madrid (Comunidad de),43.05,%,252,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,Madrid (Comunidad de),27.45,%,252,PESOCCAA,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,Murcia (Región de),51.64,%,117,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,Murcia (Región de),33.57,%,117,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,Murcia (Región de),23.91,%,117,PESOCCAA,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,Navarra (Comunidad Foral de),62.64,%,86,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,Navarra (Comunidad Foral de),50.10,%,86,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,Navarra (Comunidad Foral de),11.85,%,86,PESOCCAA,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,País Vasco,55.37,%,136,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,País Vasco,43.21,%,136,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,País Vasco,21.51,%,136,PESOCCAA,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,Rioja (La),56.34,%,78,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,Rioja (La),46.85,%,78,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,Rioja (La),16.51,%,78,PESOCCAA,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,Ceuta (Ciudad Autónoma de),50.82,%,32,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,Ceuta (Ciudad Autónoma de),46.41,%,32,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,Ceuta (Ciudad Autónoma de),17.41,%,32,PESOCCAA,CIS 3574 / OEIP
+3574,P1,Valoración positiva por CCAA,Melilla (Ciudad Autónoma de),50.00,%,30,PESOCCAA,CIS 3574 / OEIP
+3574,P14,Listas de espera peor por CCAA,Melilla (Ciudad Autónoma de),45.01,%,30,PESOCCAA,CIS 3574 / OEIP
+3574,P5A,No pudo consultar por CCAA,Melilla (Ciudad Autónoma de),12.52,%,30,PESOCCAA,CIS 3574 / OEIP

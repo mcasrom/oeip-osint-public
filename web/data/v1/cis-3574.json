@@ -1,9 +1,9 @@
 {
-  "version": "v0.4.0",
+  "version": "v0.5.0",
   "id": "cis-3574",
   "title": "CIS 3574 · Barómetro Sanitario 2026",
   "source": "CIS / Sanidad",
-  "updated": "2026-12-10",
+  "updated": "2026-12-20",
   "rows": [
     {
       "estudio": "3574",

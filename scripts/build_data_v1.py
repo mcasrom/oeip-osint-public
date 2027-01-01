@@ -41,14 +41,18 @@ def main() -> None:
         "epa-3t-2026": {"file": "ine-epa-3t-2026-agregados.csv", "title": "EPA · tercer trimestre de 2026", "source": "INE"},
         "vivienda-2026": {"file": "vivienda-2026-agregados.csv", "title": "Vivienda 2026 · precios, renta y territorio", "source": "INE"},
         "eurobarometer-573": {"file": "eurobarometer-573-2026.csv", "title": "Eurobarómetro SP573 · percepción, afectación y experiencia 2026", "source": "Comisión Europea"},
+        "cis-3563": {"file": "cis-3563-agregados.csv", "title": "CIS 3563 · Desinformación y humor", "source": "CIS"},
+        "eurostat-ict-security-2024": {"file": "eurostat-ict-security-2024.csv", "title": "Eurostat · seguridad TIC en empresas (encuesta 2024)", "source": "Eurostat"},
     }
     index = {}
     for name, meta in datasets.items():
         rows = read_csv(meta["file"])
-        payload = {"version": f"v{VERSION}", "id": name, "title": meta["title"], "source": meta["source"], "updated": "2026-12-10", "rows": rows}
+        payload = {"version": f"v{VERSION}", "id": name, "title": meta["title"], "source": meta["source"], "updated": "2026-12-20", "rows": rows}
         write_json(f"{name}.json", payload)
         index[name] = {"title": meta["title"], "source": meta["source"], "csv": f"/data/v1/{meta['file']}", "json": f"/data/v1/{name}.json", "rows": len(rows)}
     studies = [
+        {"id": "confianza-seguridad", "title": "Confianza, seguridad y desinformación", "kind": "analysis", "page": "/estudios/confianza-seguridad.html", "source": "CIS / Eurostat", "hashes": manifest_files("cis/3563"), "dataset": index["cis-3563"]},
+        {"id": "cis-3587", "title": "CIS 3587 · Vivienda y empleo", "kind": "analysis", "page": "/estudios/cis-3587.html", "source": "CIS", "hashes": manifest_files("cis/3587")},
         {"id": "cis-3586", "title": "CIS 3586 · Tendencias sociales", "kind": "context", "page": "/estudios/cis-3586.html", "source": "CIS", "hashes": manifest_files("cis/3586")},
         {"id": "cis-3574", "title": "CIS 3574 · Barómetro Sanitario 2026", "kind": "analysis", "page": "/estudios/cis-3574.html", "source": "CIS / Sanidad", "hashes": manifest_files("cis/3574"), "dataset": index["cis-3574"]},
         {"id": "tic-2026-cis-3586", "title": "TIC 2026 + CIS 3586 · IA, uso y expectativas", "kind": "analysis", "page": "/estudios/tic-ia-2026.html", "source": "INE / CIS", "hashes": {**manifest_files("ine/tic-h-2026"), **manifest_files("cis/3586")}, "dataset": index["tic-2026"]},
@@ -58,7 +62,7 @@ def main() -> None:
     ]
     payload = {
         "version": f"v{VERSION}",
-        "updated": "2026-12-10",
+        "updated": "2026-12-20",
         "license": {"code": "AGPL-3.0", "analysis": "CC BY 4.0"},
         "note": "Datos agregados. No se publican microdatos ni documentos originales.",
         "studies": studies,
@@ -73,7 +77,7 @@ def main() -> None:
         raw = path.read_bytes()
         manifest[path.name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
     dictionary = {
-        "version": f"v{VERSION}", "updated": "2026-12-10",
+        "version": f"v{VERSION}", "updated": "2026-12-20",
         "columns": {
             "estudio": "Identificador del estudio y año.",
             "pregunta": "Pregunta o tabla de origen cuando existe.",
@@ -89,7 +93,7 @@ def main() -> None:
     }
     (OUT / "diccionario.json").write_text(json.dumps(dictionary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     raw = (OUT / "diccionario.json").read_bytes(); manifest["diccionario.json"] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
-    (OUT / "manifest.json").write_text(json.dumps({"version": f"v{VERSION}", "updated": "2026-12-10", "files": manifest}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (OUT / "manifest.json").write_text(json.dumps({"version": f"v{VERSION}", "updated": "2026-12-20", "files": manifest}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     import shutil
     release = DATA / "releases" / VERSION
     release.mkdir(parents=True, exist_ok=True)

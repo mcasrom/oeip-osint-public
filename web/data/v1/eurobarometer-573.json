@@ -1,9 +1,9 @@
 {
-  "version": "v0.4.0",
+  "version": "v0.5.0",
   "id": "eurobarometer-573",
   "title": "Eurobarómetro SP573 · percepción, afectación y experiencia 2026",
   "source": "Comisión Europea",
-  "updated": "2026-12-10",
+  "updated": "2026-12-20",
   "rows": [
     {
       "id": "SP573-01",

@@ -362,11 +362,33 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 .share-card-main h3{margin:14px 6px 6px}
 .share-card-main p{margin:0 6px}
 .share-actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 18px;margin:0}
+
+/* CTA proyectos propios */
+.proyectos-cta{padding:34px 0;border-top:1px solid var(--line)}
+.proyectos-panel{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center;padding:24px;border:1px solid var(--line);background:linear-gradient(120deg,var(--paper-2),var(--white))}
+.proyectos-panel h2{font-size:clamp(22px,2.5vw,30px)}
+.proyectos-panel p{color:var(--muted);font-size:13px;margin:8px 0 0}
+.proyectos-actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.proyectos-actions span{color:var(--muted);font-size:10.5px;line-height:1.4}
+@media(max-width:700px){.proyectos-panel{grid-template-columns:1fr}}
+
+.field-label{display:block;font-size:.82rem;font-weight:700;margin-bottom:6px;color:var(--ink)}
+
+/* Último análisis · destacado iluminado y pulsante */
+.link-card.is-latest{position:relative;border:1px solid #d99532;background:linear-gradient(120deg,#fffaf0,var(--white));box-shadow:0 0 0 2px rgba(217,149,50,.16),0 0 22px rgba(217,149,50,.22);animation:latestPulse 2.8s ease-in-out infinite;z-index:1}
+.link-card.is-latest:hover{background:linear-gradient(120deg,#fff6e3,var(--white))}
+.link-card.is-latest .lc-kicker{color:#7a4a05}
+@media(min-width:901px){.link-grid .link-card.is-latest{grid-column:span 2}}
+.doc-row.is-latest{position:relative;background:linear-gradient(90deg,#fff8ea,var(--white));border-left:3px solid #d99532;box-shadow:0 0 0 1px rgba(217,149,50,.18),0 0 18px rgba(217,149,50,.18);animation:latestPulse 2.8s ease-in-out infinite;z-index:1}
+.doc-row.is-latest:hover{background:#fff3dc}
+.latest-badge{display:inline-block!important;margin-left:8px;padding:2px 7px;border-radius:99px;background:#d99532;color:#20150a!important;font-size:9px!important;line-height:1.4!important;font-weight:850;letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
+@keyframes latestPulse{0%,100%{box-shadow:0 0 0 2px rgba(217,149,50,.16),0 0 16px rgba(217,149,50,.16)}50%{box-shadow:0 0 0 3px rgba(217,149,50,.30),0 0 28px rgba(217,149,50,.38)}}
+@media(prefers-reduced-motion:reduce){.link-card.is-latest,.doc-row.is-latest{animation:none}}
 </style>
 </head>
 <body>
 <div class="topline"></div>
-
+    
 <header class="site-header">
   <div class="wrap">
     <nav class="nav" aria-label="Principal">
@@ -383,12 +405,12 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       </div>
     </nav>
     <div class="header-meta">
-      <span class="mockbadge">Investigación abierta · v0.4.0</span>
-      <time class="headerstamp" datetime="2026-12-10T18:03:54Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-10 · 18:03 UTC</span><span class="stampshort">10/12 · 18:03 UTC</span></time>
+      <span class="mockbadge">Investigación abierta · v0.5.0</span>
+      <time class="headerstamp" datetime="2026-12-21T10:52:12Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-21 · 10:52 UTC</span><span class="stampshort">21/12 · 10:52 UTC</span></time>
     </div>
   </div>
 </header>
-
+    
 <div class="hero-band">
 <div class="wrap">
     <div class="hero">
@@ -396,18 +418,15 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
         <p class="kicker">Investigación independiente · análisis público</p>
         <h1>Vivienda, encuestas e indicadores públicos, <em>leídos con método.</em></h1>
         <p>Analizo vivienda, encuestas, indicadores y estadísticas públicas sin convertirlos en pronósticos. Separo lo que una fuente declara, lo que un organismo estima y lo que finalmente ocurre. Primero el expediente documental; después, si procede, la evaluación.</p>
-        <div class="meta"><span><b>6</b> análisis publicados</span><span><b>2</b> en preparación</span><span><b>1</b> evaluación 2023</span><span><b>1</b> metodológica</span><span><b>0</b> del 29N</span></div>
+        <div class="meta"><span><b>8</b> análisis publicados</span><span><b>2</b> en preparación</span><span><b>1</b> evaluación 2023</span><span><b>1</b> metodológica</span><span><b>0</b> del 29N</span></div>
         <div class="hero-actions"><a class="btn primary" href="/estudios/vivienda-2026.html">Abrir vivienda 2026</a><a class="btn ghost" href="/estudios/cis-3574.html">Ver análisis 3574</a><a class="btn ghost" href="/casos/29n.html">Caso 29N</a><a class="btn ghost" href="/glosario.html">Glosario</a></div>
       </div>
-      <aside class="signal" aria-label="Datos publicados">
-        <div class="row"><span class="label"><a href="/estudios/epa-3t-2026.html">EPA · tasa de paro</a></span><span class="value">10,18 %</span></div>
-        <div class="row"><span class="label"><a href="/estudios/tic-ia-2026.html">TIC · uso de IA</a></span><span class="value">54,8 %</span></div>
-        <div class="row"><span class="label"><a href="/estudios/cis-3586.html">CIS 3586 · interés político</a></span><span class="value">63,3 %</span></div>
-        <div class="row"><span class="label"><a href="/evaluaciones/electoral-cis-3411-2023.html">Evaluación 2023 · CIS 3411</a></span><span class="value">1</span></div>
-        <div class="row"><span class="label"><a href="/evaluaciones/metodologica-cis-3574.html">Evaluación metodológica</a></span><span class="value">1</span></div>
-        <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="note"><a href="/evaluaciones.html">1 electoral de 2023 · 1 metodológica</a> · <a href="/estudios.html">6 análisis</a> · <strong>29N: 0</strong>.</p>
-        <p class="note"><strong>Fuente y corte:</strong> EPA 3T 2026 (INE, 27-oct); TIC-H 2026 (INE, uso declarado de IA, 11-nov); CIS 3586 (interés político, campo 30-oct–11-nov). No son indicadores comparables entre sí.</p>
+      <aside class="signal" aria-label="Dato de la semana">
+        <p class="kicker">Dato de la semana</p>
+        <div class="row"><span class="label"><a href="/estudios/cis-3587.html">CIS 3587 · vivienda, primer problema</a></span><span class="value">33,3 %</span></div>
+        <p class="note">CIS 3587 · campo 10–17 nov 2026 · 8.034 entrevistas · vivienda 33,3 % primer problema y 59,5 % en el top 3 · <a href="/estudios/cis-3587.html">Ver expediente y datos ↗</a></p>
+        <p class="note"><strong>Más temas con fuente, periodo y serie:</strong> <a href="/estudios/vivienda-2026.html">Vivienda</a> · <a href="/estudios/epa-3t-2026.html">Empleo</a> · <a href="/estudios/eurobarometer-573.html">Corrupción</a> · <a href="/estudios.html">Todos los análisis</a>.</p>
+        <p class="note"><strong>Fuente y corte:</strong> CIS 3587 (vivienda como problema principal, porcentaje ponderado); datos oficiales con fuente, fecha y límites en cada expediente.</p>
       </aside>
     </div>
   </div>
@@ -417,18 +436,39 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 <main>
   <section class="page-section" id="empieza">
     <div class="wrap">
-      <div class="sectionhead"><div><p class="eyebrow">Empieza aquí</p><h2>Tres preguntas, tres expedientes.</h2></div><p class="lede">Si es la primera visita, empieza por una pregunta concreta. Cada tarjeta lleva a un análisis con su fuente, su base y sus límites.</p></div>
+      <div class="sectionhead"><div><p class="eyebrow">Empieza aquí</p><h2>Empieza por una pregunta.</h2></div><p class="lede">Si es la primera visita, elige una pregunta concreta. Cada tarjeta lleva a un análisis con su fuente, su base y sus límites.</p></div>
       <div class="link-grid">
+        <a class="link-card" href="/estudios/vivienda-2026.html"><span class="lc-kicker">Vivienda</span><strong>¿Qué distancia hay entre precios y renta?</strong><span>IPV 3T 2026, renta de 2024 y coste salarial del 4T 2025: tres series, tres definiciones.</span></a>
         <a class="link-card" href="/estudios/epa-3t-2026.html"><span class="lc-kicker">Empleo</span><strong>¿Por qué suben ocupación y paro a la vez?</strong><span>EPA 3T 2026: actividad, sectores, contratos y hogares. Encuesta, no registro administrativo.</span></a>
         <a class="link-card" href="/estudios/tic-ia-2026.html"><span class="lc-kicker">Tecnología</span><strong>¿Quién usa IA y quién queda fuera?</strong><span>TIC 2026 + CIS 3586: uso declarado, edad, estudios y expectativas sobre robots.</span></a>
         <a class="link-card" href="/estudios/eurobarometer-573.html"><span class="lc-kicker">Corrupción</span><strong>¿Percepción, afectación o experiencia?</strong><span>SP573: 92 % de percepción, 53 % de afectación personal y 4 % de experiencia reciente. No se suman.</span></a>
+        <a class="link-card is-latest" href="/estudios/ciberseguridad-2026.html"><span class="lc-kicker">Nuevo · Ciberseguridad 2026</span><strong>Percepción, exposición digital y preparación empresarial</strong><span>CIS 3499, FL576 (provisional), Eurostat y ONTSI: cuatro capas, 73 indicadores y cero índice agregado.</span></a>
+        <a class="link-card" href="/estudios/confianza-seguridad.html"><span class="lc-kicker">Confianza y seguridad</span><strong>Desinformación, confianza institucional y seguridad TIC</strong><span>CIS 3563 (PDF verificado), CIS 3586 y Eurostat 2024: fuentes y periodos separados.</span></a>
       </div>
     </div>
   </section>
   <section class="page-section">
     <div class="wrap">
-      <div class="sectionhead"><div><p class="eyebrow">01 · Expedientes</p><h2>Seis documentos reales, seis lecturas.</h2></div><p class="lede">La vivienda analiza precios, renta y territorio; el 3586 es contexto documental; el 3574, salud pública con microdatos; el TIC 2026 se cruza con el 3586; y la EPA 3T 2026 analiza empleo.</p></div>
-      <a class="doc-row" data-interest="1" data-publicado="2026-12-08" data-datos="2026-09-30" data-tipo="analisis" href="/estudios/vivienda-2026.html" style="border:1px solid var(--line)">
+      <div class="sectionhead"><div><p class="eyebrow">01 · Expedientes</p><h2>Ocho análisis publicados y un documento de contexto.</h2></div><p class="lede">La vivienda analiza precios, renta y territorio; el 3586 es contexto documental; el 3574, salud pública con microdatos; el TIC 2026 se cruza con el 3586; la EPA 3T 2026 analiza empleo; Confianza, seguridad y desinformación reúne CIS 3563 y Eurostat; y Ciberseguridad 2026 separa CIS 3499, FL576, Eurostat y ONTSI.</p></div>
+      <a class="doc-row is-latest" data-interest="1" data-publicado="2026-12-22" data-datos="2026-12-22" data-tipo="analisis" href="/estudios/ciberseguridad-2026.html" style="border:1px solid var(--line)">
+        <span><span class="doc-title">Ciberseguridad en España 2026 · percepción, exposición y preparación empresarial</span><span class="doc-sub">CIS 3499 + FL576 + Eurostat + ONTSI · 73 indicadores · fuentes separadas</span></span>
+        <span class="doc-meta"><span class="badge pending">FL576 provisional</span></span>
+        <span class="doc-meta"><span class="badge analysis">Análisis</span> <span class="badge">No evaluación</span></span>
+        <span class="doc-type">Ver análisis →</span>
+      </a>
+      <a class="doc-row" data-interest="1" data-publicado="2026-12-20" data-datos="2026-05-19" data-tipo="analisis" href="/estudios/confianza-seguridad.html" style="border:1px solid var(--line)">
+        <span><span class="doc-title">Confianza, seguridad y desinformación</span><span class="doc-sub">Nuevo · CIS 3563 + CIS 3586 + Eurostat 2024 · fuentes separadas</span></span>
+        <span class="doc-meta"><span class="badge ok">Documental verificado</span></span>
+        <span class="doc-meta"><span class="badge analysis">Análisis</span> <span class="badge">No evaluación electoral</span></span>
+        <span class="doc-type">Ver expediente →</span>
+      </a>
+      <a class="doc-row" data-interest="2" data-publicado="2026-12-19" data-datos="2026-11-17" data-tipo="analisis" href="/estudios/cis-3587.html" style="border:1px solid var(--line)">
+        <span><span class="doc-title">CIS 3587 · vivienda y empleo en la agenda pública</span><span class="doc-sub">Percepción ciudadana + INE · IPV/ECV/ETCL/EPA · sin microdatos</span></span>
+        <span class="doc-meta"><span class="badge ok">Documental verificado</span></span>
+        <span class="doc-meta"><span class="badge analysis">Análisis</span> <span class="badge">No evaluación electoral</span></span>
+        <span class="doc-type">Ver CIS 3587 →</span>
+      </a>
+<a class="doc-row" data-interest="1" data-publicado="2026-12-08" data-datos="2026-09-30" data-tipo="analisis" href="/estudios/vivienda-2026.html" style="border:1px solid var(--line)">
         <span><span class="doc-title">Vivienda 2026 · precios, renta y territorio</span><span class="doc-sub">IPV 3T 2026 · renta de los hogares · coste salarial</span></span>
         <span class="doc-meta"><span class="badge ok">Fuente verificada</span></span>
         <span class="doc-meta">INE · 4-dic-2026</span>
@@ -464,7 +504,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
         <span class="doc-meta">Campo feb–mar 2026</span>
         <span class="doc-type">Ver Eurobarómetro →</span>
       </a>
-      <p class="source-line" style="margin-top:14px">No hay evaluación electoral del 29N: faltan escrutinio oficial y candidaturas. La evaluación electoral publicada es la de 2023 (CIS 3411); no es una evaluación del 29N. Los seis análisis ya están publicados; el CIS 3586 es contexto, no estimación.</p>
+      <p class="source-line" style="margin-top:14px">No hay evaluación electoral del 29N: faltan escrutinio oficial y candidaturas. La evaluación electoral publicada es la de 2023 (CIS 3411); no es una evaluación del 29N. Los ocho análisis publicados y el documento de contexto (CIS 3586) ya están disponibles; el CIS 3586 es contexto, no estimación.</p>
     </div>
   </section>
   <section class="page-section">
@@ -473,14 +513,14 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       <div class="link-grid">
         <a class="link-card" href="/estudios.html"><span class="lc-kicker">Estudios</span><strong>Expedientes documentales</strong><span>Fichas de fuente, campo, muestra y trazabilidad. No son evaluaciones.</span></a>
         <a class="link-card" href="/evaluaciones.html"><span class="lc-kicker">Evaluaciones</span><strong>1 de 2023 · 29N pendiente</strong><span>La evaluación electoral de 2023 y la metodológica están publicadas; falta la del 29N.</span></a>
-        <a class="link-card" href="/metodologia.html"><span class="lc-kicker">Método</span><strong>Estados y límites</strong><span>verified, provisional y rejected; sin nota global del organismo.</span></a>
+        <a class="link-card" href="/metodologia.html"><span class="lc-kicker">Método</span><strong>Estados y límites</strong><span>verificado, provisional y rechazado; sin nota global del organismo.</span></a>
       </div>
     </div>
   </section>
   <section class="page-section">
     <div class="wrap">
       <div class="two-col">
-        <div class="panel dark"><p class="eyebrow" style="color:var(--amber-2)">Regla editorial</p><h3>El 3586 no entra en la evaluación.</h3><p class="small">Es contexto preelectoral. Su estado documental es verified, pero su estado de evaluación es not_applicable. No se compara con el escrutinio.</p></div>
+        <div class="panel dark"><p class="eyebrow" style="color:var(--amber-2)">Regla editorial</p><h3>El 3586 no entra en la evaluación.</h3><p class="small">Es contexto preelectoral. Su estado documental es verificado (<code>verified</code>), pero su estado de evaluación es no aplica (<code>not_applicable</code>). No se compara con el escrutinio.</p></div>
         <div class="panel"><p class="eyebrow">Regla de datos</p><h3>Si falta, se dice.</h3><p class="small">Sin fuente, fecha, hash y resultado oficial no hay fila. Sin estudio electoral verificado no hay evaluación. Sin resultados no hay gráfico.</p></div>
       </div>
     </div>
@@ -506,7 +546,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       <input type="hidden" name="source" value="oeip">
       <input type="hidden" name="tags" value="oeip">
       <input type="hidden" name="page" value="/">
-      <label for="aviso-email" class="sr-only">Tu correo electrónico</label>
+      <label for="aviso-email" class="field-label">Tu correo electrónico</label>
       <input id="aviso-email" type="email" name="email" autocomplete="email" placeholder="tu@correo.com" required>
       <button class="btn primary" type="submit">Recibir aviso</button>
     </form>
@@ -514,6 +554,22 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 </section>
 </main>
 
+
+<section class="proyectos-cta" data-cta="soluciones" aria-label="Proyectos propios">
+  <div class="wrap">
+    <div class="proyectos-panel">
+      <div>
+        <p class="eyebrow">Proyectos propios</p>
+        <h2>Herramientas que mantengo en marcha</h2>
+        <p>Si te sirve este análisis, quizá te sirvan también las herramientas que desarrollo: Tarjeta Viva, VuelveQR para objetos perdidos, Agenda local-first, Negocio Visible y Protección Digital. Sin suscripciones obligatorias.</p>
+      </div>
+      <div class="proyectos-actions">
+        <a class="btn primary" href="https://soluciones.pruebapublica.com/?utm_source=oeip&utm_medium=cta&utm_campaign=soluciones-2026q4&utm_content=inicio" target="_blank" rel="noopener noreferrer">Ver Soluciones <span aria-hidden="true">→</span></a>
+        <span>El mismo autor de OEIP. Sin registro para mirar.</span>
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer>
   <div class="wrap footer-in">
@@ -535,6 +591,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
         <a href="/evaluaciones.html">Evaluaciones</a>
         <a href="/cambios.html">Cambios</a>
         <a href="/sobre.html">Sobre OEIP</a>
+        <a href="https://soluciones.pruebapublica.com/?utm_source=oeip&amp;utm_medium=footer&amp;utm_campaign=soluciones-2026q4" target="_blank" rel="noopener">Soluciones</a>
         <a href="/investigaciones.html">Próximas investigaciones</a>
         <a href="/suscribirse.html">Aviso de nuevos estudios</a>
         <a href="/privacidad.html">Privacidad y aviso legal</a>
@@ -547,9 +604,9 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       </nav>
     </div>
   </div>
-  <div class="wrap footer-license">Código: <a href="https://github.com/mcasrom/oeip-osint-public" target="_blank" rel="noopener">AGPL-3.0</a> · Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Datos de terceros: licencia y atribución de su fuente · DOI: <a href="https://doi.org/10.5281/zenodo.25003070" target="_blank" rel="noopener">10.5281/zenodo.25003070</a> · <span class="mono">v0.4.0 · actualizado 2026-12-10</span></div>
+  <div class="wrap footer-license">Código: <a href="https://github.com/mcasrom/oeip-osint-public" target="_blank" rel="noopener">AGPL-3.0</a> · Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Datos de terceros: licencia y atribución de su fuente · DOI: <a href="https://doi.org/10.5281/zenodo.25003070" target="_blank" rel="noopener">10.5281/zenodo.25003070</a> · <span class="mono">v0.5.0 · actualizado 2026-12-21</span></div>
 </footer>
-<div class="note-mock"><div class="wrap"><span>OEIP · Investigación y análisis público</span><span>Datos verificables · Metodología abierta · v0.4.0</span></div></div>
+<div class="note-mock"><div class="wrap"><span>OEIP · Investigación y análisis público</span><span>Datos verificables · Metodología abierta · v0.5.0</span></div></div>
 <script src="/pwa.js" defer></script>
 </body>
 </html>

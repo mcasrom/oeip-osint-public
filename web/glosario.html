@@ -362,11 +362,32 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 .share-card-main h3{margin:14px 6px 6px}
 .share-card-main p{margin:0 6px}
 .share-actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 18px;margin:0}
+
+/* CTA proyectos propios */
+.proyectos-cta{padding:34px 0;border-top:1px solid var(--line)}
+.proyectos-panel{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center;padding:24px;border:1px solid var(--line);background:linear-gradient(120deg,var(--paper-2),var(--white))}
+.proyectos-panel h2{font-size:clamp(22px,2.5vw,30px)}
+.proyectos-panel p{color:var(--muted);font-size:13px;margin:8px 0 0}
+.proyectos-actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.proyectos-actions span{color:var(--muted);font-size:10.5px;line-height:1.4}
+@media(max-width:700px){.proyectos-panel{grid-template-columns:1fr}}
+
+.field-label{display:block;font-size:.82rem;font-weight:700;margin-bottom:6px;color:var(--ink)}
+
+/* Último análisis · destacado iluminado y pulsante */
+.link-card.is-latest{position:relative;border:1px solid #d99532;background:linear-gradient(120deg,#fffaf0,var(--white));box-shadow:0 0 0 2px rgba(217,149,50,.16),0 0 22px rgba(217,149,50,.22);animation:latestPulse 2.8s ease-in-out infinite;z-index:1}
+.link-card.is-latest:hover{background:linear-gradient(120deg,#fff6e3,var(--white))}
+.link-card.is-latest .lc-kicker{color:#7a4a05}
+.doc-row.is-latest{position:relative;background:linear-gradient(90deg,#fff8ea,var(--white));border-left:3px solid #d99532;box-shadow:0 0 0 1px rgba(217,149,50,.18),0 0 18px rgba(217,149,50,.18);animation:latestPulse 2.8s ease-in-out infinite;z-index:1}
+.doc-row.is-latest:hover{background:#fff3dc}
+.latest-badge{display:inline-block!important;margin-left:8px;padding:2px 7px;border-radius:99px;background:#d99532;color:#20150a!important;font-size:9px!important;line-height:1.4!important;font-weight:850;letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
+@keyframes latestPulse{0%,100%{box-shadow:0 0 0 2px rgba(217,149,50,.16),0 0 16px rgba(217,149,50,.16)}50%{box-shadow:0 0 0 3px rgba(217,149,50,.30),0 0 28px rgba(217,149,50,.38)}}
+@media(prefers-reduced-motion:reduce){.link-card.is-latest,.doc-row.is-latest{animation:none}}
 </style>
 </head>
 <body>
 <div class="topline"></div>
-
+    
 <header class="site-header">
   <div class="wrap">
     <nav class="nav" aria-label="Principal">
@@ -383,12 +404,12 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       </div>
     </nav>
     <div class="header-meta">
-      <span class="mockbadge">Investigación abierta · v0.4.0</span>
-      <time class="headerstamp" datetime="2026-12-10T18:03:54Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-10 · 18:03 UTC</span><span class="stampshort">10/12 · 18:03 UTC</span></time>
+      <span class="mockbadge">Investigación abierta · v0.5.0</span>
+      <time class="headerstamp" datetime="2026-12-20T16:14:04Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-20 · 16:14 UTC</span><span class="stampshort">20/12 · 16:14 UTC</span></time>
     </div>
   </div>
 </header>
-<main class="container">
+    <main class="container">
 <div class="pagehero"><div class="crumbs">Inicio <span>/</span> Glosario</div><p class="kickerline">Glosario</p><h1>Las palabras que importan, sin jerga innecesaria.</h1><p class="lede">Una guía breve para leer OEIP: qué es una fuente primaria, qué significa un hash, por qué importa la base y cuándo una diferencia no es concluyente.</p></div>
 
 <section class="page-section">
@@ -417,8 +438,8 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       <tr><td><strong>Intención declarada</strong></td><td>Lo que responde una persona sobre su voto.</td><td>No es una estimación de escaños ni un resultado.</td></tr>
       <tr><td><strong>Estimación</strong></td><td>Cálculo del organismo para aproximar el resultado.</td><td>No es lo mismo que intención directa ni que escrutinio.</td></tr>
       <tr><td><strong>Resultado oficial</strong></td><td>Dato del escrutinio o del organismo competente.</td><td>Es otra capa; no se mezcla con la encuesta.</td></tr>
-      <tr><td><strong>verified / provisional / rejected</strong></td><td>Estado documental: comprobado / pendiente / descartado.</td><td>Indica si la fuente y sus hashes están comprobados.</td></tr>
-      <tr><td><strong>not_applicable</strong></td><td>No procede evaluación.</td><td>El documento puede ser contexto, no un estudio electoral evaluable.</td></tr>
+      <tr><td><strong>verificado / provisional / rechazado</strong><br><code>verified / provisional / rejected</code></td><td>Estado documental: comprobado / pendiente / descartado.</td><td>Indica si la fuente y sus hashes están comprobados.</td></tr>
+      <tr><td><strong>no aplica</strong><br><code>not_applicable</code></td><td>No procede evaluación.</td><td>El documento puede ser contexto, no un estudio electoral evaluable.</td></tr>
       <tr><td><strong>No concluyente</strong></td><td>La muestra es demasiado pequeña para sostener una comparación.</td><td>Ceuta (n=32) y Melilla (n=30) tienen márgenes aproximados de ±18 pp.</td></tr>
       <tr><td><strong>Punto porcentual</strong></td><td>Diferencia aritmética entre dos porcentajes.</td><td>Pasar del 40 % al 45 % son 5 puntos, no un 5 % de aumento.</td></tr>
     </tbody>
@@ -429,9 +450,10 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
     <div class="panel"><h3>Qué no significa una banda o un estado</h3><p class="small">Un estado documental no es una evaluación electoral. Un porcentaje alto no es una coordinación confirmada. Una diferencia entre comunidades no es causalidad.</p></div>
     <div class="panel"><h3>Regla de oro</h3><p class="small">Si falta la base, la fecha o la fuente, no hay resultado. Si la muestra es pequeña, se dice. Si el dato no permite una conclusión, no se inventa.</p></div>
   </div>
-  <p class="source-line">Glosario de OEIP · v0.4.0. Para dudas o correcciones: <!--email_off--><a href="mailto:info@pruebapublica.com?subject=Corrección%20OEIP">info@pruebapublica.com</a><!--/email_off-->.</p>
+  <p class="source-line">Glosario de OEIP · v0.5.0. Para dudas o correcciones: <!--email_off--><a href="mailto:info@pruebapublica.com?subject=Corrección%20OEIP">info@pruebapublica.com</a><!--/email_off-->.</p>
 </section>
 </main>
+
 
 <footer>
   <div class="wrap footer-in">
@@ -453,6 +475,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
         <a href="/evaluaciones.html">Evaluaciones</a>
         <a href="/cambios.html">Cambios</a>
         <a href="/sobre.html">Sobre OEIP</a>
+        <a href="https://soluciones.pruebapublica.com/?utm_source=oeip&amp;utm_medium=footer&amp;utm_campaign=soluciones-2026q4" target="_blank" rel="noopener">Soluciones</a>
         <a href="/investigaciones.html">Próximas investigaciones</a>
         <a href="/suscribirse.html">Aviso de nuevos estudios</a>
         <a href="/privacidad.html">Privacidad y aviso legal</a>
@@ -465,9 +488,9 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       </nav>
     </div>
   </div>
-  <div class="wrap footer-license">Código: <a href="https://github.com/mcasrom/oeip-osint-public" target="_blank" rel="noopener">AGPL-3.0</a> · Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Datos de terceros: licencia y atribución de su fuente · DOI: <a href="https://doi.org/10.5281/zenodo.25003070" target="_blank" rel="noopener">10.5281/zenodo.25003070</a> · <span class="mono">v0.4.0 · actualizado 2026-12-10</span></div>
+  <div class="wrap footer-license">Código: <a href="https://github.com/mcasrom/oeip-osint-public" target="_blank" rel="noopener">AGPL-3.0</a> · Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Datos de terceros: licencia y atribución de su fuente · DOI: <a href="https://doi.org/10.5281/zenodo.25003070" target="_blank" rel="noopener">10.5281/zenodo.25003070</a> · <span class="mono">v0.5.0 · actualizado 2026-12-20</span></div>
 </footer>
-<div class="note-mock"><div class="wrap"><span>OEIP · Investigación y análisis público</span><span>Datos verificables · Metodología abierta · v0.4.0</span></div></div>
+<div class="note-mock"><div class="wrap"><span>OEIP · Investigación y análisis público</span><span>Datos verificables · Metodología abierta · v0.5.0</span></div></div>
 <script src="/pwa.js" defer></script>
 </body>
 </html>

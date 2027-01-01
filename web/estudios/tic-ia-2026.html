@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="OEIP">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"Uso de IA en España 2026: datos del INE y CIS · OEIP","headline":"Uso de IA en España 2026: datos del INE y CIS · OEIP","description":"Análisis de la Encuesta TIC en los hogares 2026 y del CIS 3586: uso de IA generativa frente a expectativas sobre robots y empleo. Comparación agregada, sin cruce individual.","url":"https://oeip.pruebapublica.com/estudios/tic-ia-2026.html","image":"https://oeip.pruebapublica.com/assets/og/tic-2026.png","inLanguage":"es-ES","isPartOf":{"@type":"WebSite","name":"OEIP","url":"https://oeip.pruebapublica.com"},"author":{"@type":"Person","name":"Miguel Castillo"},"publisher":{"@type":"Organization","name":"OEIP","url":"https://oeip.pruebapublica.com","logo":{"@type":"ImageObject","url":"https://oeip.pruebapublica.com/assets/og/oeip.png"}},"license":"https://creativecommons.org/licenses/by/4.0/","datePublished":"2026-12-08","dateModified":"2026-12-08"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","Report"],"name":"Uso de IA en España 2026: datos del INE y CIS · OEIP","headline":"Uso de IA en España 2026: datos del INE y CIS · OEIP","description":"Análisis de la Encuesta TIC en los hogares 2026 y del CIS 3586: uso de IA generativa frente a expectativas sobre robots y empleo. Comparación agregada, sin cruce individual.","url":"https://oeip.pruebapublica.com/estudios/tic-ia-2026.html","image":"https://oeip.pruebapublica.com/assets/og/tic-2026.png","inLanguage":"es-ES","isPartOf":{"@type":"WebSite","name":"OEIP","url":"https://oeip.pruebapublica.com"},"author":{"@type":"Person","name":"Miguel Castillo"},"publisher":{"@type":"Organization","name":"OEIP","url":"https://oeip.pruebapublica.com","logo":{"@type":"ImageObject","url":"https://oeip.pruebapublica.com/assets/og/oeip.png"}},"license":"https://creativecommons.org/licenses/by/4.0/","datePublished":"2026-12-08","dateModified":"2026-12-08"}</script>
 <title>Uso de IA en España 2026: datos del INE y CIS · OEIP</title>
 <style>:root{
   --petrol:#123c46; --petrol-deep:#0b2b33; --paper:#f7f2e8; --paper-2:#efe8da;
@@ -362,11 +362,32 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 .share-card-main h3{margin:14px 6px 6px}
 .share-card-main p{margin:0 6px}
 .share-actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 18px;margin:0}
+
+/* CTA proyectos propios */
+.proyectos-cta{padding:34px 0;border-top:1px solid var(--line)}
+.proyectos-panel{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center;padding:24px;border:1px solid var(--line);background:linear-gradient(120deg,var(--paper-2),var(--white))}
+.proyectos-panel h2{font-size:clamp(22px,2.5vw,30px)}
+.proyectos-panel p{color:var(--muted);font-size:13px;margin:8px 0 0}
+.proyectos-actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.proyectos-actions span{color:var(--muted);font-size:10.5px;line-height:1.4}
+@media(max-width:700px){.proyectos-panel{grid-template-columns:1fr}}
+
+.field-label{display:block;font-size:.82rem;font-weight:700;margin-bottom:6px;color:var(--ink)}
+
+/* Último análisis · destacado iluminado y pulsante */
+.link-card.is-latest{position:relative;border:1px solid #d99532;background:linear-gradient(120deg,#fffaf0,var(--white));box-shadow:0 0 0 2px rgba(217,149,50,.16),0 0 22px rgba(217,149,50,.22);animation:latestPulse 2.8s ease-in-out infinite;z-index:1}
+.link-card.is-latest:hover{background:linear-gradient(120deg,#fff6e3,var(--white))}
+.link-card.is-latest .lc-kicker{color:#7a4a05}
+.doc-row.is-latest{position:relative;background:linear-gradient(90deg,#fff8ea,var(--white));border-left:3px solid #d99532;box-shadow:0 0 0 1px rgba(217,149,50,.18),0 0 18px rgba(217,149,50,.18);animation:latestPulse 2.8s ease-in-out infinite;z-index:1}
+.doc-row.is-latest:hover{background:#fff3dc}
+.latest-badge{display:inline-block!important;margin-left:8px;padding:2px 7px;border-radius:99px;background:#d99532;color:#20150a!important;font-size:9px!important;line-height:1.4!important;font-weight:850;letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
+@keyframes latestPulse{0%,100%{box-shadow:0 0 0 2px rgba(217,149,50,.16),0 0 16px rgba(217,149,50,.16)}50%{box-shadow:0 0 0 3px rgba(217,149,50,.30),0 0 28px rgba(217,149,50,.38)}}
+@media(prefers-reduced-motion:reduce){.link-card.is-latest,.doc-row.is-latest{animation:none}}
 </style>
 </head>
 <body>
 <div class="topline"></div>
-
+    
 <header class="site-header">
   <div class="wrap">
     <nav class="nav" aria-label="Principal">
@@ -383,12 +404,12 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       </div>
     </nav>
     <div class="header-meta">
-      <span class="mockbadge">Investigación abierta · v0.4.0</span>
-      <time class="headerstamp" datetime="2026-12-10T18:03:54Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-10 · 18:03 UTC</span><span class="stampshort">10/12 · 18:03 UTC</span></time>
+      <span class="mockbadge">Investigación abierta · v0.5.0</span>
+      <time class="headerstamp" datetime="2026-12-20T16:14:04Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-20 · 16:14 UTC</span><span class="stampshort">20/12 · 16:14 UTC</span></time>
     </div>
   </div>
 </header>
-<main class="container">
+    <main class="container">
 <div class="pagehero"><div class="crumbs">Inicio <span>/</span> <a href="/estudios.html">Estudios</a> <span>/</span> TIC + CIS 3586</div><p class="kickerline">Análisis · INE TIC 2026 + CIS 3586</p><h1>Uso de IA en España 2026: datos del INE y CIS</h1><p class="lede">La IA generativa ya la usa más de la mitad de la población de 16 a 74 años, pero el CIS 3586 muestra una expectativa mucho más pesimista sobre robots y empleo. Son dos capas distintas: uso declarado y expectativa social. No se cruzan personas.</p></div>
 <style>
 .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);background:var(--line);margin:0 0 24px}
@@ -480,6 +501,22 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 </section>
 </main>
 
+<section class="proyectos-cta" data-cta="soluciones" aria-label="Proyectos propios">
+  <div class="wrap">
+    <div class="proyectos-panel">
+      <div>
+        <p class="eyebrow">Proyectos propios</p>
+        <h2>Herramientas que mantengo en marcha</h2>
+        <p>Si te sirve este análisis, quizá te sirvan también las herramientas que desarrollo: Tarjeta Viva, VuelveQR para objetos perdidos, Agenda local-first, Negocio Visible y Protección Digital. Sin suscripciones obligatorias.</p>
+      </div>
+      <div class="proyectos-actions">
+        <a class="btn primary" href="https://soluciones.pruebapublica.com/?utm_source=oeip&utm_medium=cta&utm_campaign=soluciones-2026q4&utm_content=estudios-tic-ia-2026" target="_blank" rel="noopener noreferrer">Ver Soluciones <span aria-hidden="true">→</span></a>
+        <span>El mismo autor de OEIP. Sin registro para mirar.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap footer-in">
     <div class="footer-main">
@@ -500,6 +537,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
         <a href="/evaluaciones.html">Evaluaciones</a>
         <a href="/cambios.html">Cambios</a>
         <a href="/sobre.html">Sobre OEIP</a>
+        <a href="https://soluciones.pruebapublica.com/?utm_source=oeip&amp;utm_medium=footer&amp;utm_campaign=soluciones-2026q4" target="_blank" rel="noopener">Soluciones</a>
         <a href="/investigaciones.html">Próximas investigaciones</a>
         <a href="/suscribirse.html">Aviso de nuevos estudios</a>
         <a href="/privacidad.html">Privacidad y aviso legal</a>
@@ -512,9 +550,9 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       </nav>
     </div>
   </div>
-  <div class="wrap footer-license">Código: <a href="https://github.com/mcasrom/oeip-osint-public" target="_blank" rel="noopener">AGPL-3.0</a> · Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Datos de terceros: licencia y atribución de su fuente · DOI: <a href="https://doi.org/10.5281/zenodo.25003070" target="_blank" rel="noopener">10.5281/zenodo.25003070</a> · <span class="mono">v0.4.0 · actualizado 2026-12-10</span></div>
+  <div class="wrap footer-license">Código: <a href="https://github.com/mcasrom/oeip-osint-public" target="_blank" rel="noopener">AGPL-3.0</a> · Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Datos de terceros: licencia y atribución de su fuente · DOI: <a href="https://doi.org/10.5281/zenodo.25003070" target="_blank" rel="noopener">10.5281/zenodo.25003070</a> · <span class="mono">v0.5.0 · actualizado 2026-12-20</span></div>
 </footer>
-<div class="note-mock"><div class="wrap"><span>OEIP · Investigación y análisis público</span><span>Datos verificables · Metodología abierta · v0.4.0</span></div></div>
+<div class="note-mock"><div class="wrap"><span>OEIP · Investigación y análisis público</span><span>Datos verificables · Metodología abierta · v0.5.0</span></div></div>
 <script src="/pwa.js" defer></script>
 </body>
 </html>

@@ -1,12 +1,50 @@
 {
-  "version": "v0.4.0",
-  "updated": "2026-12-10",
+  "version": "v0.5.0",
+  "updated": "2026-12-22",
   "license": {
     "code": "AGPL-3.0",
     "analysis": "CC BY 4.0"
   },
   "note": "Datos agregados. No se publican microdatos ni documentos originales.",
   "studies": [
+    {
+      "id": "ciberseguridad-2026",
+      "title": "Ciberseguridad en España 2026: percepción, exposición digital y preparación empresarial",
+      "kind": "analysis",
+      "page": "/estudios/ciberseguridad-2026.html",
+      "source": "CIS / Comisión Europea / Eurostat / ONTSI",
+      "hashes": {},
+      "dataset": {
+        "title": "Ciberseguridad 2026 · 73 indicadores",
+        "source": "CIS 3499 / FL576 / Eurostat / ONTSI 2S2025",
+        "csv": "/data/v1/ciberseguridad-2026.csv",
+        "json": "/data/v1/ciberseguridad-2026.json",
+        "rows": 73
+      }
+    },
+    {
+      "id": "confianza-seguridad",
+      "title": "Confianza, seguridad y desinformación",
+      "kind": "analysis",
+      "page": "/estudios/confianza-seguridad.html",
+      "source": "CIS / Eurostat",
+      "hashes": {},
+      "dataset": {
+        "title": "CIS 3563 · Desinformación y humor",
+        "source": "CIS",
+        "csv": "/data/v1/cis-3563-agregados.csv",
+        "json": "/data/v1/cis-3563.json",
+        "rows": 29
+      }
+    },
+    {
+      "id": "cis-3587",
+      "title": "CIS 3587 · Vivienda y empleo",
+      "kind": "analysis",
+      "page": "/estudios/cis-3587.html",
+      "source": "CIS",
+      "hashes": {}
+    },
     {
       "id": "cis-3586",
       "title": "CIS 3586 · Tendencias sociales",
@@ -196,7 +234,7 @@
         "source": "INE",
         "csv": "/data/v1/vivienda-2026-agregados.csv",
         "json": "/data/v1/vivienda-2026.json",
-        "rows": 110
+        "rows": 132
       }
     },
     {
@@ -261,7 +299,28 @@
       "csv": "/data/v1/eurobarometer-573-2026.csv",
       "json": "/data/v1/eurobarometer-573.json",
       "rows": 30
+    },
+    "cis-3563": {
+      "title": "CIS 3563 · Desinformación y humor",
+      "source": "CIS",
+      "csv": "/data/v1/cis-3563-agregados.csv",
+      "json": "/data/v1/cis-3563.json",
+      "rows": 29
+    },
+    "eurostat-ict-security-2024": {
+      "title": "Eurostat · seguridad TIC en empresas (encuesta 2024)",
+      "source": "Eurostat",
+      "csv": "/data/v1/eurostat-ict-security-2024.csv",
+      "json": "/data/v1/eurostat-ict-security-2024.json",
+      "rows": 24
+    },
+    "ciberseguridad-2026": {
+      "title": "Ciberseguridad 2026 · 73 indicadores",
+      "source": "CIS 3499 / FL576 / Eurostat / ONTSI 2S2025",
+      "csv": "/data/v1/ciberseguridad-2026.csv",
+      "json": "/data/v1/ciberseguridad-2026.json",
+      "rows": 73
     }
   },
-  "release": "/data/releases/0.4.0/estudios.json"
+  "release": "/data/releases/0.5.0/estudios.json"
 }

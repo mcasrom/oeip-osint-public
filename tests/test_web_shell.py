@@ -10,11 +10,13 @@ PAGES = [
     "index.html",
     "estudios.html",
     "estudios/cis-3586.html",
+    "estudios/cis-3587.html",
     "estudios/cis-3574.html",
     "estudios/tic-ia-2026.html",
     "estudios/epa-3t-2026.html",
     "estudios/vivienda-2026.html",
     "estudios/eurobarometer-573.html",
+    "estudios/confianza-seguridad.html",
     "investigaciones.html",
     "fichas.html",
     "reproducibilidad.html",
@@ -41,8 +43,7 @@ class WebShellTest(unittest.TestCase):
     def test_all_pages_are_public_and_inline(self) -> None:
         for page in PAGES:
             text = (WEB / page).read_text(encoding="utf-8")
-            self.assertIn("index,follow", text, page)
-            self.assertNotIn("noindex,nofollow,noarchive", text, page)
+            self.assertIn("index,follow,max-image-preview:large", text, page)
             self.assertNotIn("Fase 0", text, page)
             self.assertNotIn("Privado", text, page)
             self.assertIn("<style>", text, page)
@@ -55,7 +56,7 @@ class WebShellTest(unittest.TestCase):
 
     def test_home_keeps_blocked_state(self) -> None:
         text = (WEB / "index.html").read_text(encoding="utf-8")
-        self.assertIn("6</b> análisis publicados", text)
+        self.assertIn("8</b> análisis publicados", text)
         self.assertIn("No hay evaluación electoral del 29N", text)
         self.assertIn("1</b> evaluación 2023", text)
         self.assertIn("1</b> metodológica", text)
@@ -155,7 +156,7 @@ class WebShellTest(unittest.TestCase):
     def test_pages_share_current_version(self) -> None:
         for page in PAGES:
             text = (WEB / page).read_text(encoding="utf-8")
-            self.assertIn("v0.4.0", text, page)
+            self.assertIn("v0.5.0", text, page)
 
     def test_header_has_build_timestamp(self) -> None:
         for page in PAGES:
@@ -171,6 +172,16 @@ class WebShellTest(unittest.TestCase):
             self.assertIn('class="footer-author"', text, page)
             self.assertIn("M. Castillo", text, page)
             self.assertIn("primero la fuente, después la lectura", text, page)
+            self.assertIn("utm_source=oeip&amp;utm_medium=footer", text, page)
+
+    def test_proyectos_cta_on_reading_pages(self) -> None:
+        for page in ("index.html", "estudios.html", "estudios/vivienda-2026.html", "estudios/tic-ia-2026.html", "recientes.html"):
+            text = (WEB / page).read_text(encoding="utf-8")
+            self.assertIn('data-cta="soluciones"', text, page)
+            self.assertIn("utm_source=oeip&utm_medium=cta&utm_campaign=soluciones-2026q4", text, page)
+            self.assertIn("Ver Soluciones", text, page)
+        privacy = (WEB / "privacidad.html").read_text(encoding="utf-8")
+        self.assertNotIn('data-cta="soluciones"', privacy)
 
     def test_about_authorship_and_source_wording(self) -> None:
         text = (WEB / "sobre.html").read_text(encoding="utf-8")
@@ -188,7 +199,7 @@ class WebShellTest(unittest.TestCase):
 
     def test_29n_case_is_provisional_and_sourced(self) -> None:
         text = (WEB / "casos/29n.html").read_text(encoding="utf-8")
-        for needle in ("Caso provisional", "CIS 3584", "45.074", "33,3", "25,5", "18,4", "CIS 3587", "8.034", "28,4", "59,5", "sin evaluación"):
+        for needle in ("Caso provisional", "CIS 3584", "45.074", "33,3", "25,5", "18,4", "CIS 3587", "8.034", "28,4", "59,5", "sin evaluación", "not_applicable", "Ficha documental · CIS 3584", "dc2dafb0", "a13284ce"):
             self.assertIn(needle, text)
         self.assertIn("no una estimación de escaños", text)
         self.assertIn("c29-chart-title", text)
@@ -209,14 +220,14 @@ class WebShellTest(unittest.TestCase):
     def test_next_studies_are_bounded_and_sourced(self) -> None:
         text = (WEB / "investigaciones.html").read_text(encoding="utf-8")
         for needle in (
-            "Próximas investigaciones",
             "CIS 3587",
             "8.034",
             "33,3",
             "59,5",
             "23,9",
             "10,18",
-            "Sin fecha comprometida",
+            "Análisis publicado",
+            "/estudios/cis-3587.html",
             "No es una votación ni una encuesta",
             "https://www.cis.es/documents/d/guest/es3587mar_A-pdf",
         ):
@@ -240,7 +251,7 @@ class WebShellTest(unittest.TestCase):
 
     def test_changes_show_current_version_date(self) -> None:
         text = (WEB / "cambios.html").read_text(encoding="utf-8")
-        self.assertIn("Versión actual: v0.4.0 · publicada 2026-12-08", text)
+        self.assertIn("Versión actual: v0.5.0 · publicada 2026-12-19", text)
         self.assertIn("Base P5C = 2.020", text)
 
     def test_vivienda_analysis_is_separate_from_rent(self) -> None:
@@ -300,14 +311,14 @@ class WebShellTest(unittest.TestCase):
 
     def test_no_electoral_json_is_served(self) -> None:
         served = [p for p in WEB.rglob("*") if p.is_file() and p.suffix == ".json"]
-        allowed = {WEB / "data" / "v1" / name for name in ("estudios.json", "manifest.json", "diccionario.json", "cis-3574.json", "tic-2026.json", "epa-3t-2026.json", "vivienda-2026.json", "eurobarometer-573.json", "recientes.json")}
-        for version in ("0.3.0", "0.4.0"):
+        allowed = {WEB / "data" / "v1" / name for name in ("estudios.json", "manifest.json", "diccionario.json", "cis-3574.json", "tic-2026.json", "epa-3t-2026.json", "vivienda-2026.json", "eurobarometer-573.json", "cis-3563.json", "eurostat-ict-security-2024.json", "recientes.json", "ciberseguridad-2026.json")}
+        for version in ("0.3.0", "0.4.0", "0.5.0"):
             release = WEB / "data" / "releases" / version
             if release.exists():
                 allowed |= {p for p in release.glob("*.json")}
         self.assertEqual(set(served), allowed, served)
         csv = [p for p in WEB.rglob("*.csv") if p.is_file()]
-        self.assertTrue(all(p.parent.name in {"data", "v1", "0.3.0", "0.4.0"} for p in csv), csv)
+        self.assertTrue(all(p.parent.name in {"data", "v1", "0.3.0", "0.4.0", "0.5.0"} for p in csv), csv)
 
     def test_data_page_has_dataset_schema(self) -> None:
         text = (WEB / "datos.html").read_text(encoding="utf-8")
@@ -317,14 +328,22 @@ class WebShellTest(unittest.TestCase):
     def test_data_v1_index_is_present(self) -> None:
         import json
         payload = json.loads((WEB / "data/v1/estudios.json").read_text(encoding="utf-8"))
-        self.assertEqual(payload["updated"], "2026-12-10")
-        self.assertEqual(len(payload["studies"]), 6)
+        self.assertEqual(payload["updated"], "2026-12-22")
+        self.assertEqual(len(payload["studies"]), 9)
         self.assertIn("datasets", payload)
-        self.assertEqual(payload["version"], "v0.4.0")
-        for name in ("cis-3574", "tic-2026", "epa-3t-2026", "vivienda-2026"):
+        self.assertEqual(payload["version"], "v0.5.0")
+        for name in ("cis-3574", "tic-2026", "epa-3t-2026", "vivienda-2026", "eurobarometer-573", "cis-3563", "eurostat-ict-security-2024"):
             item = json.loads((WEB / "data/v1" / f"{name}.json").read_text(encoding="utf-8"))
-            self.assertEqual(item["version"], "v0.4.0")
-        self.assertTrue((WEB / "data/releases/0.4.0/estudios.json").is_file())
+            self.assertEqual(item["version"], "v0.5.0")
+        self.assertTrue((WEB / "data/releases/0.5.0/estudios.json").is_file())
+
+
+    def test_cis_3587_stacked_problem_chart(self) -> None:
+        text = (WEB / "estudios/cis-3587.html").read_text(encoding="utf-8")
+        for needle in ("p3587-title", "Barras horizontales apiladas", "Primer problema", "Segundo problema", "Tercer problema", "La vivienda", "59,5 %", "23,9 %", "23,1 %", "13,2 %", "12,7 %", "9,1 %", "Cada porcentaje es la proporción que menciona el problema en 1.º, 2.º o 3.º lugar", "8.034 entrevistas CATI", "Error ±1,1 %"):
+            self.assertIn(needle, text)
+        self.assertIn("<svg", text)
+        self.assertIn("<rect", text)
 
     def test_home_counter_is_unambiguous(self) -> None:
         text = (WEB / "index.html").read_text(encoding="utf-8")
@@ -347,6 +366,20 @@ class WebShellTest(unittest.TestCase):
         self.assertIn("presión alta ≥ 9 pp", text)
         self.assertNotIn("desigualdad territorial", text)
         self.assertNotIn("El mapa no es plano", text)
+
+    def test_vivienda_compares_same_periods(self) -> None:
+        text = (WEB / "estudios/vivienda-2026.html").read_text(encoding="utf-8")
+        for needle in ("8,4 %", "5,4 %", "3,0 pp", "9,3 pp", "renta de 2024", "IPV 4T 2025", "12,1 %", "4,7 %"):
+            self.assertIn(needle, text)
+        for forbidden in ("7,3 pp", "9,1 pp", "12,9 % en España", "4,6 % en la UE", "Renta 2024→2025"):
+            self.assertNotIn(forbidden, text)
+        import csv
+        path = WEB / "data/v1/vivienda-2026-agregados.csv"
+        with path.open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertTrue(any(r["pregunta"] == "IPV 2024" and r["valor"] == "8,40" for r in rows))
+        self.assertTrue(any(r["base"] == "2023→2024" and r["valor"] == "5,40" for r in rows))
+        self.assertTrue(any(r["valor"] == "3,00" and r["unidad"] == "pp" for r in rows))
 
     def test_rss_is_visible_and_citation_has_version_doi(self) -> None:
         home = (WEB / "index.html").read_text(encoding="utf-8")

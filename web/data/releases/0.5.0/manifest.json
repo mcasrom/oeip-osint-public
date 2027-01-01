@@ -1,0 +1,98 @@
+{
+  "version": "v0.5.0",
+  "updated": "2026-12-20",
+  "files": {
+    "cis-3563-agregados.csv": {
+      "bytes": 5088,
+      "sha256": "9e018d08539997296247b6fb2e87c077e467d97237e2d7e3390f5f654ad52935"
+    },
+    "cis-3563.json": {
+      "bytes": 10792,
+      "sha256": "323531a06cdc49cbed85ac7cbf6c06b7d43b88dea48d92199a31974627a7c1ee"
+    },
+    "cis-3574-agregados.csv": {
+      "bytes": 8635,
+      "sha256": "856f53a023d687949e947123f51b81f063f7a19cac25fca6835f89401c624973"
+    },
+    "cis-3574.json": {
+      "bytes": 27231,
+      "sha256": "31494c748513e01416a1f37dd3f29b15ad6e396a3230d4f6607a99f9e5ab612a"
+    },
+    "cis-3584-preelectoral-2026.csv": {
+      "bytes": 331,
+      "sha256": "aec9b6a301d45ebdf3b65309ec443fab6e35a603ca680a517d8b1a96353c783e"
+    },
+    "cis-3587-voto-directo-2026.csv": {
+      "bytes": 70,
+      "sha256": "f93f3f8f57ca79ecfe55aebfff17ad98e185590e360665339faec0d3e3e413ae"
+    },
+    "diccionario.json": {
+      "bytes": 645,
+      "sha256": "72c28ea061edbda5349ca4b610cd6e919762b0ecff7efd786bea87ee91a9d950"
+    },
+    "epa-3t-2026.json": {
+      "bytes": 11803,
+      "sha256": "0a751b96cd5ea353e2ad08150a5064848e52ab5a09c342854ab19230dbd53ae6"
+    },
+    "estudios.json": {
+      "bytes": 11055,
+      "sha256": "1c29b511a33bfed6c8570ff4adb91b82d6c2c42d35ff8b2d8b2760672c9b3147"
+    },
+    "eurobarometer-573-2026.csv": {
+      "bytes": 5039,
+      "sha256": "a92ed6840640d6cde415a072aa1fbf54b1ba04f471a713a7268c14c9281457e7"
+    },
+    "eurobarometer-573.json": {
+      "bytes": 13942,
+      "sha256": "b1fa4faa9926855fb2ccae3fa3772faeda1670d8372d67ddddfab48efa1995bf"
+    },
+    "eurostat-ict-security-2024.csv": {
+      "bytes": 5127,
+      "sha256": "31ed5809a2d1528e456292efa893d6aead43068136f39b1ec1251240a0f5fb5f"
+    },
+    "eurostat-ict-security-2024.json": {
+      "bytes": 10213,
+      "sha256": "fb12f5dbd95476775ddbc38cbb84bfb2016c4b2d14ecd81e97b65bceba6c9e31"
+    },
+    "ine-epa-3t-2026-agregados.csv": {
+      "bytes": 4547,
+      "sha256": "5f0a775bb8501a8a685287dff087f4750a70dfacae34f68430379b05bbd4b9a6"
+    },
+    "ine-tic-2026-agregados.csv": {
+      "bytes": 2613,
+      "sha256": "7b1a3224ac7c036b1143ec0665d70d47ce8874a34ec35b8f46d14796df919e62"
+    },
+    "recientes.json": {
+      "bytes": 5763,
+      "sha256": "df1314b18779d32b1a41e09fefecc71e5ba94b1230e9aa8501a4e9dd3a8aeaa4"
+    },
+    "sp573-paises-dimensiones.csv": {
+      "bytes": 2446,
+      "sha256": "a4cd0e8a5d6c33c49b679d44e4d1b5353db293837bad6d17510f5343fe2655e6"
+    },
+    "sp573-paises-qc2.csv": {
+      "bytes": 682,
+      "sha256": "c0b06c9346eacb6205857fc53c7e4863289ef4d6da48facadf106a0607bbb79a"
+    },
+    "sp573-validacion-externa.csv": {
+      "bytes": 5377,
+      "sha256": "93b45562ae58181bcfcbda30f4039058e87455c24a784f65e8b5b9b66aa15937"
+    },
+    "tic-2026.json": {
+      "bytes": 7938,
+      "sha256": "d540186643d05b6552e801d24cf7916e33d948f284fa4e26838ec4a678051cb6"
+    },
+    "trazabilidad-sp573.csv": {
+      "bytes": 9234,
+      "sha256": "92c353351ead267f8358e5e30aab395b275e05c73b93b8faacdff0ead5f1b1eb"
+    },
+    "vivienda-2026-agregados.csv": {
+      "bytes": 12820,
+      "sha256": "57b05c466d290f952b7dfc54baba91e33dbd155541addc17d87d616bb33c2f7c"
+    },
+    "vivienda-2026.json": {
+      "bytes": 38917,
+      "sha256": "3e66afa4298f02cc2f55512d0386e904c8baf195e1a65fb551da438079bf8861"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+estudio,indicador,categoria,valor,unidad,base,fuente
+TIC,IA generativa,Uso en los últimos 3 meses,54.8,%,16–74 años,INE TIC-H 2026
+TIC,IA generativa,Uso en 2025,37.9,%,16–74 años,INE TIC-H 2026
+TIC,IA generativa,Cambio 2026 vs 2025,16.9,pp,16–74 años,INE TIC-H 2026
+TIC,Habilidades digitales,Básicas o avanzadas,70.9,%,16–74 años,INE TIC-H 2026
+TIC,Habilidades digitales,Cambio 2026 vs 2025,4.4,pp,16–74 años,INE TIC-H 2026
+TIC,Uso por sexo,Hombres,55.3,%,16–74 años,INE TIC-H 2026
+TIC,Uso por sexo,Mujeres,54.2,%,16–74 años,INE TIC-H 2026
+TIC,Uso por edad,16–24 años,83.3,%,16–74 años,INE TIC-H 2026
+TIC,Uso por edad,25–34 años,76.3,%,16–74 años,INE TIC-H 2026
+TIC,Uso por edad,35–44 años,64.6,%,16–74 años,INE TIC-H 2026
+TIC,Uso por edad,45–54 años,53.9,%,16–74 años,INE TIC-H 2026
+TIC,Uso por edad,55–64 años,36.0,%,16–74 años,INE TIC-H 2026
+TIC,Uso por edad,65–74 años,19.5,%,16–74 años,INE TIC-H 2026
+TIC,Uso por estudios,Analfabetos / primaria incompleta,11.6,%,16–74 años,INE TIC-H 2026
+TIC,Uso por estudios,Educación primaria,17.8,%,16–74 años,INE TIC-H 2026
+TIC,Uso por estudios,1.ª etapa secundaria,41.9,%,16–74 años,INE TIC-H 2026
+TIC,Uso por estudios,2.ª etapa secundaria,57.3,%,16–74 años,INE TIC-H 2026
+TIC,Uso por estudios,FP superior,63.7,%,16–74 años,INE TIC-H 2026
+TIC,Uso por estudios,Diplomatura,67.3,%,16–74 años,INE TIC-H 2026
+TIC,Uso por estudios,Licenciatura / máster,74.2,%,16–74 años,INE TIC-H 2026
+TIC,Motivo de uso,Fines privados,48.7,%,16–74 años,INE TIC-H 2026
+TIC,Motivo de uso,Motivos profesionales,27.6,%,16–74 años,INE TIC-H 2026
+TIC,Motivo de uso,Educación formal,22.7,%,16–74 años,INE TIC-H 2026
+TIC,Habilidades por edad,16–24 años,85.8,%,16–74 años,INE TIC-H 2026
+TIC,Habilidades por edad,25–34 años,83.6,%,16–74 años,INE TIC-H 2026
+TIC,Habilidades por edad,35–44 años,79.0,%,16–74 años,INE TIC-H 2026
+TIC,Habilidades por edad,45–54 años,73.7,%,16–74 años,INE TIC-H 2026
+TIC,Habilidades por edad,55–64 años,61.0,%,16–74 años,INE TIC-H 2026
+TIC,Habilidades por edad,65–74 años,43.3,%,16–74 años,INE TIC-H 2026
+CIS 3586,Expectativa robots,Robots aumentarán el paro,58.2,%,18+,CIS 3586
+CIS 3586,Expectativa robots,Robots crearán empleo,9.9,%,18+,CIS 3586
+CIS 3586,Expectativa robots,Habrá más robots que sustituyan,84.2,%,18+,CIS 3586
+CIS 3486,Expectativa robots,Aumento del paro 2024,52.4,%,18+,CIS 3486
+CIS 3535,Expectativa robots,Aumento del paro 2025,55.1,%,18+,CIS 3535
+CIS 3586,Expectativa robots,Aumento del paro 2026,58.2,%,18+,CIS 3586

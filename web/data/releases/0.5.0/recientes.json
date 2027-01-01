@@ -1,0 +1,171 @@
+{
+  "updated": "2026-12-10T16:30+00:00",
+  "fuentes": {
+    "eurobarometro": "https://europa.eu/eurobarometer/surveys/browse/all",
+    "cis": "https://www.cis.es/estudios/catalogo?catalogo=estudio&sort=createDateBDE-&t=0"
+  },
+  "eurobarometros": [
+    {
+      "id": "3772",
+      "titulo": "EP Autumn 2026 Survey - A stronger EU budget: Invest in what matters",
+      "fecha": "2026-12-09",
+      "tema": "Parlemeter",
+      "institucion": "Parlamento Europeo",
+      "url": "https://europa.eu/eurobarometer/surveys/detail/3772"
+    },
+    {
+      "id": "3684",
+      "titulo": "EU humanitarian aid",
+      "fecha": "2026-12-04",
+      "tema": "Humanitarian Aid",
+      "institucion": "Comisión Europea",
+      "url": "https://europa.eu/eurobarometer/surveys/detail/3684"
+    },
+    {
+      "id": "3706",
+      "titulo": "EU civil protection",
+      "fecha": "2026-10-30",
+      "tema": "Civil Protection",
+      "institucion": "Comisión Europea",
+      "url": "https://europa.eu/eurobarometer/surveys/detail/3706"
+    },
+    {
+      "id": "3701",
+      "titulo": "Youth and democracy",
+      "fecha": "2026-10-28",
+      "tema": "Future of Europe - Young People",
+      "institucion": "Comisión Europea",
+      "url": "https://europa.eu/eurobarometer/surveys/detail/3701"
+    },
+    {
+      "id": "3703",
+      "titulo": "Food innovation: building public trust and outreach",
+      "fecha": "2026-10-26",
+      "tema": "Agriculture and Fisheries",
+      "institucion": "Comisión Europea",
+      "url": "https://europa.eu/eurobarometer/surveys/detail/3703"
+    },
+    {
+      "id": "3229",
+      "titulo": "European’s attitudes towards energy policies",
+      "fecha": "2026-10-15",
+      "tema": "Energy - Attitudes of Europeans",
+      "institucion": "Comisión Europea",
+      "url": "https://europa.eu/eurobarometer/surveys/detail/3229"
+    },
+    {
+      "id": "3696",
+      "titulo": "Workplace-related drivers and obstacles for the adoption of Artificial Intelligence and Algorithmic Management by SMEs and Mid-Caps",
+      "fecha": "2026-10-14",
+      "tema": "Workplace-related drivers and obstacles for the adoption of AI",
+      "institucion": "Comisión Europea",
+      "url": "https://europa.eu/eurobarometer/surveys/detail/3696"
+    },
+    {
+      "id": "3705",
+      "titulo": "The EU Ecolabel",
+      "fecha": "2026-10-08",
+      "tema": "Ecolabel",
+      "institucion": "Comisión Europea",
+      "url": "https://europa.eu/eurobarometer/surveys/detail/3705"
+    },
+    {
+      "id": "3681",
+      "titulo": "Cybersecurity at the workplace: awareness and preparedness among employees",
+      "fecha": "2026-09-30",
+      "tema": "Industry, Competition and the Single Market",
+      "institucion": "Comisión Europea",
+      "url": "https://europa.eu/eurobarometer/surveys/detail/3681"
+    },
+    {
+      "id": "3687",
+      "titulo": "Europeans, Agriculture and the CAP",
+      "fecha": "2026-09-22",
+      "tema": "Common Agricultural Policy",
+      "institucion": "Comisión Europea",
+      "url": "https://europa.eu/eurobarometer/surveys/detail/3687"
+    }
+  ],
+  "cis": [
+    {
+      "id": "3584",
+      "estudio": "3584",
+      "titulo": "Preelectoral elecciones generales 2026",
+      "fecha": "2026-10-07",
+      "tema": "Preelectoral",
+      "url": "https://www.cis.es/es/estudios/preelectoral-elecciones-generales-2026"
+    },
+    {
+      "id": "3582",
+      "estudio": "3582",
+      "titulo": "Barómetro de octubre 2026",
+      "fecha": "2026-10-01",
+      "tema": "Barómetro",
+      "url": "https://www.cis.es/es/estudios/barometro-de-octubre-2026"
+    },
+    {
+      "id": "3581",
+      "estudio": "3581",
+      "titulo": "Índice de Confianza del Consumidor. Mes de septiembre 2026",
+      "fecha": "2026-09-25",
+      "tema": "Confianza del consumidor",
+      "url": "https://www.cis.es/es/estudios/indice-de-confianza-del-consumidor-mes-de-septiembre-2026"
+    },
+    {
+      "id": "3580",
+      "estudio": "3580",
+      "titulo": "Actitudes y opiniones sobre la infancia y la adolescencia",
+      "fecha": "2026-09-17",
+      "tema": "Otros estudios",
+      "url": "https://www.cis.es/es/estudios/actitudes-y-opiniones-sobre-la-infancia-y-la-adolescencia"
+    },
+    {
+      "id": "3579",
+      "estudio": "3579",
+      "titulo": "Actitudes hacia el estado de bienestar (III)",
+      "fecha": "2026-09-10",
+      "tema": "Otros estudios",
+      "url": "https://www.cis.es/es/estudios/actitudes-hacia-el-estado-de-bienestar-iii-"
+    },
+    {
+      "id": "3578",
+      "estudio": "3578",
+      "titulo": "Protección Civil (IV)",
+      "fecha": "2026-09-04",
+      "tema": "Otros estudios",
+      "url": "https://www.cis.es/es/estudios/proteccion-civil-iv-"
+    },
+    {
+      "id": "3577",
+      "estudio": "3577",
+      "titulo": "Barómetro de septiembre 2026",
+      "fecha": "2026-09-01",
+      "tema": "Barómetro",
+      "url": "https://www.cis.es/es/estudios/barometro-de-septiembre-2026"
+    },
+    {
+      "id": "3575",
+      "estudio": "3575",
+      "titulo": "Índice de Confianza del Consumidor. Mes de julio 2026",
+      "fecha": "2026-07-24",
+      "tema": "Confianza del consumidor",
+      "url": "https://www.cis.es/es/estudios/indice-de-confianza-del-consumidor-mes-de-julio-2026"
+    },
+    {
+      "id": "3574",
+      "estudio": "3574",
+      "titulo": "Barómetro Sanitario 2026 (segunda oleada)",
+      "fecha": "2026-07-21",
+      "tema": "Barómetro sanitario",
+      "url": "https://www.cis.es/es/estudios/barometro-sanitario-2026-segunda-oleada-"
+    },
+    {
+      "id": "3573",
+      "estudio": "3573",
+      "titulo": "Turismo y gastronomía (IV)",
+      "fecha": "2026-07-13",
+      "tema": "Otros estudios",
+      "url": "https://www.cis.es/es/estudios/turismo-y-gastronomia-iv-"
+    }
+  ]
+}

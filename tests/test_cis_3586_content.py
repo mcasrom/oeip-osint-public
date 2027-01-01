@@ -50,7 +50,7 @@ class CIS3586ContentTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         if not XLSX.exists():
-            raise unittest.SkipTest("original CIS 3586 no redistribuido en el repo público")
+            raise unittest.SkipTest("raw no incluido en repo público")
         cls.wb = load_workbook(XLSX, read_only=True, data_only=True)
         with FINDINGS.open(encoding="utf-8", newline="") as handle:
             cls.rows = list(csv.DictReader(handle))

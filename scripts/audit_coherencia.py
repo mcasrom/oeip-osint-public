@@ -12,6 +12,8 @@ WEB = ROOT / "web"
 
 STUDIES = {
     "Vivienda 2026": "/estudios/vivienda-2026.html",
+    "Confianza, seguridad y desinformación": "/estudios/confianza-seguridad.html",
+    "CIS 3587": "/estudios/cis-3587.html",
     "CIS 3586": "/estudios/cis-3586.html",
     "CIS 3574": "/estudios/cis-3574.html",
     "TIC 2026 + CIS 3586": "/estudios/tic-ia-2026.html",
@@ -26,6 +28,9 @@ DATASETS = [
     "/data/v1/ine-epa-3t-2026-agregados.csv",
     "/data/v1/eurobarometer-573-2026.csv",
     "/data/v1/sp573-validacion-externa.csv",
+    "/data/v1/cis-3563-agregados.csv",
+    "/data/v1/eurostat-ict-security-2024.csv",
+    "/data/v1/ciberseguridad-2026.csv",
 ]
 
 
@@ -63,8 +68,8 @@ def audit() -> list[str]:
 
     if "CIS 3586 · contexto" not in data or "sin dataset" not in data:
         errors.append("datos.html no declara el CIS 3586 como contexto sin dataset")
-    if "seis expedientes · cinco datasets" not in data:
-        errors.append("datos.html no declara el recuento seis expedientes / cinco datasets")
+    if "nueve documentos (8 análisis + 1 contexto) · ocho datasets" not in data:
+        errors.append("datos.html no declara el recuento nueve documentos / ocho datasets")
     if "Eurobarómetro SP573" not in readme or "sp573-validacion-externa" not in readme:
         errors.append("README no recoge SP573 y su validación")
     if "trazabilidad-sp573.csv" not in repro:
@@ -95,10 +100,10 @@ def audit() -> list[str]:
     except Exception as exc:
         errors.append(f"no se puede leer {index_path}: {exc}")
         payload = {}
-    if len(payload.get("studies", [])) != 6:
-        errors.append(f"estudios.json declara {len(payload.get('studies', []))} estudios, no 6")
-    if len(payload.get("datasets", {})) != 5:
-        errors.append(f"estudios.json declara {len(payload.get('datasets', {}))} datasets, no 5")
+    if len(payload.get("studies", [])) != 9:
+        errors.append(f"estudios.json declara {len(payload.get('studies', []))} estudios, no 9")
+    if len(payload.get("datasets", {})) != 8:
+        errors.append(f"estudios.json declara {len(payload.get('datasets', {}))} datasets, no 8")
 
     validation = ROOT / "data" / "processed" / "sp573-validacion-externa.csv"
     try:

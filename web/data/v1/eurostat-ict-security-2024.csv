@@ -1,0 +1,25 @@
+tabla,encuesta,periodo,indicador,descripcion,geo,valor,unidad,tamano,fuente
+isoc_cisce_ra,2024,2024,E_SECMGE3,Empresas que usan al menos 3 medidas de seguridad TIC,ES,71.66,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ra
+isoc_cisce_ra,2024,2024,E_SECMGE3,Empresas que usan al menos 3 medidas de seguridad TIC,EU27_2020,76.47,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ra
+isoc_cisce_ra,2024,2024,E_SECMGE5,Empresas que usan al menos 5 medidas de seguridad TIC,ES,47.16,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ra
+isoc_cisce_ra,2024,2024,E_SECMGE5,Empresas que usan al menos 5 medidas de seguridad TIC,EU27_2020,56.85,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ra
+isoc_cisce_ra,2024,2024,E_SECPOL2,"Empresas con documentos sobre medidas, prácticas o procedimientos de seguridad TIC",ES,30.72,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ra
+isoc_cisce_ra,2024,2024,E_SECPOL2,"Empresas con documentos sobre medidas, prácticas o procedimientos de seguridad TIC",EU27_2020,35.50,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ra
+isoc_cisce_ra,2024,2024,E_SECAWANY,Empresas que conciencian al personal sobre obligaciones de seguridad TIC,ES,57.14,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ra
+isoc_cisce_ra,2024,2024,E_SECAWANY,Empresas que conciencian al personal sobre obligaciones de seguridad TIC,EU27_2020,59.97,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ra
+isoc_cisce_ra,2024,2024,E_SECMOSBU,Empresas con copia de seguridad en ubicación separada o nube,ES,80.10,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ra
+isoc_cisce_ra,2024,2024,E_SECMOSBU,Empresas con copia de seguridad en ubicación separada o nube,EU27_2020,79.23,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ra
+isoc_cisce_ra,2024,2024,E_SECMSPSW,Empresas con autenticación por contraseña fuerte,ES,82.54,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ra
+isoc_cisce_ra,2024,2024,E_SECMSPSW,Empresas con autenticación por contraseña fuerte,EU27_2020,83.69,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ra
+isoc_cisce_ra,2024,2024,E_SECMRASS,Empresas que realizan evaluación de riesgos TIC,ES,25.66,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ra
+isoc_cisce_ra,2024,2024,E_SECMRASS,Empresas que realizan evaluación de riesgos TIC,EU27_2020,34.10,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ra
+isoc_cisce_ra,2024,2024,E_SECMTST,Empresas que realizan pruebas de seguridad TIC,ES,30.66,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ra
+isoc_cisce_ra,2024,2024,E_SECMTST,Empresas que realizan pruebas de seguridad TIC,EU27_2020,34.64,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ra
+isoc_cisce_ic,2024,2023,E_SEC2IANY,Empresas que sufrieron cualquier incidente de seguridad TIC con consecuencias,ES,15.88,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ic
+isoc_cisce_ic,2024,2023,E_SEC2IANY,Empresas que sufrieron cualquier incidente de seguridad TIC con consecuencias,EU27_2020,21.54,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ic
+isoc_cisce_ic,2024,2023,E_SEC2IUSVA,Incidente: indisponibilidad de servicios TIC por ataque externo,ES,3.57,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ic
+isoc_cisce_ic,2024,2023,E_SEC2IUSVA,Incidente: indisponibilidad de servicios TIC por ataque externo,EU27_2020,3.43,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ic
+isoc_cisce_ic,2024,2023,E_SEC2IDCDA,Incidente: destrucción o corrupción de datos por malware o intrusión,ES,2.47,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ic
+isoc_cisce_ic,2024,2023,E_SEC2IDCDA,Incidente: destrucción o corrupción de datos por malware o intrusión,EU27_2020,1.89,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ic
+isoc_cisce_ic,2024,2023,E_SEC2ICNFA,Incidente: revelación de datos confidenciales por intrusión/phishing/empleados,ES,1.22,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ic
+isoc_cisce_ic,2024,2023,E_SEC2ICNFA,Incidente: revelación de datos confidenciales por intrusión/phishing/empleados,EU27_2020,1.57,% de empresas,GE10: 10 o más personas empleadas,Eurostat; API dissemination; tabla isoc_cisce_ic

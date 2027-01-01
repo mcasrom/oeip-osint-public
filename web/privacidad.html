@@ -362,11 +362,32 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 .share-card-main h3{margin:14px 6px 6px}
 .share-card-main p{margin:0 6px}
 .share-actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 18px;margin:0}
+
+/* CTA proyectos propios */
+.proyectos-cta{padding:34px 0;border-top:1px solid var(--line)}
+.proyectos-panel{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center;padding:24px;border:1px solid var(--line);background:linear-gradient(120deg,var(--paper-2),var(--white))}
+.proyectos-panel h2{font-size:clamp(22px,2.5vw,30px)}
+.proyectos-panel p{color:var(--muted);font-size:13px;margin:8px 0 0}
+.proyectos-actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.proyectos-actions span{color:var(--muted);font-size:10.5px;line-height:1.4}
+@media(max-width:700px){.proyectos-panel{grid-template-columns:1fr}}
+
+.field-label{display:block;font-size:.82rem;font-weight:700;margin-bottom:6px;color:var(--ink)}
+
+/* Último análisis · destacado iluminado y pulsante */
+.link-card.is-latest{position:relative;border:1px solid #d99532;background:linear-gradient(120deg,#fffaf0,var(--white));box-shadow:0 0 0 2px rgba(217,149,50,.16),0 0 22px rgba(217,149,50,.22);animation:latestPulse 2.8s ease-in-out infinite;z-index:1}
+.link-card.is-latest:hover{background:linear-gradient(120deg,#fff6e3,var(--white))}
+.link-card.is-latest .lc-kicker{color:#7a4a05}
+.doc-row.is-latest{position:relative;background:linear-gradient(90deg,#fff8ea,var(--white));border-left:3px solid #d99532;box-shadow:0 0 0 1px rgba(217,149,50,.18),0 0 18px rgba(217,149,50,.18);animation:latestPulse 2.8s ease-in-out infinite;z-index:1}
+.doc-row.is-latest:hover{background:#fff3dc}
+.latest-badge{display:inline-block!important;margin-left:8px;padding:2px 7px;border-radius:99px;background:#d99532;color:#20150a!important;font-size:9px!important;line-height:1.4!important;font-weight:850;letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
+@keyframes latestPulse{0%,100%{box-shadow:0 0 0 2px rgba(217,149,50,.16),0 0 16px rgba(217,149,50,.16)}50%{box-shadow:0 0 0 3px rgba(217,149,50,.30),0 0 28px rgba(217,149,50,.38)}}
+@media(prefers-reduced-motion:reduce){.link-card.is-latest,.doc-row.is-latest{animation:none}}
 </style>
 </head>
 <body>
 <div class="topline"></div>
-
+    
 <header class="site-header">
   <div class="wrap">
     <nav class="nav" aria-label="Principal">
@@ -383,12 +404,12 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       </div>
     </nav>
     <div class="header-meta">
-      <span class="mockbadge">Investigación abierta · v0.4.0</span>
-      <time class="headerstamp" datetime="2026-12-10T18:03:54Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-10 · 18:03 UTC</span><span class="stampshort">10/12 · 18:03 UTC</span></time>
+      <span class="mockbadge">Investigación abierta · v0.5.0</span>
+      <time class="headerstamp" datetime="2026-12-20T16:14:04Z" title="Hora de generación del sitio"><span class="stampfull">Actualizado 2026-12-20 · 16:14 UTC</span><span class="stampshort">20/12 · 16:14 UTC</span></time>
     </div>
   </div>
 </header>
-<main class="container">
+    <main class="container">
 <div class="pagehero"><div class="crumbs">Inicio <span>/</span> Privacidad y aviso legal</div><p class="kickerline">Privacidad y aviso legal</p><h1>Qué datos se tratan y qué no.</h1><p class="lede">OEIP es una publicación estática de análisis. No hay cuentas, cookies de analítica ni publicidad. Hay un formulario opcional de aviso de nuevos estudios. Esta página explica el tratamiento, los derechos y las condiciones de uso.</p></div>
 
 <section class="page-section">
@@ -422,9 +443,10 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
     <div class="panel"><h3>Contenido y licencias</h3><p class="small">El código de OEIP se publica bajo <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a>. Los análisis, textos y visualizaciones propias se publican bajo <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, con atribución a Miguel Castillo / OEIP. Los datos de terceros (INE, CIS, Sanidad y otros) se rigen por su licencia y se citan en cada expediente.</p></div>
     <div class="panel"><h3>Responsabilidad</h3><p class="small">La información se publica con método y límites declarados, pero no constituye asesoramiento profesional ni una estimación electoral. No se garantiza la ausencia de errores; las correcciones se registran en <a href="/cambios.html">Cambios</a>. Los enlaces externos pertenecen a sus titulares.</p></div>
   </div>
-  <p class="source-line">Legislación aplicable: española. Para cualquier controversia sobre el sitio, serán competentes los juzgados y tribunales que correspondan conforme a derecho. Política publicada con la versión 0.4.0 (2026-12-08); página generada el 2026-12-10 · 18:03 UTC · v0.4.0.</p>
+  <p class="source-line">Legislación aplicable: española. Para cualquier controversia sobre el sitio, serán competentes los juzgados y tribunales que correspondan conforme a derecho. Política publicada con la versión 0.4.0 (2026-12-08); página generada el 2026-12-20 · 16:14 UTC · v0.5.0.</p>
 </section>
 </main>
+
 
 <footer>
   <div class="wrap footer-in">
@@ -446,6 +468,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
         <a href="/evaluaciones.html">Evaluaciones</a>
         <a href="/cambios.html">Cambios</a>
         <a href="/sobre.html">Sobre OEIP</a>
+        <a href="https://soluciones.pruebapublica.com/?utm_source=oeip&amp;utm_medium=footer&amp;utm_campaign=soluciones-2026q4" target="_blank" rel="noopener">Soluciones</a>
         <a href="/investigaciones.html">Próximas investigaciones</a>
         <a href="/suscribirse.html">Aviso de nuevos estudios</a>
         <a href="/privacidad.html">Privacidad y aviso legal</a>
@@ -458,9 +481,9 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       </nav>
     </div>
   </div>
-  <div class="wrap footer-license">Código: <a href="https://github.com/mcasrom/oeip-osint-public" target="_blank" rel="noopener">AGPL-3.0</a> · Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Datos de terceros: licencia y atribución de su fuente · DOI: <a href="https://doi.org/10.5281/zenodo.25003070" target="_blank" rel="noopener">10.5281/zenodo.25003070</a> · <span class="mono">v0.4.0 · actualizado 2026-12-10</span></div>
+  <div class="wrap footer-license">Código: <a href="https://github.com/mcasrom/oeip-osint-public" target="_blank" rel="noopener">AGPL-3.0</a> · Análisis y visualizaciones propias: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Datos de terceros: licencia y atribución de su fuente · DOI: <a href="https://doi.org/10.5281/zenodo.25003070" target="_blank" rel="noopener">10.5281/zenodo.25003070</a> · <span class="mono">v0.5.0 · actualizado 2026-12-20</span></div>
 </footer>
-<div class="note-mock"><div class="wrap"><span>OEIP · Investigación y análisis público</span><span>Datos verificables · Metodología abierta · v0.4.0</span></div></div>
+<div class="note-mock"><div class="wrap"><span>OEIP · Investigación y análisis público</span><span>Datos verificables · Metodología abierta · v0.5.0</span></div></div>
 <script src="/pwa.js" defer></script>
 </body>
 </html>

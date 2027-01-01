@@ -2,7 +2,7 @@
 
 Observatorio independiente de encuestas, estadísticas e indicadores públicos. Publica datos agregados, metodología y límites; no convierte encuestas en escaños ni atribuye fraude.
 
-**Versión:** v0.4.0 · **Actualizado:** 10-dic-2026 · **Web:** https://oeip.pruebapublica.com
+**Versión:** v0.5.0 · **Actualizado:** 21-dic-2026 · **Web:** https://oeip.pruebapublica.com
 
 ## Qué es
 
