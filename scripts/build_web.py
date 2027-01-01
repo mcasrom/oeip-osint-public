@@ -21,7 +21,7 @@ DATA = ROOT / "data"
 CSS = (WEB / "assets" / "css" / "oeip.css").read_text(encoding="utf-8")
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip() if (ROOT / "VERSION").exists() else "0.2.0"
 BUILD_DT = datetime.now(timezone.utc)
-UPDATED = BUILD_DT.strftime("%Y-%m-%d")
+UPDATED = BUILD_DT.strftime("%Y-%m-%d · %H:%M UTC")
 BUILD_ISO = BUILD_DT.strftime("%Y-%m-%dT%H:%M:%SZ")
 BUILD_STAMP = BUILD_DT.strftime("%Y-%m-%d · %H:%M UTC")
 BUILD_SHORT = BUILD_DT.strftime("%d/%m · %H:%M UTC")
@@ -164,7 +164,7 @@ def coherence_note(path: str) -> str:
     return '''<section class="page-section" aria-label="Control de coherencia"><div class="note-box"><strong>Control de coherencia OEIP.</strong> Antes de actualizar este expediente se revisan: recuento de análisis, contextos y notas; fuentes y fechas de campo; enlaces internos; CSV/JSON y hashes; y que no se mezclen preguntas, universos o periodos. Última revisión: 2027-01-01. Si detectas una incoherencia, avisa a info@pruebapublica.com.</div></section>'''
 
 
-def layout(title: str, description: str, body: str, active: str = "/", *, canonical: str = "", og_image: str = "/assets/og/oeip.png", og_title: str = "", date_published: str = "2026-12-08", date_modified: str = "2026-12-08") -> str:
+def layout(title: str, description: str, body: str, active: str = "/", *, canonical: str = "", og_image: str = "/assets/og/oeip.png", og_title: str = "", date_published: str = "2026-12-08", date_modified: str = BUILD_ISO) -> str:
     site = "https://oeip.pruebapublica.com"
     canonical_url = canonical or active
     if not canonical_url.startswith("http"):

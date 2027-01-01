@@ -12,6 +12,7 @@ import csv
 import html
 import json
 from pathlib import Path
+from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "processed" / "ciberseguridad-2026.json"
@@ -93,8 +94,17 @@ def main() -> int:
     OUT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     write_csv(indicators)
 
+    updated_iso = data.get("updated", "2027-01-01T11:52:06Z")
+    try:
+        dt = datetime.fromisoformat(updated_iso.replace("Z", "+00:00"))
+        updated_display = dt.strftime("%Y-%m-%d · %H:%M UTC")
+        updated_short = dt.strftime("%d/%m · %H:%M UTC")
+    except ValueError:
+        updated_display = updated_iso
+        updated_short = updated_iso
     template = TEMPLATE.read_text(encoding="utf-8")
     page = template.replace("{{TOTAL}}", str(len(indicators))).replace("<!--CIBER_TABLE_ROWS-->", rows_html(indicators))
+    page = page.replace("{{VERSION}}", data["version"]).replace("{{UPDATED_ISO}}", updated_iso).replace("{{UPDATED_DISPLAY}}", updated_display).replace("{{UPDATED_SHORT}}", updated_short)
     OUT_HTML.parent.mkdir(parents=True, exist_ok=True)
     OUT_HTML.write_text(page, encoding="utf-8")
 
