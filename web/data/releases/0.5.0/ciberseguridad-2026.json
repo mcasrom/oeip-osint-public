@@ -2,8 +2,8 @@
   "titulo": "Ciberseguridad en España 2026: percepción, exposición digital y preparación empresarial",
   "subtitulo": "Evidencia oficial 2024–2026 sobre percepción ciudadana, exposición laboral, preparación empresarial y detección técnica",
   "fecha_generacion": "2026-12-22",
-  "estado": "publicado_en_staging",
-  "nota_editorial": "Datos y advertencias de la investigación publicada en staging; no es una página publicada en producción ni un índice agregado.",
+  "estado": "publicado",
+  "nota_editorial": "Datos y advertencias de la investigación publicada; fuentes, periodos y estados de validación separados.",
   "fuentes": [
     "CIS 3499 · Protección Civil (II)",
     "Flash Eurobarómetro 576 (FL576)",

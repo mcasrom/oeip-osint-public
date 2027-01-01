@@ -61,6 +61,9 @@ def audit() -> list[str]:
         if not page.exists():
             errors.append(f"no existe la página {href}")
 
+    for rel in ("scripts/build_ciberseguridad.py", "data/processed/ciberseguridad-2026.json", "templates/ciberseguridad-2026.html"):
+        if not (ROOT / rel).exists():
+            errors.append(f"falta {rel}")
     for href in DATASETS:
         if href not in data:
             errors.append(f"datos.html no enlaza {href}")
