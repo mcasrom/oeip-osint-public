@@ -72,6 +72,20 @@ class CoherenciaOperativaTest(unittest.TestCase):
         text = (WEB / "estudios/confianza-seguridad.html").read_text(encoding="utf-8")
         self.assertIn(".cs .kpis{grid-template-columns:1fr!important}", text)
 
+    def test_eurostat_link_text_matches_dataset_code(self) -> None:
+        import re
+        failures = []
+        for page in (WEB / "estudios").glob("*.html"):
+            text = page.read_text(encoding="utf-8")
+            for href, label in re.findall(r'<a[^>]+href="([^"]*eurostat[^"]*databrowser/view/[^"]*)"[^>]*>(.*?)</a>', text, re.S):
+                code = re.search(r'/view/([^/"?]+)', href)
+                if not code:
+                    continue
+                clean = re.sub(r"<[^>]+>", "", label)
+                if code.group(1) not in clean:
+                    failures.append(f"{page.name}: {clean!r} -> {href}")
+        self.assertEqual(failures, [])
+
 
 if __name__ == "__main__":
     unittest.main()
