@@ -384,6 +384,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 .latest-badge{display:inline-block!important;margin-left:8px;padding:2px 7px;border-radius:99px;background:#d99532;color:#20150a!important;font-size:9px!important;line-height:1.4!important;font-weight:850;letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
 @keyframes latestPulse{0%,100%{box-shadow:0 0 0 2px rgba(217,149,50,.16),0 0 16px rgba(217,149,50,.16)}50%{box-shadow:0 0 0 3px rgba(217,149,50,.30),0 0 28px rgba(217,149,50,.38)}}
 @media(prefers-reduced-motion:reduce){.link-card.is-latest,.doc-row.is-latest{animation:none}}
+@media(max-width:900px){.nav{flex-wrap:wrap;row-gap:10px}.navlinks{display:flex!important;flex-wrap:wrap;gap:6px 10px;font-size:10px;line-height:1.35;width:100%;order:3}.navlinks a{padding:2px 0}.mobilemenu{display:none!important}}
 </style>
 </head>
 <body>
@@ -396,10 +397,6 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
         <span class="mark" aria-hidden="true"></span>
         <span><span class="brandname">OEIP</span><span class="brandsub">Observatorio de encuestas, indicadores y estadísticas públicas</span></span>
       </a>
-      <details class="mobilemenu">
-        <summary>Menú</summary>
-        <div class="menupanel"><a href="/">Inicio</a><a href="/estudios.html">Análisis</a><a href="/recientes.html">Recientes</a><a href="/investigaciones.html">Investigaciones</a><a href="/metodologia.html">Método</a><a href="/datos.html">Datos</a><a href="/rss.xml">RSS</a><a href="/sobre.html">Sobre</a></div>
-      </details>
       <div class="navlinks" aria-label="Principal">
         <a class="active" href="/">Inicio</a><a class="" href="/estudios.html">Análisis</a><a class="" href="/recientes.html">Recientes</a><a class="" href="/investigaciones.html">Investigaciones</a><a class="" href="/metodologia.html">Método</a><a class="" href="/datos.html">Datos</a><a class="" href="/rss.xml">RSS</a><a class="" href="/sobre.html">Sobre</a>
       </div>
@@ -419,7 +416,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
         <h1>Vivienda, encuestas e indicadores públicos, <em>leídos con método.</em></h1>
         <p>Analizo vivienda, encuestas, indicadores y estadísticas públicas sin convertirlos en pronósticos. Separo lo que una fuente declara, lo que un organismo estima y lo que finalmente ocurre. Primero el expediente documental; después, si procede, la evaluación.</p>
         <div class="meta"><span><b>7</b> análisis publicados</span><span><b>2</b> en preparación</span><span><b>1</b> evaluación 2023</span><span><b>1</b> metodológica</span><span><b>0</b> del 29N</span></div>
-        <div class="hero-actions"><a class="btn primary" href="/estudios/vivienda-2026.html">Abrir vivienda 2026</a><a class="btn ghost" href="/estudios/cis-3574.html">Ver análisis 3574</a><a class="btn ghost" href="/casos/29n.html">Caso 29N</a><a class="btn ghost" href="/glosario.html">Glosario</a></div>
+        <div class="hero-actions"><a class="btn primary" href="/estudios/vivienda-2026.html">Abrir vivienda 2026</a><a class="btn ghost" href="/estudios/cis-3574.html">Ver análisis 3574</a><a class="btn ghost" href="/glosario.html">Glosario</a></div>
       </div>
       <aside class="signal" aria-label="Dato de la semana">
         <p class="kicker">Dato de la semana · noviembre</p>
@@ -443,7 +440,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
         <a class="link-card" href="/estudios/epa-3t-2026.html"><span class="lc-kicker">Empleo</span><strong>¿Por qué suben ocupación y paro a la vez?</strong><span>EPA 3T 2026: actividad, sectores, contratos y hogares. Encuesta, no registro administrativo.</span></a>
         <a class="link-card" href="/estudios/tic-ia-2026.html"><span class="lc-kicker">Tecnología</span><strong>¿Quién usa IA y quién queda fuera?</strong><span>TIC 2026 + CIS 3586: uso declarado, edad, estudios y expectativas sobre robots.</span></a>
         <a class="link-card" href="/estudios/eurobarometer-573.html"><span class="lc-kicker">Corrupción</span><strong>¿Percepción, afectación o experiencia?</strong><span>SP573: 92 % de percepción, 53 % de afectación personal y 4 % de experiencia reciente. No se suman.</span></a>
-        <a class="link-card is-latest" href="/estudios/ciberseguridad-2026.html"><span class="lc-kicker">Nuevo · Ciberseguridad 2026</span><strong>Percepción, exposición digital y preparación empresarial</strong><span>CIS 3499, FL576 (provisional), Eurostat y ONTSI: cuatro capas, 74 indicadores y cero índice agregado.</span></a>
+        <a class="link-card is-latest" href="/estudios/ciberseguridad-2026.html"><span class="lc-kicker">Último expediente · 22 dic 2026</span><strong>Percepción, exposición digital y preparación empresarial</strong><span>CIS 3499, FL576 (provisional), Eurostat y ONTSI: cuatro capas, 74 indicadores y cero índice agregado.</span></a>
         <a class="link-card" href="/estudios/confianza-seguridad.html"><span class="lc-kicker">Confianza y seguridad</span><strong>Desinformación, confianza institucional y seguridad TIC</strong><span>CIS 3563 (PDF verificado), CIS 3586 y Eurostat 2024: fuentes y periodos separados.</span></a>
       </div>
     </div>
@@ -451,7 +448,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
   <section class="page-section">
     <div class="wrap">
       <div class="sectionhead"><div><p class="eyebrow">01 · Expedientes</p><h2>Siete análisis publicados y dos documentos de contexto.</h2></div><p class="lede">La vivienda analiza precios, renta y territorio; el 3586 es contexto documental; el 3574, salud pública con microdatos; el TIC 2026 se cruza con el 3586; la EPA 3T 2026 analiza empleo; Confianza, seguridad y desinformación reúne CIS 3563 y Eurostat; y Ciberseguridad 2026 separa CIS 3499, FL576, Eurostat y ONTSI.</p></div>
-      <div class="table-wrap"><table class="data-table"><thead><tr><th>Documento</th><th>Tipo</th><th>Publicado</th><th>Datos / campo</th><th>Estado</th></tr></thead><tbody><tr><td><a href="/estudios/ciberseguridad-2026.html">Ciberseguridad 2026</a></td><td>Análisis</td><td>2026-12-22</td><td>2026-12-22</td><td>FL576 provisional</td></tr><tr><td><a href="/estudios/confianza-seguridad.html">Confianza, seguridad y desinformación</a></td><td>Análisis</td><td>2026-12-20</td><td>2026-05-19</td><td>Documental verificado</td></tr><tr><td><a href="/estudios/cis-3587.html">CIS 3587 · vivienda y empleo</a></td><td>Análisis</td><td>2026-12-19</td><td>2026-11-17</td><td>Documental verificado</td></tr><tr><td><a href="/estudios/vivienda-2026.html">Vivienda 2026</a></td><td>Análisis</td><td>2026-12-08</td><td>2026-09-30</td><td>Fuente verificada</td></tr><tr><td><a href="/estudios/cis-3586.html">CIS 3586 · tendencias sociales</a></td><td>Contexto</td><td>2026-12-03</td><td>2026-11-11</td><td>Documental verificado</td></tr><tr><td><a href="/estudios/cis-3574.html">CIS 3574 · Barómetro Sanitario</a></td><td>Análisis</td><td>2026-07-26</td><td>2026-07-24</td><td>Documental verificado</td></tr><tr><td><a href="/estudios/tic-ia-2026.html">TIC 2026 + CIS 3586</a></td><td>Análisis</td><td>2026-12-08</td><td>2026-11-11</td><td>Fuente verificada</td></tr><tr><td><a href="/estudios/epa-3t-2026.html">EPA 3T 2026</a></td><td>Análisis</td><td>2026-12-08</td><td>2026-09-30</td><td>Fuente verificada</td></tr><tr><td><a href="/estudios/eurobarometer-573.html">Eurobarómetro SP573</a></td><td>Contexto</td><td>2026-12-10</td><td>2026-03-01</td><td>Investigación abierta</td></tr></tbody></table></div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Documento</th><th>Tipo</th><th>Publicado</th><th>Datos / campo</th><th>Estado</th></tr></thead><tbody><tr><td><a href="/estudios/ciberseguridad-2026.html">Ciberseguridad 2026</a></td><td>Análisis</td><td>2026-12-22</td><td>2026-12-22</td><td>FL576 provisional</td></tr><tr><td><a href="/estudios/confianza-seguridad.html">Confianza, seguridad y desinformación</a></td><td>Análisis</td><td>2026-12-20</td><td>2026-05-19</td><td>Documental verificado</td></tr><tr><td><a href="/estudios/cis-3587.html">CIS 3587 · vivienda y empleo</a></td><td>Análisis</td><td>2026-12-19</td><td>2026-11-17</td><td>Documental verificado</td></tr><tr><td><a href="/estudios/eurobarometer-573.html">Eurobarómetro SP573</a></td><td>Contexto</td><td>2026-12-10</td><td>2026-03-01</td><td>Investigación abierta</td></tr><tr><td><a href="/estudios/vivienda-2026.html">Vivienda 2026</a></td><td>Análisis</td><td>2026-12-08</td><td>2026-09-30</td><td>Fuente verificada</td></tr><tr><td><a href="/estudios/tic-ia-2026.html">TIC 2026 + CIS 3586</a></td><td>Análisis</td><td>2026-12-08</td><td>2026-11-11</td><td>Fuente verificada</td></tr><tr><td><a href="/estudios/epa-3t-2026.html">EPA 3T 2026</a></td><td>Análisis</td><td>2026-12-08</td><td>2026-09-30</td><td>Fuente verificada</td></tr><tr><td><a href="/estudios/cis-3586.html">CIS 3586 · tendencias sociales</a></td><td>Contexto</td><td>2026-12-03</td><td>2026-11-11</td><td>Documental verificado</td></tr><tr><td><a href="/estudios/cis-3574.html">CIS 3574 · Barómetro Sanitario</a></td><td>Análisis</td><td>2026-07-26</td><td>2026-07-24</td><td>Documental verificado</td></tr></tbody></table></div>
       <p class="source-line" style="margin-top:14px">No hay evaluación electoral del 29N; la evaluación electoral de 2023 es CIS 3411. Publicados: siete análisis y dos contextos (CIS 3586 y Eurobarómetro SP573); el CIS 3586 es contexto, no estimación. La nota de coyuntura se mantiene separada.</p>
     </div>
   </section>
@@ -460,7 +457,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
       <div class="sectionhead"><div><p class="eyebrow">02 · Qué se puede consultar</p><h2>Tres capas separadas.</h2></div><p class="lede">No se mezcla intención declarada, estimación del organismo y resultado oficial.</p></div>
       <div class="link-grid">
         <a class="link-card" href="/estudios.html"><span class="lc-kicker">Estudios</span><strong>Expedientes documentales</strong><span>Fichas de fuente, campo, muestra y trazabilidad. No son evaluaciones.</span></a>
-        <a class="link-card" href="/evaluaciones.html"><span class="lc-kicker">Evaluaciones</span><strong>1 de 2023 · 29N pendiente</strong><span>La evaluación electoral de 2023 y la metodológica están publicadas; falta la del 29N.</span></a>
+        <a class="link-card" href="/evaluaciones.html"><span class="lc-kicker">Evaluaciones</span><strong>1 electoral · 1 metodológica</strong><span>Evaluación electoral de 2023 y evaluación metodológica.</span></a>
         <a class="link-card" href="/metodologia.html"><span class="lc-kicker">Método</span><strong>Estados y límites</strong><span>verificado, provisional y rechazado; sin nota global del organismo.</span></a>
       </div>
     </div>

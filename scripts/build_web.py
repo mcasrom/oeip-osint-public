@@ -75,10 +75,6 @@ def nav(active: str) -> str:
         <span class="mark" aria-hidden="true"></span>
         <span><span class="brandname">OEIP</span><span class="brandsub">Observatorio de encuestas, indicadores y estadísticas públicas</span></span>
       </a>
-      <details class="mobilemenu">
-        <summary>Menú</summary>
-        <div class="menupanel">{mobile}</div>
-      </details>
       <div class="navlinks" aria-label="Principal">
         {desktop}
       </div>

@@ -350,7 +350,7 @@ class WebShellTest(unittest.TestCase):
         self.assertIn("1</b> evaluación 2023", text)
         self.assertIn("0</b> del 29N", text)
         self.assertIn("CIS 3411", text)
-        self.assertIn("29N pendiente", text)
+        self.assertIn("1 electoral · 1 metodológica", text)
 
     def test_cis_3574_reconciles_bases_and_labels(self) -> None:
         text = (WEB / "estudios/cis-3574.html").read_text(encoding="utf-8")

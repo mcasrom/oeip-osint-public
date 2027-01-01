@@ -383,6 +383,7 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
 .latest-badge{display:inline-block!important;margin-left:8px;padding:2px 7px;border-radius:99px;background:#d99532;color:#20150a!important;font-size:9px!important;line-height:1.4!important;font-weight:850;letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
 @keyframes latestPulse{0%,100%{box-shadow:0 0 0 2px rgba(217,149,50,.16),0 0 16px rgba(217,149,50,.16)}50%{box-shadow:0 0 0 3px rgba(217,149,50,.30),0 0 28px rgba(217,149,50,.38)}}
 @media(prefers-reduced-motion:reduce){.link-card.is-latest,.doc-row.is-latest{animation:none}}
+@media(max-width:900px){.nav{flex-wrap:wrap;row-gap:10px}.navlinks{display:flex!important;flex-wrap:wrap;gap:6px 10px;font-size:10px;line-height:1.35;width:100%;order:3}.navlinks a{padding:2px 0}.mobilemenu{display:none!important}}
 </style>
 </head>
 <body>
@@ -395,10 +396,6 @@ main.container{max-width:var(--max);margin:0 auto;padding:0 28px}
         <span class="mark" aria-hidden="true"></span>
         <span><span class="brandname">OEIP</span><span class="brandsub">Observatorio de encuestas, indicadores y estadísticas públicas</span></span>
       </a>
-      <details class="mobilemenu">
-        <summary>Menú</summary>
-        <div class="menupanel"><a href="/">Inicio</a><a href="/estudios.html">Análisis</a><a href="/recientes.html">Recientes</a><a href="/investigaciones.html">Investigaciones</a><a href="/metodologia.html">Método</a><a href="/datos.html">Datos</a><a href="/rss.xml">RSS</a><a href="/sobre.html">Sobre</a></div>
-      </details>
       <div class="navlinks" aria-label="Principal">
         <a class="" href="/">Inicio</a><a class="" href="/estudios.html">Análisis</a><a class="" href="/recientes.html">Recientes</a><a class="" href="/investigaciones.html">Investigaciones</a><a class="" href="/metodologia.html">Método</a><a class="" href="/datos.html">Datos</a><a class="" href="/rss.xml">RSS</a><a class="" href="/sobre.html">Sobre</a>
       </div>
