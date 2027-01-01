@@ -1223,5 +1223,10 @@
       "archivo_origen": "demo/ciberseguridad_oeip_fuentes/ontsi_2s2025.pdf",
       "referencia_documental": "ONTSI 2S2025; Gráfico 102, p.113; 2S25; % sobre total usuarios.; base: Total usuarios; N no consta; https://www.ontsi.es/es/publicaciones/como-se-protege-ciudadania-ciberriesgos-2s2025"
     }
-  ]
+  ],
+  "version": "v0.5.0",
+  "id": "ciberseguridad-2026",
+  "title": "Ciberseguridad en España 2026: percepción, exposición digital y preparación empresarial",
+  "source": "CIS / Comisión Europea / Eurostat / ONTSI",
+  "updated": "2026-12-22"
 }

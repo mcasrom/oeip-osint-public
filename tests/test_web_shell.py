@@ -56,7 +56,7 @@ class WebShellTest(unittest.TestCase):
 
     def test_home_keeps_blocked_state(self) -> None:
         text = (WEB / "index.html").read_text(encoding="utf-8")
-        self.assertIn("8</b> análisis publicados", text)
+        self.assertIn("7</b> análisis publicados", text)
         self.assertIn("No hay evaluación electoral del 29N", text)
         self.assertIn("1</b> evaluación 2023", text)
         self.assertIn("1</b> metodológica", text)
@@ -332,7 +332,7 @@ class WebShellTest(unittest.TestCase):
         self.assertEqual(len(payload["studies"]), 9)
         self.assertIn("datasets", payload)
         self.assertEqual(payload["version"], "v0.5.0")
-        for name in ("cis-3574", "tic-2026", "epa-3t-2026", "vivienda-2026", "eurobarometer-573", "cis-3563", "eurostat-ict-security-2024"):
+        for name in ("cis-3574", "tic-2026", "epa-3t-2026", "vivienda-2026", "eurobarometer-573", "cis-3563", "eurostat-ict-security-2024", "ciberseguridad-2026"):
             item = json.loads((WEB / "data/v1" / f"{name}.json").read_text(encoding="utf-8"))
             self.assertEqual(item["version"], "v0.5.0")
         self.assertTrue((WEB / "data/releases/0.5.0/estudios.json").is_file())

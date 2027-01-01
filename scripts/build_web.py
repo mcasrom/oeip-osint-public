@@ -158,6 +158,12 @@ def proyectos_cta(canonical_url: str) -> str:
 </section>'''
 
 
+def coherence_note(path: str) -> str:
+    if not path.startswith("/estudios/"):
+        return ""
+    return '''<section class="page-section" aria-label="Control de coherencia"><div class="note-box"><strong>Control de coherencia OEIP.</strong> Antes de actualizar este expediente se revisan: recuento de análisis, contextos y notas; fuentes y fechas de campo; enlaces internos; CSV/JSON y hashes; y que no se mezclen preguntas, universos o periodos. Última revisión: 2027-01-01. Si detectas una incoherencia, avisa a info@pruebapublica.com.</div></section>'''
+
+
 def layout(title: str, description: str, body: str, active: str = "/", *, canonical: str = "", og_image: str = "/assets/og/oeip.png", og_title: str = "", date_published: str = "2026-12-08", date_modified: str = "2026-12-08") -> str:
     site = "https://oeip.pruebapublica.com"
     canonical_url = canonical or active
@@ -230,6 +236,7 @@ def layout(title: str, description: str, body: str, active: str = "/", *, canoni
 <div class="topline"></div>
     {nav(active)}
     {body}
+    {coherence_note(path)}
 {proyectos}
 {footer()}
 <script src="/pwa.js" defer></script>

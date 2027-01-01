@@ -12,6 +12,7 @@ WEB = ROOT / "web"
 
 STUDIES = {
     "Vivienda 2026": "/estudios/vivienda-2026.html",
+    "Ciberseguridad 2026": "/estudios/ciberseguridad-2026.html",
     "Confianza, seguridad y desinformación": "/estudios/confianza-seguridad.html",
     "CIS 3587": "/estudios/cis-3587.html",
     "CIS 3586": "/estudios/cis-3586.html",
@@ -68,8 +69,10 @@ def audit() -> list[str]:
 
     if "CIS 3586 · contexto" not in data or "sin dataset" not in data:
         errors.append("datos.html no declara el CIS 3586 como contexto sin dataset")
-    if "nueve documentos (8 análisis + 1 contexto) · ocho datasets" not in data:
-        errors.append("datos.html no declara el recuento nueve documentos / ocho datasets")
+    if "nueve documentos (7 análisis + 2 contextos) · ocho datasets" not in data:
+        errors.append("datos.html no declara el recuento nueve documentos (7 análisis + 2 contextos) / ocho datasets")
+    if "Siete análisis publicados y dos documentos de contexto." not in index:
+        errors.append("index.html no declara el recuento siete análisis / dos contextos")
     if "Eurobarómetro SP573" not in readme or "sp573-validacion-externa" not in readme:
         errors.append("README no recoge SP573 y su validación")
     if "trazabilidad-sp573.csv" not in repro:
@@ -102,8 +105,15 @@ def audit() -> list[str]:
         payload = {}
     if len(payload.get("studies", [])) != 9:
         errors.append(f"estudios.json declara {len(payload.get('studies', []))} estudios, no 9")
+    from collections import Counter
+    kinds = Counter(s.get("kind") for s in payload.get("studies", []))
+    if kinds != {"analysis": 7, "context": 2}:
+        errors.append(f"estudios.json declara tipos {dict(kinds)}, no 7 análisis + 2 contextos")
     if len(payload.get("datasets", {})) != 8:
         errors.append(f"estudios.json declara {len(payload.get('datasets', {}))} datasets, no 8")
+    for page in (WEB / "estudios").glob("*.html"):
+        if "Control de coherencia OEIP." not in page.read_text(encoding="utf-8"):
+            errors.append(f"{page.name} no incluye la nota de control de coherencia")
 
     validation = ROOT / "data" / "processed" / "sp573-validacion-externa.csv"
     try:
