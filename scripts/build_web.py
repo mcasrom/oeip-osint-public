@@ -60,6 +60,7 @@ def nav(active: str) -> str:
         ("/investigaciones.html", "Investigaciones"),
         ("/metodologia.html", "Método"),
         ("/datos.html", "Datos"),
+        ("/rss.xml", "RSS"),
         ("/sobre.html", "Sobre"),
     ]
     desktop = "".join(

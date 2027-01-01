@@ -114,6 +114,9 @@ def audit() -> list[str]:
         errors.append(f"estudios.json declara tipos {dict(kinds)}, no 7 análisis + 2 contextos")
     if len(payload.get("datasets", {})) != 8:
         errors.append(f"estudios.json declara {len(payload.get('datasets', {}))} datasets, no 8")
+    for rel in ("index.html", "estudios.html", "estudios/ciberseguridad-2026.html"):
+        if "73 indicadores" in text(WEB / rel):
+            errors.append(f"{rel} conserva el recuento antiguo 73 indicadores")
     for page in (WEB / "estudios").glob("*.html"):
         if "Control de coherencia OEIP." not in page.read_text(encoding="utf-8"):
             errors.append(f"{page.name} no incluye la nota de control de coherencia")
